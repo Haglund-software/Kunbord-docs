@@ -1,0 +1,123 @@
+---
+title: Style guide
+description: Every element and component the docs theme supports.
+unlisted: true
+---
+
+# Style guide
+
+Everything you can use on a page. The page title is a level 1 heading, and the sections below show the rest.
+
+## Text
+
+Body text with **bold**, _italic_, `inline code`, <kbd>Ctrl</kbd> + <kbd>K</kbd>, and a [link to the start page](/). Page text is styled by Tailwind's Typography plugin.
+
+## Heading level 2
+
+### Heading level 3
+
+#### Heading level 4
+
+## Lists
+
+- Unordered item
+- Another item
+  - Nested item
+  - Nested item
+
+1. Ordered item
+2. Another ordered item
+
+> A blockquote is useful for quotes. For notes and warnings, use a callout.
+
+## Code
+
+```ts
+export function greet(name: string): string {
+	return `Hello, ${name}!`;
+}
+```
+
+```sh
+bun run dev
+```
+
+## Tables
+
+| Element | Syntax                               | Notes                                                  |
+| ------- | ------------------------------------ | ------------------------------------------------------ |
+| Bold    | `**text**`                           | Strong emphasis                                        |
+| Link    | `[text](/guides)`                    | The page language is added automatically               |
+| Image   | `![alt](@assets/file.png "Caption")` | Converted to AVIF; see [Adding images](/guides/images) |
+
+## Images
+
+![A docs page with the sidebar on the left, the page text in the middle, and "On this page" on the right.](@assets/docs-layout.png 'A caption, from the text in quotes after the path.')
+
+A horizontal rule separates parts of a page:
+
+---
+
+## Components
+
+These work in every `.mdx` page without an import.
+
+### Callout
+
+<Callout>A note: extra information the reader might need.</Callout>
+
+<Callout type="tip" title="A custom title">
+	A tip, with its own title. Callouts can hold **Markdown**, lists, and code.
+</Callout>
+
+<Callout type="warning">Something to be careful about.</Callout>
+
+<Callout type="danger">Something that can't be undone.</Callout>
+
+### Tabs
+
+<Tabs label="Package manager">
+<Tab label="bun">
+
+```sh
+bun install
+```
+
+</Tab>
+<Tab label="npm">
+
+```sh
+npm install
+```
+
+</Tab>
+</Tabs>
+
+### Steps
+
+<Steps>
+
+1. Wrap a normal numbered list in `<Steps>`.
+2. Each item gets a number and a line to the next one.
+3. Items can hold several paragraphs and code blocks.
+
+</Steps>
+
+### Cards
+
+<CardGrid>
+	<LinkCard
+		title="Getting started"
+		href="/guides/getting-started"
+		description="Create your first page."
+	/>
+	<LinkCard
+		title="Pages and folders"
+		href="/guides/pages-and-folders"
+		description="Add pages and sections."
+	/>
+</CardGrid>
+
+### Badges
+
+Badges sit inside text: <Badge>Default</Badge> <Badge type="success">New</Badge> <Badge type="warning" variant="outline">Beta</Badge> <Badge type="danger" variant="solid">Removed</Badge>

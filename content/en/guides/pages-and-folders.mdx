@@ -1,0 +1,145 @@
+---
+title: Pages and folders
+description: Add pages and sections, choose their order, and translate them. The folders in content/ decide the sidebar and the addresses.
+order: 2
+---
+
+# Pages and folders
+
+Every `.mdx` file in `content/` is a page. Its folder decides where it appears in the sidebar, and its path becomes its address. There is no menu to edit.
+
+## How it fits together
+
+```text
+content/en/
+├── index.mdx            /en
+└── guides/              "Guides" section
+    ├── index.mdx        /en/guides
+    ├── install.mdx      /en/guides/install
+    └── windows/         "Windows" group
+        └── setup.mdx    /en/guides/windows/setup
+```
+
+- **`en`** is the language. Each language has a folder like this one.
+- **A folder** becomes a section in the sidebar.
+- **A folder inside a section** becomes a group, with its own small heading.
+- **`index.mdx`** is the page for the folder itself. It always comes first.
+
+## Add a page
+
+<Steps>
+
+1. Create an `.mdx` file in the folder where the page belongs, such as `content/en/guides/install.mdx`. The name becomes part of the address, so use lowercase letters and hyphens.
+2. Start the file with a title, then write the page in Markdown.
+
+   ```md
+   ---
+   title: Install
+   description: Install the app on your computer.
+   ---
+
+   # Install
+
+   Download the app, and open it.
+   ```
+
+3. Save. The page is in the sidebar right away.
+
+</Steps>
+
+You can use every component in the [style guide](/styleguide) without importing it.
+
+## Add a section
+
+<Steps>
+
+1. Create a folder in `content/en/`, such as `content/en/api/`.
+2. Add an `index.mdx` to it. The section's name is already in the sidebar, so give this page a short label.
+
+   ```md
+   ---
+   title: API
+   sidebarLabel: Overview
+   ---
+
+   # API
+   ```
+
+3. Give the section a title in `src/lib/sections.ts`. The order in this file is the order in the sidebar.
+
+   ```ts
+   api: { en: 'API', no: 'API' },
+   ```
+
+</Steps>
+
+Step 3 is optional. Without it, the section comes last, and its title is made from the folder name.
+
+## Group pages in a section
+
+Put the pages in a folder inside the section, such as `content/en/guides/windows/`. The heading is made from the folder name, so `windows` becomes **Windows**. It's the same in every language.
+
+## Choose the order
+
+Pages are sorted by `order`, with the lowest number first. Pages with the same number are sorted by name. The links to the previous and next page follow the same order.
+
+```md
+---
+title: Install
+order: 1
+---
+```
+
+## Page settings
+
+Only `title` is needed. The others are optional.
+
+| Setting        | What it does                                    |
+| -------------- | ----------------------------------------------- |
+| `title`        | The name in the sidebar and the browser tab     |
+| `description`  | A short summary for search engines              |
+| `sidebarLabel` | A shorter name for the sidebar                  |
+| `order`        | The place in the sidebar (100 if not set)       |
+| `unlisted`     | `true` hides the page from the sidebar only     |
+| `draft`        | `true` leaves the page out of the finished site |
+| `toc`          | `false` hides "On this page"                    |
+
+## Link to another page
+
+Leave the language out of the address. The link then opens the page in the reader's language.
+
+```md
+[Install the app](/guides/install)
+[Install it on Windows](/guides/install#windows)
+```
+
+<Callout type="tip" title="Broken links stop the build">
+	If you rename or delete a page, run `bun run build`. It lists every link to a page or heading that
+	no longer exists.
+</Callout>
+
+## Translate a page
+
+Create a file with the same path in the other language's folder. Translate the text, but keep the file and folder names.
+
+```text
+content/en/guides/install.mdx    /en/guides/install
+content/no/guides/install.mdx    /no/guides/install
+```
+
+Until you do, readers see the English page with a notice. English is the default language, so every page needs an English version, or the build stops.
+
+## Add a language
+
+<Steps>
+
+1. Create a folder with the language code, such as `content/it/`, and add a translated `index.mdx`.
+2. Add the language to `localeNames` in `src/lib/i18n.ts`.
+
+   ```ts
+   export const localeNames = { en: 'English', no: 'Norsk', it: 'Italiano' };
+   ```
+
+3. Translate the buttons and labels in `src/lib/ui.ts`, and the section titles in `src/lib/sections.ts`. Anything you leave out is shown in English.
+
+</Steps>

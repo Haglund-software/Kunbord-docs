@@ -1,0 +1,69 @@
+---
+title: Kunsvelte-docs
+sidebarLabel: Welcome
+description: A starter for documentation sites, built with SvelteKit 3. Write pages in Markdown, in as many languages as you need.
+order: 0
+---
+
+# Kunsvelte-docs
+
+A starter for documentation sites, built with SvelteKit 3. You write pages in Markdown, and your folders become the menu in the sidebar. This site is the template itself, so you can try everything here first.
+
+
+
+<CardGrid>
+	<LinkCard
+		title="Getting started"
+		href="/guides/getting-started"
+		description="Run the site on your computer and create your first page."
+	/>
+	<LinkCard
+		title="Deploy on Railway"
+		href="https://railway.com/deploy/kunsvelte-template"
+		description="Put your own copy online, with a domain and HTTPS."
+	/>
+</CardGrid>
+
+## What you get
+
+- **Several languages.** Each language has its own folder. Pages that aren't translated yet are shown in English, with a notice.
+- **Light and dark mode.** The site follows the reader's system, and readers can choose for themselves.
+- **Components in Markdown.** Callouts, tabs, steps, and cards work on every page, without importing them.
+- **Smaller images.** The build converts images to AVIF and WebP.
+- **Plain HTML files.** There is no server code, so the site loads fast and can be hosted anywhere.
+
+## Learn more
+
+<CardGrid>
+	<LinkCard
+		title="Pages and folders"
+		href="/guides/pages-and-folders"
+		description="Add pages and sections, and choose their order."
+	/>
+	<LinkCard
+		title="Adding images"
+		href="/guides/images"
+		description="Add screenshots, captions, and alt text."
+	/>
+	<LinkCard
+		title="Style guide"
+		href="/styleguide"
+		description="See every element and component."
+	/>
+	<LinkCard
+		title="Deployment"
+		href="/deployment"
+		description="Build the site and put it online."
+	/>
+</CardGrid>
+
+## Make it yours
+
+| To change              | Edit                    |
+| ---------------------- | ----------------------- |
+| This page              | `content/en/index.mdx`  |
+| The sidebar sections   | `src/lib/sections.ts`   |
+| The languages          | `src/lib/i18n.ts`       |
+| The buttons and labels | `src/lib/ui.ts`         |
+| The footer links       | `src/lib/footer.ts`     |
+| The colors             | `src/routes/layout.css` |

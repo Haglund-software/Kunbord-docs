@@ -1,0 +1,123 @@
+---
+title: Stilguide
+description: Alle elementene og komponentene du kan bruke på en side.
+unlisted: true
+---
+
+# Stilguide
+
+Her ser du alt du kan bruke på en side. Tittelen øverst er en overskrift på nivå 1.
+
+## Tekst
+
+Du kan skrive med **fet skrift**, _kursiv_ og `kode`, vise taster som <kbd>Ctrl</kbd> + <kbd>K</kbd> og lage en [lenke til forsiden](/). Utseendet kommer fra Typography-utvidelsen til Tailwind.
+
+## Overskrift på nivå 2
+
+### Overskrift på nivå 3
+
+#### Overskrift på nivå 4
+
+## Lister
+
+- Et punkt
+- Et punkt til
+  - Et underpunkt
+  - Et underpunkt til
+
+1. Det første punktet
+2. Det andre punktet
+
+> Slik ser et sitat ut. Til merknader og advarsler passer en infoboks bedre.
+
+## Kode
+
+```ts
+export function greet(name: string): string {
+	return `Hei, ${name}!`;
+}
+```
+
+```sh
+bun run dev
+```
+
+## Tabeller
+
+| Element    | Slik skriver du det                  | Merknad                              |
+| ---------- | ------------------------------------ | ------------------------------------ |
+| Fet skrift | `**tekst**`                          | Fremhever det viktigste              |
+| Lenke      | `[tekst](/guides)`                   | Åpner siden på leserens språk        |
+| Bilde      | `![alt](@assets/a.png "Bildetekst")` | Se [Legg til bilder](/guides/images) |
+
+## Bilder
+
+![Dokumentasjonen med menyen til venstre, teksten i midten og innholdsfortegnelsen til høyre.](@assets/docs-layout.png 'Bildeteksten står under bildet.')
+
+Med en vannrett strek kan du dele opp siden:
+
+---
+
+## Komponenter
+
+Du kan bruke disse på alle sider uten å importere dem.
+
+### Infobokser (Callout)
+
+<Callout>En merknad med litt ekstra informasjon.</Callout>
+
+<Callout type="tip" title="En egen tittel">
+	Et tips med sin egen tittel. Du kan også bruke **Markdown**, lister og kode her.
+</Callout>
+
+<Callout type="warning">Her bør du være forsiktig.</Callout>
+
+<Callout type="danger">Dette kan ikke angres.</Callout>
+
+### Faner (Tabs)
+
+<Tabs label="Pakkebehandler">
+<Tab label="bun">
+
+```sh
+bun install
+```
+
+</Tab>
+<Tab label="npm">
+
+```sh
+npm install
+```
+
+</Tab>
+</Tabs>
+
+### Steg (Steps)
+
+<Steps>
+
+1. Skriv en vanlig nummerert liste inni `<Steps>`.
+2. Stegene får nummer og en strek mellom seg.
+3. Et steg kan også ha flere avsnitt og kodeblokker.
+
+</Steps>
+
+### Kort (LinkCard)
+
+<CardGrid>
+	<LinkCard
+		title="Kom i gang"
+		href="/guides/getting-started"
+		description="Lag din første side."
+	/>
+	<LinkCard
+		title="Sider og mapper"
+		href="/guides/pages-and-folders"
+		description="Lag nye sider og seksjoner."
+	/>
+</CardGrid>
+
+### Merker (Badge)
+
+Du kan sette inn merker i teksten: <Badge>Standard</Badge> <Badge type="success">Ny</Badge> <Badge type="warning" variant="outline">Beta</Badge> <Badge type="danger" variant="solid">Fjernet</Badge>

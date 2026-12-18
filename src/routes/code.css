@@ -1,0 +1,71 @@
+/* Code blocks and syntax colours, built from theme tokens so they follow the daisyUI theme. */
+
+.prose pre {
+	background-color: var(--color-base-200);
+	color: var(--color-base-content);
+	border: var(--border) solid var(--color-base-300);
+	border-radius: var(--radius-box);
+}
+
+/* Long paths in the text wrap, so they don't make the page scroll sideways on phones. */
+.prose :not(pre) > code {
+	overflow-wrap: break-word;
+}
+
+.code-block {
+	--code-block-line: var(--color-base-300);
+	--code-block-radius: var(--radius-box);
+	margin-block: 0 1.25em;
+}
+
+.code-block-copy,
+.code-block-status {
+	background: var(--color-base-100);
+	color: var(--color-base-content);
+	border-color: var(--color-base-300);
+	border-radius: var(--radius-field);
+}
+
+/* Mixed with the text colour, so each stays readable on base-200. */
+.twinkleplop {
+	--syntax-keyword: color-mix(in oklab, var(--color-error) 70%, var(--color-base-content));
+	--syntax-string: color-mix(in oklab, var(--color-success) 70%, var(--color-base-content));
+	--syntax-function: color-mix(in oklab, var(--color-info) 70%, var(--color-base-content));
+	--syntax-value: color-mix(in oklab, var(--color-warning) 70%, var(--color-base-content));
+	--syntax-muted: color-mix(in oklab, var(--color-base-content) 65%, var(--color-base-200));
+}
+
+.twinkleplop :is(.comment, .doctype, .hash, .prompt, .output) {
+	color: var(--syntax-muted);
+}
+
+.twinkleplop :is(.keyword, .operator, .unit, .deleted, .deleted_marker) {
+	color: var(--syntax-keyword);
+}
+
+.twinkleplop
+	:is(
+		.string,
+		.template,
+		.regex,
+		.string_escape,
+		.tag_name,
+		.selector,
+		.inserted,
+		.inserted_marker
+	) {
+	color: var(--syntax-string);
+}
+
+.twinkleplop :is(.function, .type, .class_name, .builtin, .decorator, .heading) {
+	color: var(--syntax-function);
+}
+
+.twinkleplop
+	:is(.number, .boolean, .constant, .attribute, .attr_name, .property, .changed, .changed_marker) {
+	color: var(--syntax-value);
+}
+
+.twinkleplop :is(.space, .tab, .newline) {
+	white-space: pre;
+}
