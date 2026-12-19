@@ -2,8 +2,8 @@
 import { afterNavigate } from '$app/navigation';
 import DocsFooter from '../../components/docs/DocsFooter.svelte';
 import LanguageSwitcher from '../../components/docs/LanguageSwitcher.svelte';
-import ThemeSwitcher from '../../components/docs/ThemeSwitcher.svelte';
 import Sidebar from '../../components/docs/Sidebar.svelte';
+import ThemeSwitcher from '../../components/docs/ThemeSwitcher.svelte';
 import { ui } from '#lib/ui.ts';
 import type { LayoutProps } from './$types';
 
@@ -48,6 +48,5 @@ $effect(() => {
 			{@render children()}
 		</main>
 	</div>
-
 	<DocsFooter locale={data.locale} />
 </div>

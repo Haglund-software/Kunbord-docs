@@ -1,10 +1,11 @@
 <script lang="ts">
-import Pager from '../../../components/docs/Pager.svelte';
-import UntranslatedNotice from '../../../components/docs/UntranslatedNotice.svelte';
 import Toc from '@mdsvex/plugin-toc/Toc.svelte';
 import { page } from '$app/state';
+import Pager from '../../../components/docs/Pager.svelte';
+import UntranslatedNotice from '../../../components/docs/UntranslatedNotice.svelte';
 import { ui } from '#lib/ui.ts';
 import type { PageProps } from './$types';
+
 let { data, params }: PageProps = $props();
 
 const tocLabel = $derived(ui(params.locale).onThisPage);
@@ -41,7 +42,6 @@ const original = $derived(
 				<data.Content />
 			{/key}
 		</article>
-
 		<Pager sections={data.sections} locale={params.locale} />
 	</div>
 
