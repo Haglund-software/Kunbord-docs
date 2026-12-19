@@ -8,7 +8,7 @@
 		// Applies the saved theme before the first paint. Keep in step with src/lib/theme.ts.
 		try {
 			const theme = localStorage.getItem('theme');
-			if (['wireframe', 'luxury'].includes(theme)) document.documentElement.dataset.theme = theme;
+			if (['wireframe', 'black'].includes(theme)) document.documentElement.dataset.theme = theme;
 		} catch {}
 		</script>
 		%sveltekit.head%

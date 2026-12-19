@@ -11,7 +11,7 @@ const texts = $derived(ui(locale));
 const options = $derived<{ theme?: Theme; name: string }[]>([
 	{ name: texts.themeSystem },
 	{ theme: 'wireframe', name: texts.themeLight },
-	{ theme: 'luxury', name: texts.themeDark }
+	{ theme: 'black', name: texts.themeDark }
 ]);
 
 // `src/app.html` sets this attribute from localStorage before the page is painted.
