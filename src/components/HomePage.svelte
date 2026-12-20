@@ -1,7 +1,20 @@
 <script lang="ts">
-import { en } from '#lib/translations/english.ts';
-import type { IHomeCollabCard } from '#lib/translations/ITranslations.ts';
+import type { LucideIcon } from '@lucide/svelte';
+import Archive from '@lucide/svelte/icons/archive';
+import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+import BookOpenText from '@lucide/svelte/icons/book-open-text';
+import Eye from '@lucide/svelte/icons/eye';
+import MonitorSmartphone from '@lucide/svelte/icons/monitor-smartphone';
+import Sparkles from '@lucide/svelte/icons/sparkles';
+import TrainHighSpeed from '@lucide/svelte/icons/train-high-speed';
+import UserRoundPlus from '@lucide/svelte/icons/user-round-plus';
+import Users from '@lucide/svelte/icons/users';
+import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
 import type { Picture } from '@sveltejs/enhanced-img';
+import { repository } from '#lib/footer.ts';
+import { defaultLocale, docsHref } from '#lib/i18n.ts';
+import { en } from '#lib/translations/english.ts';
+import type { IHomeBoardColumn, IHomeCollabCard } from '#lib/translations/ITranslations.ts';
 // Desktop hero images (from 1024px up) and the phone and tablet versions (below 1024px).
 import heroLight from '#lib/marketing-assets/kunbord-marketing-10.09.26.png?enhanced&w=800;1200;1600';
 import heroDark from '#lib/marketing-assets/kunbord-marketing-dark-10.09.26.png?enhanced&w=800;1200;1600';
@@ -17,13 +30,34 @@ import showcaseActivityLog from '#lib/marketing-assets/showcase-activity-log.png
 const t = en.home;
 
 const COMPANY_WEBSITE = 'https://www.haglundsoftware.no';
-/** Neon AI Gateway's page for the model Kunbord uses (it names Databricks as the provider). */
-const AI_MODEL_URL = 'https://neon.com/docs/ai-gateway/models/qwen35-122b-a10b';
-/** The model's official open-weights repository. */
-const AI_WEIGHTS_URL = 'https://huggingface.co/Qwen/Qwen3.5-122B-A10B';
+/** The only service Kunbord can connect to a model through. */
+const AI_GATEWAY_URL = 'https://neon.com/docs/ai-gateway/overview';
+const AI_MODELS_URL = `${AI_GATEWAY_URL}#available-models`;
 
-const collabCards = [t.collab.shared, t.collab.invite, t.collab.archive, t.collab.ux];
-const aiCards = [t.ai.suggestions, t.ai.drafts, t.ai.context];
+/** TODO: a placeholder. Change it to Kunbord's own template when one-click deploy is ready. */
+const RAILWAY_DEPLOY_URL = 'https://railway.com';
+
+const DOCS = docsHref('/', defaultLocale);
+const QUICK_START = docsHref('/self-hosting/quick-start', defaultLocale);
+const CONNECT_AI = `${QUICK_START}#connect-an-ai-model`;
+
+interface FeatureCard {
+	text: IHomeCollabCard;
+	Icon: LucideIcon;
+}
+
+// Where the app has a symbol for the feature, this is the same one.
+const collabCards: FeatureCard[] = [
+	{ text: t.collab.shared, Icon: Users },
+	{ text: t.collab.invite, Icon: UserRoundPlus },
+	{ text: t.collab.archive, Icon: Archive },
+	{ text: t.collab.ux, Icon: MonitorSmartphone }
+];
+const aiCards: FeatureCard[] = [
+	{ text: t.ai.suggestions, Icon: Sparkles },
+	{ text: t.ai.drafts, Icon: WandSparkles },
+	{ text: t.ai.context, Icon: Eye }
+];
 
 const showcase = [
 	{ text: t.showcase.tabs.roles, image: showcaseRoles },
@@ -43,7 +77,7 @@ const active = $derived(showcase[activeTab]);
 </svelte:head>
 
 {#snippet eyebrow(text: string)}
-	<p class="text-xs font-semibold tracking-[0.14em] text-base-content/60 uppercase">{text}</p>
+	<p class="text-sm tracking-[0.14em] text-base-content uppercase">{text}</p>
 {/snippet}
 
 {#snippet heroPair(phone: Picture, desktop: Picture)}
@@ -70,12 +104,32 @@ const active = $derived(showcase[activeTab]);
 	</div>
 {/snippet}
 
-{#snippet featureCard(card: IHomeCollabCard)}
-	<div class="card card-border">
-		<div class="card-body gap-4 p-6 md:p-8">
-			<h3 class="text-lg font-bold tracking-tight">{card.title}</h3>
-			<p class="text-sm leading-relaxed text-base-content/70">{card.description}</p>
+<!-- A column from a Kunbord board: a coloured border, and cards in two alternating tints. -->
+{#snippet boardColumn(column: IHomeBoardColumn, color: string)}
+	<div class={['board-column rounded-box card-body border p-1.5 ', color]}>
+		<div class="mx-2.5 border-b border-base-300 pt-2.5 pb-3">
+			<h3 class="text-xl font-bold tracking-tight">{column.title}</h3>
+			<p class="text-sm text-base-content/70">{column.subtitle}</p>
 		</div>
+		<ul class="mt-3 flex flex-col gap-0.5">
+			{#each column.items as { title, description } (title)}
+				<li class="rounded-md px-4 py-3.5">
+					<p class="font-semibold">{title}</p>
+					<p class="mt-1 text-sm leading-relaxed text-base-content/80">{description}</p>
+				</li>
+			{/each}
+		</ul>
+	</div>
+{/snippet}
+
+{#snippet featureCard({ text, Icon }: FeatureCard)}
+	<!-- The last card fills the row when it would be alone in it. -->
+	<div
+		class="grid grid-cols-[auto_1fr] content-start gap-x-3 gap-y-2 rounded-box border border-base-300 p-6 md:last:odd:col-span-2"
+	>
+		<Icon class="mt-1 size-5" />
+		<h3 class="text-lg font-bold tracking-tight">{text.title}</h3>
+		<p class="col-start-2 max-w-[60ch] leading-relaxed text-base-content/70">{text.description}</p>
 	</div>
 {/snippet}
 
@@ -114,6 +168,81 @@ const active = $derived(showcase[activeTab]);
 		</div>
 	</section>
 
+	<!-- ── Open source ── -->
+	<section aria-labelledby="open-source-heading">
+		<div class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-16 md:gap-12 md:px-8 md:py-20">
+			<div class="flex flex-col gap-3">
+				{@render eyebrow(t.openSource.eyebrow)}
+				<h2 id="open-source-heading" class="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+					{t.openSource.heading}
+				</h2>
+				<p
+					class="max-w-[48ch] text-base font-light leading-relaxed text-base-content/70 md:text-lg"
+				>
+					{t.openSource.subtitle}
+				</p>
+				<div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+					<a
+						class="btn [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
+						href={QUICK_START}
+					>
+						{t.openSource.quickStart}
+					</a>
+					<a
+						class="link inline-flex items-center gap-1 text-sm font-semibold"
+						href={repository}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{t.openSource.codeLink}<ArrowUpRight class="size-4" />
+					</a>
+				</div>
+			</div>
+
+			<div class="grid gap-4 md:grid-cols-2 md:gap-6">
+				{@render boardColumn(t.openSource.bring, 'board-orange')}
+				{@render boardColumn(t.openSource.starts, 'board-green')}
+			</div>
+		</div>
+	</section>
+
+	<!-- ── Documentation ── -->
+	<section aria-labelledby="docs-heading" class="border-t border-base-300">
+		<div class="mx-auto max-w-xl px-6 py-12">
+			<div class="card card-border overflow-hidden shadow-sm">
+				<div class="flex flex-col gap-6 p-6 sm:p-10">
+					<div class="flex items-start justify-between gap-4">
+						<h2 id="docs-heading" class="text-xl font-bold tracking-tight text-balance">
+							{t.docs.heading}
+						</h2>
+						<BookOpenText class="mt-0.5 size-6 shrink-0" />
+					</div>
+					<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+						<a
+							class="btn [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
+							href={DOCS}
+						>
+							{t.docs.docsLink}
+						</a>
+						<a class="link text-sm font-semibold" href={QUICK_START}>{t.docs.quickStart}</a>
+					</div>
+				</div>
+				<div class="border-t border-base-300 px-6 py-5 sm:px-10">
+					<a
+						class="link inline-flex items-center gap-1 text-sm font-semibold"
+						href={RAILWAY_DEPLOY_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{t.docs.railwayLink}<ArrowUpRight class="size-4" /><TrainHighSpeed
+							class="ml-1 size-6"
+						/>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<!-- ── Collaboration ── -->
 	<section class="border-t border-base-300">
 		<div class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-16 md:gap-12 md:px-8 md:py-20">
@@ -128,7 +257,7 @@ const active = $derived(showcase[activeTab]);
 			</div>
 
 			<div class="grid gap-4 md:grid-cols-2 md:gap-6">
-				{#each collabCards as card (card.title)}
+				{#each collabCards as card (card.text.title)}
 					{@render featureCard(card)}
 				{/each}
 			</div>
@@ -140,10 +269,8 @@ const active = $derived(showcase[activeTab]);
 		<div class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-16 md:gap-12 md:px-8 md:py-20">
 			<div class="flex flex-col gap-3">
 				{@render eyebrow(t.ai.eyebrow)}
-				<h2 id="ai-heading" class="text-3xl leading-tight font-bold tracking-[-0.02em] md:text-4xl">
-					{t.ai.headingBefore}<span class="rounded-md bg-info px-2 font-extrabold text-info-content"
-						>{t.ai.headingHighlight}</span
-					>
+				<h2 id="ai-heading" class="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+					{t.ai.heading}
 				</h2>
 				<p
 					class="max-w-[52ch] text-base font-light leading-relaxed text-base-content/70 md:text-lg"
@@ -154,7 +281,7 @@ const active = $derived(showcase[activeTab]);
 
 			<div class="flex flex-col gap-3">
 				<div class="grid gap-4 md:grid-cols-2 md:gap-6">
-					{#each aiCards as card (card.title)}
+					{#each aiCards as card (card.text.title)}
 						{@render featureCard(card)}
 					{/each}
 				</div>
@@ -168,21 +295,22 @@ const active = $derived(showcase[activeTab]);
 					</p>
 					<p class="max-w-[62ch] leading-relaxed text-base-content/70">{t.ai.model.body}</p>
 					<div class="flex flex-wrap gap-3 text-sm font-semibold md:gap-5">
+						<a class="link" href={CONNECT_AI}>{t.ai.model.connectLink}</a>
 						<a
 							class="link inline-flex items-center gap-1"
-							href={AI_MODEL_URL}
+							href={AI_GATEWAY_URL}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{t.ai.model.modelLink}<span aria-hidden="true">↗</span>
+							{t.ai.model.gatewayLink}<ArrowUpRight class="size-4" />
 						</a>
 						<a
 							class="link inline-flex items-center gap-1"
-							href={AI_WEIGHTS_URL}
+							href={AI_MODELS_URL}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{t.ai.model.weightsLink}<span aria-hidden="true">↗</span>
+							{t.ai.model.modelsLink}<ArrowUpRight class="size-4" />
 						</a>
 					</div>
 				</div>
@@ -293,7 +421,7 @@ const active = $derived(showcase[activeTab]);
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						{t.creator.websiteLink}<span aria-hidden="true">↗</span>
+						{t.creator.websiteLink}<ArrowUpRight class="size-4" />
 					</a>
 				</div>
 			</div>
@@ -302,6 +430,26 @@ const active = $derived(showcase[activeTab]);
 </main>
 
 <style>
+/* The colours of the In Progress and Completed columns in the app. Each theme sets color-scheme. */
+.board-orange {
+	--board-border: light-dark(#f6ceac, #5c3413);
+	--board-card: light-dark(#fef7f2, #16100c);
+	--board-card-alt: light-dark(#fcf0e4, #24170e);
+}
+.board-green {
+	--board-border: light-dark(#b0ecca, #165231);
+	--board-card: light-dark(#f2fcf6, #0b1511);
+	--board-card-alt: light-dark(#e6f9ee, #0d2017);
+}
+.board-column {
+	border-color: var(--board-border);
+}
+.board-column li {
+	background: var(--board-card);
+}
+.board-column li:nth-child(even) {
+	background: var(--board-card-alt);
+}
 /* Hero screenshot: the theme picker sets data-theme, and without one the system setting decides. */
 .shot-dark {
 	display: none;
