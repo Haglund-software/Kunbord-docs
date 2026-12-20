@@ -2,7 +2,13 @@ import type { Locale } from './i18n.ts';
 
 /** Every text outside the pages, in English. */
 const english = {
+	skipToContent: 'Skip to content',
+	mainMenu: 'Main menu',
 	menu: 'Menu',
+	home: 'Home',
+	docs: 'Docs',
+	docsOverview: 'Overview',
+	docsMenu: 'Docs menu',
 	language: 'Language',
 	onThisPage: 'On this page',
 
@@ -40,7 +46,13 @@ const english = {
 /** The other languages. Texts left out here are shown in English. */
 const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 	no: {
+		skipToContent: 'Hopp til innholdet',
+		mainMenu: 'Hovedmeny',
 		menu: 'Meny',
+		home: 'Hjem',
+		docs: 'Dokumentasjon',
+		docsOverview: 'Oversikt',
+		docsMenu: 'Dokumentasjonsmeny',
 		language: 'Språk',
 		onThisPage: 'På denne siden',
 

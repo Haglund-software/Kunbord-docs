@@ -1,6 +1,5 @@
 <script lang="ts">
 import { en } from '#lib/translations/english.ts';
-import { defaultLocale } from '#lib/i18n.ts';
 import type { IHomeCollabCard } from '#lib/translations/ITranslations.ts';
 import type { Picture } from '@sveltejs/enhanced-img';
 // Desktop hero images (from 1024px up) and the phone and tablet versions (below 1024px).
@@ -80,18 +79,7 @@ const active = $derived(showcase[activeTab]);
 	</div>
 {/snippet}
 
-<main class="min-h-dvh w-full bg-base-100 text-base-content">
-	<!-- ── Top bar: the link to the docs, which are served from the same app ── -->
-	<header class="border-b border-base-300">
-		<nav
-			class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-8"
-			aria-label="Main"
-		>
-			<span class="text-lg font-extrabold tracking-tight">Kunbord</span>
-			<a class="btn btn-ghost btn-sm" href="/{defaultLocale}">Documentation</a>
-		</nav>
-	</header>
-
+<main id="main-content" class="w-full bg-base-100 text-base-content">
 	<!-- ── Hero ── -->
 	<section class="overflow-hidden">
 		<div class="mx-auto max-w-4xl px-6 pt-14 md:px-8 md:pt-20 lg:pt-24">
