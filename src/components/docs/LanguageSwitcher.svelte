@@ -5,7 +5,7 @@ import { localeKey, localeNames, locales, type Locale } from '#lib/i18n.ts';
 
 let { current, label }: { current: Locale; label: string } = $props();
 
-// The path after the language: `/no/guides` gives `/guides`.
+// The path after the language: `/no/docs/guides` gives `/docs/guides`.
 const path = $derived(page.url.pathname.slice(`/${current}`.length));
 
 // The language is saved on click only. Saving it without the reader asking could need consent.

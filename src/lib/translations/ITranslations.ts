@@ -1,4 +1,4 @@
-// Only the keys the landing page (components/pages/index.tsx) reads.
+// Only the keys the home page (components/HomePage.svelte) reads.
 // English is the only language, so there is no locale type.
 
 // ── Home ──────────────────────────────────────────────────────────────────────
@@ -6,6 +6,13 @@
 export interface IHomeCollabCard {
 	title: string;
 	description: string;
+}
+
+/** A list drawn like a column on a Kunbord board. */
+export interface IHomeBoardColumn {
+	title: string;
+	subtitle: string;
+	items: IHomeCollabCard[];
 }
 
 export interface IHomeShowcaseTab {
@@ -24,6 +31,28 @@ export interface IHome {
 		/** Alt text for the large hero app screenshot. */
 		screenshotAlt: string;
 	};
+	openSource: {
+		eyebrow: string;
+		heading: string;
+		subtitle: string;
+		/** Text of the link to the quick start in the docs. */
+		quickStart: string;
+		/** Text of the link to the code on GitHub. */
+		codeLink: string;
+		/** What the reader sets up themselves. */
+		bring: IHomeBoardColumn;
+		/** What `docker compose up` starts for them. */
+		starts: IHomeBoardColumn;
+	};
+	docs: {
+		heading: string;
+		/** Text of the link to the start page of the docs. */
+		docsLink: string;
+		/** Text of the link to the quick start in the docs. */
+		quickStart: string;
+		/** Text of the link that deploys Kunbord on Railway. */
+		railwayLink: string;
+	};
 	collab: {
 		eyebrow: string;
 		heading: string;
@@ -35,19 +64,19 @@ export interface IHome {
 	};
 	ai: {
 		eyebrow: string;
-		headingBefore: string;
-		/** "AI" in the heading, rendered with the gradient highlight. */
-		headingHighlight: string;
+		heading: string;
 		subtitle: string;
 		suggestions: IHomeCollabCard;
 		drafts: IHomeCollabCard;
 		context: IHomeCollabCard;
-		/** Which model runs the AI, with links to its public pages. */
+		/** The reader connects their own model: through which service, with links to its pages. */
 		model: {
 			label: string;
 			body: string;
-			modelLink: string;
-			weightsLink: string;
+			/** Text of the link to the section about this in the quick start. */
+			connectLink: string;
+			gatewayLink: string;
+			modelsLink: string;
 		};
 		/** Small print under the feature cards; the page adds the leading "*". */
 		caveat: string;
@@ -68,8 +97,6 @@ export interface IHome {
 		eyebrow: string;
 		heading: string;
 		subtitle: string;
-		/** Shown in the frame until a tab's screenshot exists. */
-		placeholder: string;
 		tabs: {
 			roles: IHomeShowcaseTab;
 			invites: IHomeShowcaseTab;

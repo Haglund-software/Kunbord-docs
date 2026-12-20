@@ -1,8 +1,8 @@
 <script lang="ts">
 import Toc from '@mdsvex/plugin-toc/Toc.svelte';
 import { page } from '$app/state';
-import Pager from '../../../components/docs/Pager.svelte';
-import UntranslatedNotice from '../../../components/docs/UntranslatedNotice.svelte';
+import Pager from '../../../../components/docs/Pager.svelte';
+import UntranslatedNotice from '../../../../components/docs/UntranslatedNotice.svelte';
 import { ui } from '#lib/ui.ts';
 import type { PageProps } from './$types';
 

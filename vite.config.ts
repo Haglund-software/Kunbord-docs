@@ -33,7 +33,7 @@ export default defineConfig({
 
 		sveltekit({
 			prerender: {
-				entries: ['*', '/en', '/no', '/']
+				entries: ['*', '/en', '/no', '/en/docs', '/no/docs']
 			},
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.

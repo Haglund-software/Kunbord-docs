@@ -1,7 +1,7 @@
 <!-- Credits and links at the bottom of every page. -->
 <script lang="ts">
 import { license, maintainer, privacy, repository, template } from '#lib/footer.ts';
-import { localizeHref, type Locale } from '#lib/i18n.ts';
+import { docsHref, type Locale } from '#lib/i18n.ts';
 import { ui } from '#lib/ui.ts';
 
 let { locale }: { locale: Locale } = $props();
@@ -11,7 +11,7 @@ const texts = $derived(ui(locale));
 const links = $derived([
 	{ href: repository, label: 'GitHub' },
 	{ href: template, label: texts.deploy },
-	...(privacy ? [{ href: localizeHref(privacy, locale), label: texts.privacy }] : [])
+	...(privacy ? [{ href: docsHref(privacy, locale), label: texts.privacy }] : [])
 ]);
 </script>
 

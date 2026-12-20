@@ -9,6 +9,56 @@ export const en: ITranslations = {
 			screenshotAlt:
 				"Kunbord board with four columns of cards showing priorities and categories, including a shared workspace.",
 		},
+		openSource: {
+			eyebrow: "Kunbord is open-source",
+			heading: "You control your data. Host it yourself how you like it.",
+			subtitle:
+				"Run Kunbord on your own server, with your own database. The code is public under the AGPL-3.0 license.",
+			quickStart: "Quick start",
+			codeLink: "View the code on GitHub",
+			bring: {
+				title: "You bring",
+				subtitle: "Set up once",
+				items: [
+					{
+						title: "A server with Docker",
+						description: "Any x64 (amd64) machine, at home or in the cloud.",
+					},
+					{
+						title: "PostgreSQL 17 or newer",
+						description: "Hosted, like Neon, or on your own server.",
+					},
+					{
+						title: "Two encryption keys",
+						description: "Made with one command. Keep them safe.",
+					},
+				],
+			},
+			starts: {
+				title: "Docker Compose starts",
+				subtitle: "Ready with one command",
+				items: [
+					{
+						title: "Kunbord",
+						description: "The web app, and the API behind it.",
+					},
+					{
+						title: "Redis",
+						description: "Included, with nothing for you to set up.",
+					},
+					{
+						title: "Caddy",
+						description: "Serves it all on one address, with rate limits.",
+					},
+				],
+			},
+		},
+		docs: {
+			heading: "Looking for Kunbord documentation?",
+			docsLink: "Read the documentation",
+			quickStart: "Quick start",
+			railwayLink: "One-click deploy on Railway",
+		},
 		collab: {
 			eyebrow: "Built for collaboration",
 			heading: "Work together. Stay organised.",
@@ -36,10 +86,9 @@ export const en: ITranslations = {
 		},
 		ai: {
 			eyebrow: "AI, when you want it",
-			headingBefore: "Kunbord is drizzled with ",
-			headingHighlight: "AI",
+			heading: "Bring your own AI",
 			subtitle:
-				"Optional AI suggestions and item drafts for your kanban boards. AI is off by default: the owner of each workspace turns it on under AI usage in Settings, and nothing lands on your board until you accept it.",
+				"Connect a model, and Kunbord can suggest names and draft items for your boards. AI is off until you set it up, and each workspace owner chooses whether to use it. Nothing lands on your board until you accept it.",
 			suggestions: {
 				title: "Suggested names, descriptions and categories",
 				description:
@@ -56,13 +105,14 @@ export const en: ITranslations = {
 					"Workspace owners choose whether drafts can see other board names, category names and the newest item names on the board.",
 			},
 			model: {
-				label: "The model",
-				body: "Kunbord's AI runs on Qwen3.5 122B A10B, an open-weights model from Alibaba hosted by Databricks. Kunbord reaches it through Neon AI Gateway in Frankfurt, not through Alibaba's own service.",
-				modelLink: "Model details on Neon",
-				weightsLink: "Open weights on Hugging Face",
+				label: "You provide the model",
+				body: "Kunbord doesn't include a model, so you connect your own. For now, that only works through Neon AI Gateway. You need a Neon account, choose one of its chat models, and pay Neon for what you use.",
+				connectLink: "How to connect a model",
+				gatewayLink: "About Neon AI Gateway",
+				modelsLink: "Available models",
 			},
 			caveat:
-				"AI can be wrong. Suggestions and drafts come from a language model and can be inaccurate, incomplete or irrelevant, so check them before you accept them. When you use AI, your prompt and its context are sent to the AI provider in clear text.",
+				"AI can be wrong. Suggestions and drafts come from a language model and can be inaccurate, incomplete or irrelevant, so check them before you accept them. When you use AI, your prompt and its context are sent to Neon and the model's provider in clear text.",
 		},
 		creator: {
 			eyebrow: "Who's behind Kunbord",
@@ -79,7 +129,6 @@ export const en: ITranslations = {
 			eyebrow: "See it in action",
 			heading: "A closer look",
 			subtitle: "Pick a feature to see it in the app.",
-			placeholder: "Screenshot coming soon",
 			tabs: {
 				roles: {
 					tab: "Roles",

@@ -11,8 +11,8 @@ export function isLocale(value: string | undefined): value is Locale {
 	return locales.includes(value as Locale);
 }
 
-/** `/guides` becomes `/no/guides`. Other URLs, files and already localized links are left alone. */
-export function localizeHref(href: string, locale: string | undefined): string {
+/** `/guides` becomes `/no/docs/guides`. Other URLs, files and already localized links are left alone. */
+export function docsHref(href: string, locale: string | undefined): string {
 	if (!href.startsWith('/') || href.startsWith('//')) return href;
 
 	const end = href.search(/[?#]/);
@@ -20,9 +20,9 @@ export function localizeHref(href: string, locale: string | undefined): string {
 	const suffix = end < 0 ? '' : href.slice(end);
 	if (isLocale(path.split('/')[1]) || /\.[^/]+$/.test(path)) return href;
 
-	const prefix = `/${isLocale(locale) ? locale : defaultLocale}`;
+	const prefix = `/${isLocale(locale) ? locale : defaultLocale}/docs`;
 	return `${prefix}${path === '/' ? '' : path}${suffix}`;
 }
 
-/** The localStorage key for the language the reader picked, used by the redirect from `/`. */
+/** The localStorage key for the language the reader picked, saved by the language menu. */
 export const localeKey = 'locale';

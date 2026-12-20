@@ -12,12 +12,12 @@ Every `.mdx` file in `content/` is a page. Its folder decides where it appears i
 
 ```text
 content/en/
-├── index.mdx            /en
+├── index.mdx            /en/docs
 └── guides/              "Guides" section
-    ├── index.mdx        /en/guides
-    ├── install.mdx      /en/guides/install
+    ├── index.mdx        /en/docs/guides
+    ├── install.mdx      /en/docs/guides/install
     └── windows/         "Windows" group
-        └── setup.mdx    /en/guides/windows/setup
+        └── setup.mdx    /en/docs/guides/windows/setup
 ```
 
 - **`en`** is the language. Each language has a folder like this one.
@@ -106,7 +106,7 @@ Only `title` is needed. The others are optional.
 
 ## Link to another page
 
-Leave the language out of the address. The link then opens the page in the reader's language.
+Leave the language and `/docs` out of the address. The link then opens the page in the reader's language.
 
 ```md
 [Install the app](/guides/install)
@@ -123,8 +123,8 @@ Leave the language out of the address. The link then opens the page in the reade
 Create a file with the same path in the other language's folder. Translate the text, but keep the file and folder names.
 
 ```text
-content/en/guides/install.mdx    /en/guides/install
-content/no/guides/install.mdx    /no/guides/install
+content/en/guides/install.mdx    /en/docs/guides/install
+content/no/guides/install.mdx    /no/docs/guides/install
 ```
 
 Until you do, readers see the English page with a notice. English is the default language, so every page needs an English version, or the build stops.

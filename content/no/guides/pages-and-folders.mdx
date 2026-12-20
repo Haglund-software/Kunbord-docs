@@ -12,12 +12,12 @@ Hver `.mdx`-fil i `content/` blir en side på nettstedet. Mappen bestemmer hvor 
 
 ```text
 content/no/
-├── index.mdx            /no
+├── index.mdx            /no/docs
 └── guides/              Seksjonen «Veiledninger»
-    ├── index.mdx        /no/guides
-    ├── install.mdx      /no/guides/install
+    ├── index.mdx        /no/docs/guides
+    ├── install.mdx      /no/docs/guides/install
     └── windows/         Gruppen «Windows»
-        └── setup.mdx    /no/guides/windows/setup
+        └── setup.mdx    /no/docs/guides/windows/setup
 ```
 
 - **`no`** er språket. Hvert språk har sin egen mappe.
@@ -108,7 +108,7 @@ Du må alltid ha med `title`. Resten er valgfritt.
 
 ## Lenk til andre sider
 
-Ikke ta med språket i adressen. Da kommer leseren automatisk til siden på sitt eget språk.
+Ikke ta med språket eller `/docs` i adressen. Da kommer leseren automatisk til siden på sitt eget språk.
 
 ```md
 [Installer appen](/guides/install)
@@ -125,8 +125,8 @@ Ikke ta med språket i adressen. Da kommer leseren automatisk til siden på sitt
 Opprett en fil med samme navn og plassering i mappen til det andre språket. Oversett innholdet, men ikke navnene på filer og mapper.
 
 ```text
-content/en/guides/install.mdx    /en/guides/install
-content/no/guides/install.mdx    /no/guides/install
+content/en/guides/install.mdx    /en/docs/guides/install
+content/no/guides/install.mdx    /no/docs/guides/install
 ```
 
 Før siden er oversatt, ser leserne den engelske teksten og en melding om at oversettelsen mangler. Den engelske siden må alltid finnes. Hvis ikke får du en feil når nettstedet bygges.

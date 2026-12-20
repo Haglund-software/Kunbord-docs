@@ -7,6 +7,7 @@ import type { Locale } from './i18n.ts';
  */
 export const sections: Record<string, { en: string } & Partial<Record<Locale, string>>> = {
 	'': { en: 'Home', no: 'Hjem' },
+	'self-hosting': { en: 'Self-hosting', no: 'Egen server' },
 	guides: { en: 'Guides', no: 'Veiledninger' },
 	account: { en: 'Account', no: 'Konto' },
 	deployment: { en: 'Deployment', no: 'Publisering' }

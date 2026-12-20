@@ -31,9 +31,26 @@ const heading = $derived(title ?? ui(locale)[type]);
 
 <aside class={['mb-[1.25em] alert alert-soft', styles[type]]} aria-label={heading}>
 	<div>
-		<p class="not-prose mb-1 font-semibold">{heading}</p>
+		<p
+			class={[
+				'not-prose mb-1 font-semibold',
+				{ 'note-title': type === 'note', 'tip-title': type === 'tip' }
+			]}
+		>
+			{heading}
+		</p>
 		<div class="text-base-content *:first:mt-0 *:last:mb-0">
 			{@render children?.()}
 		</div>
 	</div>
 </aside>
+
+<style>
+/* The dark theme's blue and green are too dark for text. Each theme sets color-scheme. */
+.note-title {
+	color: light-dark(var(--color-info), var(--color-base-content));
+}
+.tip-title {
+	color: light-dark(var(--color-success), oklch(72% 0.19 142.495));
+}
+</style>

@@ -1,0 +1,115 @@
+---
+title: Quick start
+description: Run Kunbord on your own server with Docker Compose and your own PostgreSQL database.
+order: 1
+---
+
+# Quick start
+
+Run Kunbord on your own server with Docker Compose. You bring the database, and Compose starts everything else.
+
+## What you need
+
+- **An x64 (amd64) machine with [Docker](https://www.docker.com/).** There are no images for ARM.
+- **A PostgreSQL database, version 17 or newer.** It can be hosted, for example by [Neon](https://neon.tech/), or run on your own server. Its user must be allowed to create tables. If you don't have one, [set up a free Neon database](/self-hosting/neon-database).
+
+## Install Kunbord
+
+<Steps>
+
+1. Download the Compose file and the example settings to an empty folder. In Windows PowerShell, write `curl.exe` instead of `curl`.
+
+   ```sh
+   curl -fL -o docker-compose.yml https://github.com/Haglund-software/Kunbord-open/releases/latest/download/docker-compose.yml
+   curl -fL -o .env https://github.com/Haglund-software/Kunbord-open/releases/latest/download/env.example
+   ```
+
+2. Open `.env`, and set `DATABASE_URL` to the address of your database. Keep the single quotes.
+
+   ```sh
+   DATABASE_URL='postgresql://user:password@db.example.com:5432/kunbord?sslmode=verify-full'
+   ```
+
+3. Generate the two encryption keys.
+
+   ```sh
+   docker run --rm alpine sh -c 'for k in ENCRYPTION_MASTER_KEY_1 ENCRYPTION_BLIND_INDEX_KEY; do echo $k=$(head -c 32 /dev/urandom | base64); done'
+   ```
+
+   In `.env`, replace the lines that start with `ENCRYPTION_MASTER_KEY_1` and `ENCRYPTION_BLIND_INDEX_KEY` with the two lines it prints.
+
+4. Start Kunbord. The first start also creates the tables in your database.
+
+   ```sh
+   docker compose up -d
+   ```
+
+5. Open [localhost](http://localhost), and create the first account. It becomes the owner.
+
+</Steps>
+
+<Callout type="warning" title="Keep a copy of the encryption keys">
+
+Without the two keys, nobody can read your data, and they can't be recovered. Store them somewhere safe, apart from your database backups. Never replace them once Kunbord has data.
+
+</Callout>
+
+## Database addresses
+
+| Your database                 | What to do                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Neon                          | Copy the direct address, without `-pooler` in the host name, and change `sslmode=require` to `sslmode=verify-full`. |
+| On the machine running Docker | Use `host.docker.internal` as the host name, and `sslmode=disable`.                                                 |
+
+If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those characters. For example, `p@ss` becomes `p%40ss`.
+
+## Before you invite others
+
+- **Use HTTPS** if people can reach Kunbord from outside your network. Kunbord serves plain HTTP, so put it behind a proxy or tunnel that handles HTTPS.
+- **Set `PUBLIC_URL`** in `.env` to the address people open Kunbord on. Links in emails point there.
+- **Set up email** with the `SMTP_` settings in `.env`. Without it, nobody can reset a forgotten password.
+
+Run `docker compose up -d` again after changing `.env`.
+
+## Connect an AI model
+
+This is optional. Kunbord can suggest names, descriptions and categories, and draft items for you, but it doesn't include a model. You connect your own through [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), the only service Kunbord supports for now. It works wherever your database is.
+
+You need a Neon account with prepaid credits, and a project in a [region that has AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
+
+<Steps>
+
+1. Open your project in the Neon Console, and select **Connect**. The **AI Gateway** tab shows the address and the token.
+2. In `.env`, fill in the three lines that start with `NEON_AI_`.
+
+   ```sh
+   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
+   NEON_AI_GATEWAY_TOKEN=nt_live_...
+   NEON_AI_MODEL=qwen35-122b-a10b
+   ```
+
+3. Apply the change.
+
+   ```sh
+   docker compose up -d
+   ```
+
+4. In Kunbord, open **Settings**, then **AI**, and turn on AI suggestions for your workspace. They are off in every workspace until its owner turns them on.
+
+</Steps>
+
+Start with `qwen35-122b-a10b`, the model in Kunbord's example settings. You can try others from [Neon's list](https://neon.com/docs/ai-gateway/overview#available-models), but not all of them work with Kunbord.
+
+<Callout type="warning" title="What is sent to the model">
+
+When someone asks for a suggestion, their text and its context are sent to Neon and the model's provider. Kunbord's encryption doesn't cover it there.
+
+</Callout>
+
+If suggestions fail, run `docker compose logs backend`. The log shows which setting is missing, or the error code from Neon.
+
+## If it doesn't start
+
+Run `docker compose logs migrate` to see what went wrong with the database. The most common cause is a mistake in `DATABASE_URL`.
+
+The [full setup guide](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md) on GitHub also covers updates, proxies, and changing the port.

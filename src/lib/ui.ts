@@ -32,7 +32,7 @@ const english = {
 
 	footerLinks: 'Links',
 	madeBy: 'Made by',
-	license: 'MIT License',
+	license: 'AGPL-3.0 license',
 	deploy: 'Deploy on Railway',
 	privacy: 'Privacy',
 
@@ -76,7 +76,7 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 
 		footerLinks: 'Lenker',
 		madeBy: 'Laget av',
-		license: 'MIT-lisens',
+		license: 'AGPL-3.0-lisens',
 		deploy: 'Publiser på Railway',
 		privacy: 'Personvern',
 

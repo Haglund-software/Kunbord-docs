@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
 import { page } from '$app/state';
-import { localizeHref } from '#lib/i18n.ts';
+import { docsHref } from '#lib/i18n.ts';
 
 interface Props {
 	title: string;
@@ -18,7 +18,7 @@ let { title, href, description }: Props = $props();
 <div class="card relative border-base-300 bg-base-100 p-4 card-border hover:bg-base-200">
 	<a
 		class="flex items-center justify-between gap-2 font-semibold after:absolute after:inset-0"
-		href={localizeHref(href, page.params.locale)}
+		href={docsHref(href, page.params.locale)}
 	>
 		{title}
 		<span aria-hidden="true">→</span>

@@ -1,6 +1,6 @@
 # Writing docs
 
-This is the full reference. For a step-by-step introduction, open the site and read **Pages and folders** (`/en/guides/pages-and-folders`).
+This is the full reference. For a step-by-step introduction, open the site and read **Pages and folders** (`/en/docs/guides/pages-and-folders`).
 
 Every `.mdx` file under `content/<language>/` is a docs page. The folder structure is the navigation, and each language has its own folder with the same structure.
 
@@ -8,30 +8,30 @@ Every `.mdx` file under `content/<language>/` is a docs page. The folder structu
 content/
 ├── assets/                      ← images shared by every language: ![…](@assets/file.png)
 ├── en/                          ← English (the default language)
-│   ├── index.mdx                → /en                          (home section)
-│   ├── styleguide.mdx           → /en/styleguide               (unlisted, not in the sidebar)
+│   ├── index.mdx                → /en/docs                     (home section)
+│   ├── styleguide.mdx           → /en/docs/styleguide          (unlisted, not in the sidebar)
 │   ├── account/                 → "Account" section
-│   │   ├── index.mdx            → /en/account                  (first item in the section)
-│   │   ├── update-account.mdx   → /en/account/update-account
-│   │   └── delete-account.mdx   → /en/account/delete-account
+│   │   ├── index.mdx            → /en/docs/account             (first item in the section)
+│   │   ├── update-account.mdx   → /en/docs/account/update-account
+│   │   └── delete-account.mdx   → /en/docs/account/delete-account
 │   └── guides/                  → "Guides" section
-│       ├── index.mdx            → /en/guides
-│       ├── getting-started.mdx  → /en/guides/getting-started
-│       ├── images.mdx           → /en/guides/images
-│       └── pages-and-folders.mdx → /en/guides/pages-and-folders
+│       ├── index.mdx            → /en/docs/guides
+│       ├── getting-started.mdx  → /en/docs/guides/getting-started
+│       ├── images.mdx           → /en/docs/guides/images
+│       └── pages-and-folders.mdx → /en/docs/guides/pages-and-folders
 └── no/                          ← Norwegian: the same paths
-    ├── index.mdx                → /no
+    ├── index.mdx                → /no/docs
     └── …
 ```
 
-`/` redirects to the language the reader picked in the language menu, or to `/en`. The languages are set in `src/lib/i18n.ts`: to add one, create its folder here and add it to `localeNames`.
+`/` is the home page, which is in English only. `/en` and `/no` redirect to the docs in that language. The languages are set in `src/lib/i18n.ts`: to add one, create its folder here and add it to `localeNames`.
 
 ## Languages
 
 - **Same paths in every language.** `content/no/guides/install.mdx` is the Norwegian version of `content/en/guides/install.mdx`. The language menu switches between them.
 - **Every page needs a version in the default language,** which is English. The build fails for a page that exists only in another language.
 - **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`). The sample page `account/update-account` is English-only to show this.
-- **Links don't include the language.** Write `[Install](/guides/install)`. On a Norwegian page it goes to `/no/guides/install`, on an English page to `/en/guides/install`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
+- **Links don't include the language.** Leave out `/docs` too: write `[Install](/guides/install)`. On a Norwegian page it goes to `/no/docs/guides/install`, on an English page to `/en/docs/guides/install`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
 - **Text outside the pages** (buttons, labels, notices) is in `src/lib/ui.ts`. Section titles are in `src/lib/sections.ts`. Texts missing in a language are shown in English.
 
 ## Sections
@@ -45,7 +45,7 @@ content/
 
 ## URLs and order
 
-- **URL** = the language, then the file path without `content/<language>/` and without `.mdx`.
+- **URL** = the language, then `/docs/`, then the file path without `content/<language>/` and without `.mdx`.
 - **Sidebar order** inside a section: `index.mdx` first, then lower `order` first, then alphabetical by title.
 - **Previous / next** links at the bottom of each page follow the sidebar order.
 
@@ -75,7 +75,7 @@ MDX is Markdown with JavaScript expressions. In MDX text, write `{` and `<` as c
 
 ## Images
 
-Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption")`. The guide page `/en/guides/images` explains it in full.
+Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption")`. The guide page `/en/docs/guides/images` explains it in full.
 
 - **Where:** `content/assets/` for images every language uses (`@assets/…` works from any page), or a folder next to the page for language-specific screenshots (`./screenshots/…`). Files in `static/` are not optimized.
 - **What the build does:** converts each image to AVIF, with WebP and JPEG or PNG as fallbacks, in full and half width. It also sets `width`, `height`, and lazy loading. An animated GIF loses its animation, and SVGs are used as they are.
@@ -84,7 +84,7 @@ Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption"
 
 ## Components
 
-These work in every `.mdx` page without an import. The style guide (`/en/styleguide`) shows each one.
+These work in every `.mdx` page without an import. The style guide (`/en/docs/styleguide`) shows each one.
 
 | Component                     | Use it for                                  | Example                                                               |
 | ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |

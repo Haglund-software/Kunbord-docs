@@ -89,7 +89,7 @@ export function sidebar(locale: Locale): NavSection[] {
 				isIndex: name === 'index',
 				order: page.metadata.order ?? 100,
 				item: {
-					href: route ? `/${locale}/${route}` : `/${locale}`,
+					href: route ? `/${locale}/docs/${route}` : `/${locale}/docs`,
 					label: page.metadata.sidebarLabel ?? page.metadata.title ?? titleFromFolder(name),
 					fallback: page.locale === locale ? undefined : page.locale
 				} satisfies NavItem

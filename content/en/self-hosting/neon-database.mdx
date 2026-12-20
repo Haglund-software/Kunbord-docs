@@ -1,0 +1,95 @@
+---
+title: Set up a free Neon database
+sidebarLabel: Neon database
+description: Create a free PostgreSQL database on Neon, and connect Kunbord to it.
+order: 2
+---
+
+# Set up a free Neon database
+
+Kunbord needs a PostgreSQL database. [Neon](https://neon.com/) runs one for you, so you don't have to install or update it yourself. The free plan is enough to get started, has no time limit, and doesn't need a credit card.
+
+Before you start, do the first step of the [quick start](/self-hosting/quick-start#install-kunbord), so that you have Kunbord's `.env` file.
+
+## Create the project
+
+<Steps>
+
+1. Sign up or log in at [console.neon.tech](https://console.neon.tech).
+2. Select **New project**, and give it a name, such as `Kunbord`.
+3. Choose the **region** closest to the machine that runs Kunbord. You can't change it later.
+4. Under **Postgres database**, set the database name to `Kunbord` and the version to **18**. Kunbord needs 17 or newer.
+5. Leave the other services as they are, and select **Create project**.
+
+</Steps>
+
+![Neon's Create project window. The database name is Kunbord, and 18 is selected in the list of Postgres versions.](@assets/self-hosting/db-create-project.png 'Name the database and choose Postgres 18.')
+
+## Copy the address
+
+<Steps>
+
+1. Select **Connect** at the top of the sidebar.
+2. Choose the `Kunbord` database, and the role whose name ends in `_owner`. Neon made this role for you. Other roles may not be allowed to create the tables Kunbord needs.
+3. Turn **Connection pooling** off. Kunbord creates and updates its tables each time it starts, and Neon recommends the direct address for that.
+4. Select **Copy snippet**. The address contains the password, so don't share it.
+
+</Steps>
+
+![Neon's Connect window, with the Kunbord database selected, Connection pooling turned off, and Copy snippet below the address.](@assets/self-hosting/db-connect.png 'Connection pooling is off. The role and the address are hidden here.')
+
+## Connect Kunbord
+
+<Steps>
+
+1. In `.env`, paste the address into `DATABASE_URL`, between the single quotes.
+2. Change `sslmode=require` to `sslmode=verify-full`, so that Kunbord also checks that it's talking to the right server. The line now looks like this:
+
+   ```sh
+   DATABASE_URL='postgresql://Kunbord_owner:password@ep-example-123456.eu-central-1.aws.neon.tech/Kunbord?sslmode=verify-full&channel_binding=require'
+   ```
+
+3. Continue with the encryption keys in the [quick start](/self-hosting/quick-start#install-kunbord), and start Kunbord. It creates the tables itself.
+4. Check that it worked. The last line should say `The database is up to date`.
+
+   ```sh
+   docker compose logs migrate
+   ```
+
+</Steps>
+
+## What the free plan includes
+
+| What         | Limit for the project     | If you reach it                                  |
+| ------------ | ------------------------- | ------------------------------------------------ |
+| Running time | 100 compute hours a month | The database stops until the next billing period |
+| Traffic      | 5 GB a month              | The database stops until the next billing period |
+| Storage      | 1 GB                      | Kunbord can't save anything new                  |
+
+At the smallest size, 100 compute hours is about 400 hours of use. Neon pauses the database after 5 minutes without activity, and paused time doesn't count. The first page you open after a pause can take a little longer.
+
+Reaching a limit doesn't delete your data. Neon can change the plan, so see [Neon's plans](https://neon.com/docs/introduction/plans) for the current limits.
+
+<Callout title="AI suggestions are not free">
+
+Neon AI Gateway needs a card and prepaid credits, also on the free plan. Kunbord works without it. See [Connect an AI model](/self-hosting/quick-start#connect-an-ai-model).
+
+</Callout>
+
+## Back up before you update
+
+On the free plan, you can go back up to 6 hours, and keep one snapshot. Before you update Kunbord, open **Backup & Restore** in Neon and select **Create snapshot**.
+
+Keep the encryption keys somewhere else. Without them, a backup can't be read.
+
+## If it can't connect
+
+Run `docker compose logs migrate` to see the error.
+
+| The error mentions                   | What to do                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `permission denied for schema public` | Copy the address again, with the role whose name ends in `_owner`.                                     |
+| `password authentication failed`     | Copy the address again. If you changed the password, percent-encode `@`, `:`, `/`, `?`, `#` and `%`. |
+| `DATABASE_URL must look like`        | Check that you copied the whole address, starting with `postgresql://`.                                |
+
+Run `docker compose up -d` again after changing `.env`.

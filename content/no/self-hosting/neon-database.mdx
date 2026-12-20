@@ -1,0 +1,95 @@
+---
+title: Sett opp en gratis Neon-database
+sidebarLabel: Neon-database
+description: Opprett en gratis PostgreSQL-database hos Neon, og koble Kunbord til den.
+order: 2
+---
+
+# Sett opp en gratis Neon-database
+
+Kunbord trenger en PostgreSQL-database. [Neon](https://neon.com/) drifter den for deg, så du slipper å installere og oppdatere den selv. Gratisplanen holder for å komme i gang, har ingen tidsgrense og krever ikke betalingskort.
+
+Gjør først det første steget i [hurtigstarten](/self-hosting/quick-start#installer-kunbord), så du har `.env`-filen til Kunbord.
+
+## Opprett prosjektet
+
+<Steps>
+
+1. Registrer deg eller logg inn på [console.neon.tech](https://console.neon.tech).
+2. Velg **New project**, og gi prosjektet et navn, for eksempel `Kunbord`.
+3. Velg den **regionen** som er nærmest maskinen som kjører Kunbord. Du kan ikke endre den senere.
+4. Under **Postgres database** setter du databasenavnet til `Kunbord` og versjonen til **18**. Kunbord trenger 17 eller nyere.
+5. La de andre tjenestene stå som de er, og velg **Create project**.
+
+</Steps>
+
+![Vinduet Create project i Neon. Databasenavnet er Kunbord, og 18 er valgt i listen over Postgres-versjoner.](@assets/self-hosting/db-create-project.png 'Gi databasen et navn, og velg Postgres 18.')
+
+## Kopier adressen
+
+<Steps>
+
+1. Velg **Connect** øverst i sidemenyen.
+2. Velg databasen `Kunbord` og rollen som slutter på `_owner`. Den har Neon laget for deg. Andre roller har kanskje ikke lov til å opprette tabellene Kunbord trenger.
+3. Slå av **Connection pooling**. Kunbord oppretter og oppdaterer tabellene sine hver gang det starter, og til det anbefaler Neon den direkte adressen.
+4. Velg **Copy snippet**. Adressen inneholder passordet, så ikke del den med noen.
+
+</Steps>
+
+![Vinduet Connect i Neon, med databasen Kunbord valgt, Connection pooling slått av og Copy snippet under adressen.](@assets/self-hosting/db-connect.png 'Connection pooling er slått av. Rollen og adressen er skjult her.')
+
+## Koble til Kunbord
+
+<Steps>
+
+1. Lim inn adressen i `DATABASE_URL` i `.env`, mellom de enkle anførselstegnene.
+2. Endre `sslmode=require` til `sslmode=verify-full`, så Kunbord også sjekker at det er riktig server som svarer. Linjen ser nå slik ut:
+
+   ```sh
+   DATABASE_URL='postgresql://Kunbord_owner:password@ep-example-123456.eu-central-1.aws.neon.tech/Kunbord?sslmode=verify-full&channel_binding=require'
+   ```
+
+3. Fortsett med krypteringsnøklene i [hurtigstarten](/self-hosting/quick-start#installer-kunbord), og start Kunbord. Tabellene opprettes automatisk.
+4. Sjekk at det virket. Den siste linjen skal være `The database is up to date`:
+
+   ```sh
+   docker compose logs migrate
+   ```
+
+</Steps>
+
+## Dette får du i gratisplanen
+
+| Hva        | Grense for prosjektet    | Hvis du når grensen                              |
+| ---------- | ------------------------ | ------------------------------------------------ |
+| Kjøretid   | 100 compute-timer i måneden | Databasen stopper til neste faktureringsperiode  |
+| Trafikk    | 5 GB i måneden           | Databasen stopper til neste faktureringsperiode  |
+| Lagring    | 1 GB                     | Kunbord kan ikke lagre noe nytt                  |
+
+Med den minste størrelsen tilsvarer 100 compute-timer rundt 400 timers bruk. Neon setter databasen på pause etter 5 minutter uten aktivitet, og pausene teller ikke med. Den første siden du åpner etter en pause, kan bruke litt lengre tid.
+
+Dataene dine blir ikke slettet om du når en grense. Neon kan endre planen, så sjekk [planene til Neon](https://neon.com/docs/introduction/plans) for å se hva som gjelder nå.
+
+<Callout title="KI-forslag er ikke gratis">
+
+Neon AI Gateway krever betalingskort og forhåndsbetalt saldo, også i gratisplanen. Kunbord fungerer uten. Se [Koble til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell).
+
+</Callout>
+
+## Ta sikkerhetskopi før du oppdaterer
+
+Med gratisplanen kan du gå opptil 6 timer tilbake i tid og ha ett øyeblikksbilde (snapshot). Før du oppdaterer Kunbord, åpner du **Backup & Restore** i Neon og velger **Create snapshot**.
+
+Oppbevar krypteringsnøklene et annet sted. Uten dem kan ingen lese sikkerhetskopien.
+
+## Hvis Kunbord ikke får kontakt
+
+Kjør `docker compose logs migrate` for å se feilen.
+
+| Feilen inneholder                     | Slik gjør du det                                                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `permission denied for schema public` | Kopier adressen på nytt med rollen som slutter på `_owner`.                                                |
+| `password authentication failed`      | Kopier adressen på nytt. Har du byttet passord, må du prosentkode `@`, `:`, `/`, `?`, `#` og `%`.         |
+| `DATABASE_URL must look like`         | Sjekk at du kopierte hele adressen, fra og med `postgresql://`.                                            |
+
+Kjør `docker compose up -d` på nytt når du har endret `.env`.

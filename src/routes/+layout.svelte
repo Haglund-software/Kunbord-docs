@@ -23,7 +23,7 @@ $effect(() => {
 <!-- At least as tall as the window, so the footer is at the bottom on short pages too. -->
 <div class="flex min-h-dvh flex-col">
 	<!-- Every page's <main> has this id. -->
-	<a class="btn absolute start-4 top-3 z-10 btn-neutral not-focus:sr-only" href="#main-content">
+	<a class="btn absolute inset-s-4 top-3 z-10 btn-neutral not-focus:sr-only" href="#main-content">
 		{texts.skipToContent}
 	</a>
 	<GlobalAppBar sections={data.sections} locale={data.locale} />

@@ -1,8 +1,8 @@
 <script lang="ts">
 import { afterNavigate } from '$app/navigation';
-import LanguageSwitcher from '../../components/docs/LanguageSwitcher.svelte';
-import Sidebar from '../../components/docs/Sidebar.svelte';
-import ThemeSwitcher from '../../components/docs/ThemeSwitcher.svelte';
+import LanguageSwitcher from '../../../components/docs/LanguageSwitcher.svelte';
+import Sidebar from '../../../components/docs/Sidebar.svelte';
+import ThemeSwitcher from '../../../components/docs/ThemeSwitcher.svelte';
 import { ui } from '#lib/ui.ts';
 import type { LayoutProps } from './$types';
 
