@@ -71,6 +71,15 @@ export function pagePaths(locale: Locale) {
 	return [...pagesFor(locale).keys()].map((path) => path.replace(/(^|\/)index$/, ''));
 }
 
+/**
+ * The Markdown version of a docs page: `/en/docs/guides/images` becomes `/en/docs/guides/images.md`.
+ * The start page, `/en/docs`, becomes `/en/docs/index.md`.
+ */
+export function markdownHref(pathname: string) {
+	const path = pathname.replace(/\/$/, '');
+	return /^\/[^/]+\/docs$/.test(path) ? `${path}/index.md` : `${path}.md`;
+}
+
 const titleFromFolder = (name: string) =>
 	name.charAt(0).toUpperCase() + name.slice(1).replaceAll('-', ' ');
 

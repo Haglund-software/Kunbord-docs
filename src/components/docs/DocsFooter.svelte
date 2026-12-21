@@ -7,7 +7,7 @@
     repository,
     template,
   } from "#lib/footer.ts";
-  import { docsHref, type Locale } from "#lib/i18n.ts";
+  import { defaultLocale, docsHref, type Locale } from "#lib/i18n.ts";
   import { ui } from "#lib/ui.ts";
 
   let { locale }: { locale: Locale } = $props();
@@ -16,6 +16,12 @@
 
   const links = $derived([
     { href: repository, label: "GitHub" },
+    // A text file, not a page of the app, so the browser loads it instead of the router.
+    {
+      href: locale === defaultLocale ? "/llms.txt" : `/${locale}/llms.txt`,
+      label: "llms.txt",
+      reload: true,
+    },
     { href: template, label: texts.deploy },
     ...(privacy
       ? [{ href: docsHref(privacy, locale), label: texts.privacy }]
@@ -38,9 +44,13 @@
     </p>
     <nav aria-label={texts.footerLinks}>
       <ul class="flex flex-wrap gap-x-6 gap-y-1">
-        {#each links as { href, label } (href)}
+        {#each links as { href, label, reload } (href)}
           <li>
-            <a class="link inline-block py-1 link-hover" {href}>{label}</a>
+            <a
+              class="link inline-block py-1 link-hover"
+              {href}
+              data-sveltekit-reload={reload || undefined}>{label}</a
+            >
           </li>
         {/each}
       </ul>

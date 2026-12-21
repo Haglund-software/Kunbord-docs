@@ -22,6 +22,9 @@ const english = {
 	previous: 'Previous',
 	next: 'Next',
 
+	editPage: 'Edit this page on GitHub',
+	viewMarkdown: 'View as Markdown',
+
 	copy: 'Copy',
 	copyCode: 'Copy code',
 	copied: 'Copied',
@@ -65,6 +68,9 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 		pager: 'Forrige og neste side',
 		previous: 'Forrige',
 		next: 'Neste',
+
+		editPage: 'Rediger denne siden på GitHub',
+		viewMarkdown: 'Vis som Markdown',
 
 		copy: 'Kopier',
 		copyCode: 'Kopier koden',

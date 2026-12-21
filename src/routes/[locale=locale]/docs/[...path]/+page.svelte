@@ -1,14 +1,20 @@
 <script lang="ts">
+  import FileText from "@lucide/svelte/icons/file-text";
+  import SquarePen from "@lucide/svelte/icons/square-pen";
   import Toc from "@mdsvex/plugin-toc/Toc.svelte";
   import { page } from "$app/state";
   import Pager from "../../../../components/docs/Pager.svelte";
   import UntranslatedNotice from "../../../../components/docs/UntranslatedNotice.svelte";
+  import { markdownHref } from "#lib/docs.ts";
+  import { editHref } from "#lib/footer.ts";
   import { ui } from "#lib/ui.ts";
   import type { PageProps } from "./$types";
 
   let { data, params }: PageProps = $props();
 
-  const tocLabel = $derived(ui(params.locale).onThisPage);
+  const texts = $derived(ui(params.locale));
+  const tocLabel = $derived(texts.onThisPage);
+  const markdown = $derived(markdownHref(page.url.pathname));
 
   // An untranslated page shows another language's text, so search engines are sent to the original.
   const untranslated = $derived(data.locale !== params.locale);
@@ -27,9 +33,10 @@
     <link rel="canonical" href={original} />
     <meta name="robots" content="noindex" />
   {/if}
+  <link rel="alternate" type="text/markdown" href={markdown} />
 </svelte:head>
 
-<div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem]">
+<div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] mb-6">
   <div>
     {#if untranslated}
       <UntranslatedNotice locale={params.locale} />
@@ -43,6 +50,31 @@
         <data.Content />
       {/key}
     </article>
+    <!-- An untranslated page edits the file it shows, in the default language. The Markdown
+    files are not pages of the app, so the browser loads them instead of the router. -->
+    <ul
+      class="justify-end mt-4 mb-0 flex max-w-[80ch] gap-5 flex-wrap px-4 text-sm text-base-content/70"
+    >
+      <li>
+        <a
+          class="link inline-flex items-center gap-1.5 py-1 link-hover"
+          href={editHref(data.targetPath)}
+        >
+          <SquarePen class="size-4" aria-hidden="true" />{texts.editPage}
+        </a>
+      </li>
+      <li>
+        <a
+          class="link inline-flex items-center gap-1.5 py-1 link-hover"
+          href={markdown}
+          type="text/markdown"
+          data-sveltekit-reload
+        >
+          <FileText class="size-4" aria-hidden="true" />{texts.viewMarkdown}
+        </a>
+      </li>
+    </ul>
+    <div class="divider"></div>
     <Pager sections={data.sections} locale={params.locale} />
   </div>
 

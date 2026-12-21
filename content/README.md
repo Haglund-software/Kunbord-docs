@@ -82,6 +82,23 @@ Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption"
 - **Captions:** the text in quotes after the path becomes the caption. Put an image with a caption on a line of its own.
 - **Where it's set up:** `src/components/mdx/ContentImage.svelte` (loading and captions), and `enhancedImages()` in `vite.config.ts` (formats and sizes).
 
+## Markdown, llms.txt and edit links
+
+Every page is also served as Markdown, for AI tools and for readers who want the source. The build writes them as files, so they work on any static host.
+
+| Address                       | What it is                                                          |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `/en/docs/guides/images.md`   | One page as Markdown: the page's address plus `.md`                 |
+| `/en/docs/index.md`           | The start page of a language                                        |
+| `/llms.txt`                   | The pages in the default language, by section, linking to their `.md` |
+| `/no/llms.txt`                | The same list for another language                                  |
+| `/llms-full.txt`              | Every page in the default language, in one file                     |
+
+- **What changes in the Markdown:** the frontmatter is removed, links get the language, and images become their alt text. Components such as `<Steps>` are left as they are. The code is in `src/lib/server/llms.ts`, and the name and summary at the top of `llms.txt` are in `site` there.
+- **Full addresses** need the domain: set `RAILWAY_PUBLIC_DOMAIN` for the build (see Deployment). Without it, the links are root-relative.
+- **Edit links:** under each page are **Edit this page on GitHub** and **View as Markdown**. The edit link opens the page's `.mdx` file on GitHub. Set your own repository and branch in `docsRepository` and `docsBranch` in `src/lib/footer.ts`.
+- The footer links to the `llms.txt` of the page language.
+
 ## Components
 
 These work in every `.mdx` page without an import. The style guide (`/en/docs/styleguide`) shows each one.

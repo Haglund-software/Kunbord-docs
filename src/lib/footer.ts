@@ -5,5 +5,11 @@ export const repository = 'https://github.com/Haglund-software/Kunbord-open';
 export const license = `${repository}/blob/HEAD/LICENSE`;
 export const template = 'https://railway.com/deploy/kunsvelte-template';
 
+/** The code of this site, for the "Edit this page" link under each page. */
+export const docsRepository = 'https://github.com/Vegard-hd/Kunbord-docs';
+export const docsBranch = 'main';
+/** `/content/en/guides/images.mdx` becomes the page that edits it on GitHub. */
+export const editHref = (file: string) => `${docsRepository}/edit/${docsBranch}${file}`;
+
 /** No variable, no link. `/deployment` explains how to set it. */
 export const privacy = import.meta.env.VITE_PRIVACY_URL;
