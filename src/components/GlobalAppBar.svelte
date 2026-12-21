@@ -4,9 +4,12 @@
   import { page } from "$app/state";
   import type { NavSection } from "#lib/docs.ts";
   import type { Locale } from "#lib/i18n.ts";
+  import docsBlack from "#lib/marketing-assets/docs-black.svg";
+  import docsWhite from "#lib/marketing-assets/docs-white.svg";
   import logoBlack from "#lib/marketing-assets/logo-black.svg";
   import logoWhite from "#lib/marketing-assets/logo-white.svg";
   import { ui } from "#lib/ui.ts";
+  import { fly } from "svelte/transition";
 
   let { sections, locale }: { sections: NavSection[]; locale: Locale } =
     $props();
@@ -49,6 +52,9 @@
     wide.addEventListener("change", closeMenus);
     return () => wide.removeEventListener("change", closeMenus);
   });
+  const onDocs = $derived(
+    page.route.id?.startsWith("/[locale=locale]/docs") ?? false,
+  );
 </script>
 
 {#snippet link(href: string, label: string)}
@@ -65,7 +71,7 @@
   <div
     class="flex min-h-16 items-center justify-between gap-4 px-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
   >
-    <a class="justify-self-start rounded-field p-2" href="/">
+    <a class="flex items-center justify-self-start rounded-field p-2" href="/">
       <!-- The CSS below shows the logo that matches the theme, and hides the other one. -->
       <img
         class="logo-light h-auto w-40 lg:w-64"
@@ -81,6 +87,34 @@
         width="256"
         height="56"
       />
+      {#if onDocs}
+        <!-- Set like the logo's own text, with the space in the SVG: no margin needed. Same height
+        as the logo, so the baselines line up. -->
+        <span
+          class="flex shrink-0"
+          transition:fly|global={{
+            delay: 200,
+            x: 0,
+            y: -100,
+            // duration: 700,
+          }}
+        >
+          <img
+            class="logo-light h-[2.1875rem] w-auto lg:h-14"
+            src={docsBlack}
+            alt="docs"
+            width="113"
+            height="56"
+          />
+          <img
+            class="logo-dark h-[2.1875rem] w-auto lg:h-14"
+            src={docsWhite}
+            alt="docs"
+            width="113"
+            height="56"
+          />
+        </span>
+      {/if}
     </a>
 
     <nav aria-label={texts.mainMenu} onfocusout={closeOnFocusLeave}>

@@ -26,7 +26,7 @@
 >
   <div class="p-6">
     <button
-      class="btn btn-sm lg:hidden"
+      class={["btn btn-sm lg:hidden", open ? "bg-accent btn-active" : ""]}
       type="button"
       aria-expanded={open}
       aria-controls="sidebar"
@@ -36,7 +36,7 @@
     </button>
     {#if showSidebar || open}
       <div
-        transition:slide|global={{ duration: 500 }}
+        transition:slide|global
         id="sidebar"
         class={[
           "sidebar mt-4 w-full rounded-box rounded-e-none border-e bg-base-100 lg:mt-0",

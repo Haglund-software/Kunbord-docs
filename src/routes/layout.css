@@ -82,14 +82,15 @@ inside the item, as the menu's <details> cut off what is outside them. */
 }
 
 @font-face {
-  font-family: "Sora";
-  font-style: normal;
-  font-weight: normal;
-  src: url("../lib/assets/Sora-Regular.latin.woff2") format("woff2");
+  font-family: 'GeneralSans-Variable';
+  src: url("../lib/assets/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
   font-display: swap;
+  font-style: normal;
 }
 
-/* Declaring @font-face alone doesn't apply the font: make Sora the default sans font. */
+/* Declaring @font-face alone doesn't apply the font: make General Sans the default sans font. The name
+must match the font-family above. */
 @theme {
-  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-sans: "GeneralSans-Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
