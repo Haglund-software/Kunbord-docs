@@ -8,11 +8,11 @@
 </script>
 
 <nav aria-label={label} class="text-base-content">
-  <ul class="menu w-full">
+  <ul class="menu min-w-48 max-w-48">
     {#each sections as section (section.key)}
       <li>
-        <details class="mb-4" open>
-          <summary class="w-full flex-1">
+        <details class="mb-4 max-w-48" open>
+          <summary class="text-nowrap flex-1">
             {section.title}
           </summary>
           {#each section.groups as group (group.label)}
@@ -26,7 +26,7 @@
                 <li>
                   <a
                     class={[
-                      "flex items-center justify-between gap-2 rounded-md px-2 py-1 text-sm",
+                      "flex items-center justify-between gap-2 rounded-md px-2 py-1 text-sm text-balance ",
                       current === item.href
                         ? "bg-neutral font-medium text-neutral-content"
                         : "text-base-content hover:bg-neutral hover:text-neutral-content",
