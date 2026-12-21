@@ -1,0 +1,111 @@
+---
+title: Connect OpenObserve
+sidebarLabel: OpenObserve
+description: Send Kunbord's traces, error logs and metrics to OpenObserve with OpenTelemetry.
+order: 1
+---
+
+# Connect OpenObserve
+
+[OpenObserve](https://openobserve.ai/) collects traces, logs and metrics, and shows them in one place. Kunbord's backend can send its data there with OpenTelemetry (OTLP). Add three lines to `.env`, restart Kunbord, and the data shows up in OpenObserve.
+
+Kunbord sends nothing until you set an endpoint. When it does send, it sends:
+
+- **Traces** of requests, calls to other services, and database queries.
+- **Logs**, but only warnings and errors.
+- **Metrics**: the number of requests and how long they take, by route and status code.
+
+IP addresses, user agents, request paths, query strings and ids are removed before anything leaves the server.
+
+Before you start, do the first step of the [quick start](/self-hosting/quick-start), so that you have Kunbord's `.env` file. You also need OpenObserve running, either on your own server or in OpenObserve Cloud. See [OpenObserve's getting started](https://openobserve.ai/docs/getting-started/).
+
+## Copy the address and the token
+
+<Steps>
+
+1. Log in to OpenObserve.
+2. Open **Data sources**, then **Custom**, then **Logs**, and select **OTEL Collector**. OpenObserve shows a ready-made configuration for your organization.
+3. Copy the `endpoint`. It ends in `/api/` and the name of your organization, such as `/api/default`. Kunbord adds `/v1/traces`, `/v1/logs` and `/v1/metrics` itself, so leave them out.
+4. Copy the value after `Authorization:`. It starts with `Basic`, followed by a long token. The token works like a password, so don't share it.
+
+</Steps>
+
+## Connect Kunbord
+
+<Steps>
+
+1. Open `.env`, and fill in the lines under **Monitoring**. Which address to use depends on where OpenObserve runs.
+
+   <Tabs>
+   <Tab label="Same machine">
+
+   OpenObserve runs on the same machine as Kunbord, outside Kunbord's Compose file. Inside the container, `localhost` is Kunbord itself, so use `host.docker.internal` instead.
+
+   ```sh
+   OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:5080/api/default
+   OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+   OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic%20your-token
+   ```
+
+   </Tab>
+   <Tab label="Same Compose file">
+
+   OpenObserve is a service in the same Compose file as Kunbord. Use the name of the service, here `openobserve`.
+
+   ```sh
+   OTEL_EXPORTER_OTLP_ENDPOINT=http://openobserve:5080/api/default
+   OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+   OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic%20your-token
+   ```
+
+   </Tab>
+   <Tab label="Public address or Cloud">
+
+   OpenObserve has its own address, on another server or in OpenObserve Cloud. Use the endpoint you copied, with `https://`.
+
+   ```sh
+   OTEL_EXPORTER_OTLP_ENDPOINT=https://openobserve.example.com/api/your-organization
+   OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+   OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic%20your-token
+   ```
+
+   </Tab>
+   </Tabs>
+
+2. Replace `your-token` with the token you copied, and `default` with your organization if it has another name.
+3. Restart Kunbord.
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Steps>
+
+<Callout type="warning" title="Write the space as %20">
+
+`OTEL_EXPORTER_OTLP_HEADERS` is a list of `key=value` pairs, so write `Authorization=`, then `Basic%20`, then the token. Don't use a space, a colon or quotes, and don't add a `/` at the end of the endpoint.
+
+</Callout>
+
+## Check that it works
+
+<Steps>
+
+1. Open a few pages in Kunbord.
+2. In OpenObserve, open **Traces**. After a minute, you should see requests from the service `kunbord-api`.
+
+</Steps>
+
+**Logs** only show warnings and errors, so it can stay empty while everything works. The full logs are still in `docker compose logs backend`.
+
+## If nothing shows up
+
+Run `docker compose logs backend` to see the error.
+
+| The error mentions        | What to do                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------- |
+| `401` or `Unauthorized`   | Copy the token again, and check that the header starts with `Authorization=Basic%20`.             |
+| `404` or `Not Found`      | Check that the endpoint ends in `/api/` and your organization, with no `/` or `/v1/…` at the end. |
+| `Connection refused`      | Check the address. Inside the container, `localhost` is Kunbord itself: see the tabs above.        |
+
+Run `docker compose up -d` again after changing `.env`. To stop sending data, leave `OTEL_EXPORTER_OTLP_ENDPOINT` empty.
