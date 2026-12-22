@@ -2,6 +2,7 @@
   import "./layout.css";
   import favicon from "#lib/assets/favicon.svg";
   import { ui } from "#lib/ui.ts";
+  import CloudBar from "../components/CloudBar.svelte";
   import DocsFooter from "../components/docs/DocsFooter.svelte";
   import GlobalAppBar from "../components/GlobalAppBar.svelte";
   import type { LayoutProps } from "./$types";
@@ -29,6 +30,7 @@
   >
     {texts.skipToContent}
   </a>
+  <CloudBar locale={data.locale} />
   <GlobalAppBar sections={data.sections} locale={data.locale} />
   <div class="grow">{@render children()}</div>
   <DocsFooter locale={data.locale} />

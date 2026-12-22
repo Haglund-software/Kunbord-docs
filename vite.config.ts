@@ -9,11 +9,18 @@ import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { svelteSitemap } from 'svelte-sitemap/vite'; // <-- Add svelte-sitemap vite plugin
 import { defineConfig, loadEnv } from 'vite';
+// @ts-expect-error: the project has no Node type definitions. The config runs in Node, so the module is there.
+import { readFileSync } from 'node:fs';
 import { mdx_auto_import } from './src/components/mdx/auto-import.ts';
 
 // Railway sets this in builds. On other hosts, set it to your domain, without https://.
 const { RAILWAY_PUBLIC_DOMAIN: domain } = loadEnv('production', '.', 'RAILWAY_');
+
+// Pages search engines shouldn't list: the 404 page, pages not translated yet (noindex), and
+// redirects such as /en.
+const notListed = /<meta[^>]+(noindex|http-equiv="refresh")/;
 
 export default defineConfig({
 	// content/ is outside src/, so the dev server must be allowed to serve it
@@ -61,6 +68,14 @@ export default defineConfig({
 				precompress: true,
 				strict: true
 			})
+		}),
+		// Writes build/sitemap.xml from the built pages. `vite preview` doesn't serve it.
+		svelteSitemap({
+			domain: `https://${domain || 'www.kunbord.com'}`,
+			transform: (_, path) => {
+				const page = readFileSync(`build${path === '/' ? '/index' : path}.html`, 'utf8');
+				return notListed.test(page) ? null : undefined;
+			}
 		})
 	],
 	devtools: { apply: 'serve', clientAuth: true, enabled: false }
