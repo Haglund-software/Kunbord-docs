@@ -6,6 +6,8 @@ export const en: ITranslations = {
 			heading: "Encrypted kanban for you and your team.",
 			subtitle:
 				"Shared workspaces where you assign work and stay in the loop.",
+			getStarted: "Get started",
+			codeLink: "View on GitHub",
 			screenshotAlt:
 				"Kunbord board with four columns of cards showing priorities and categories, including a shared workspace.",
 		},
@@ -78,11 +80,76 @@ export const en: ITranslations = {
 				description:
 					"Archive finished items to keep boards clean, and bring them back whenever you need them.",
 			},
-			ux: {
-				title: "Improved experience",
+			realtime: {
+				title: "Real-time collaboration",
 				description:
-					"A cleaner, faster interface that stays out of your way, on any screen.",
+					"Changes show up for everyone on the board right away, and you're notified the moment an item is assigned to you.",
 			},
+		},
+		security: {
+			eyebrow: "Encrypted at rest",
+			heading: "Encrypted before it reaches the database.",
+			subtitle:
+				"Kunbord uses envelope encryption. Every workspace and user has its own key, and those keys are locked with a master key that stays on the server. A database dump or backup can't be read on its own.",
+			stepsLabel: "How envelope encryption works",
+			steps: {
+				masterKey: {
+					title: "Master key",
+					description:
+						"Kept in the server's settings, never in the database.",
+				},
+				dataKeys: {
+					title: "Data keys",
+					description:
+						"One for each workspace and user, stored locked by the master key.",
+				},
+				content: {
+					title: "Your content",
+					description:
+						"Encrypted with AES-256-GCM before it is saved.",
+				},
+			},
+			encrypted: {
+				title: "Encrypted",
+				subtitle: "Unreadable in a database dump",
+				items: [
+					{
+						title: "Workspace content",
+						description:
+							"Board, item and category names and descriptions.",
+					},
+					{
+						title: "Activity log and notifications",
+						description: "Every log entry and notification text.",
+					},
+					{
+						title: "Usernames",
+						description: "Encrypted with each user's own key.",
+					},
+				],
+			},
+			notCovered: {
+				title: "Not covered",
+				subtitle: "Worth knowing",
+				items: [
+					{
+						title: "Email addresses",
+						description:
+							"Stored unencrypted for now, because sign-in looks them up.",
+					},
+					{
+						title: "Not end-to-end",
+						description:
+							"The server holds the master key, so whoever runs it can read your data.",
+					},
+					{
+						title: "AI requests",
+						description:
+							"If you turn AI on, prompts are sent to Neon and the model's provider in clear text.",
+					},
+				],
+			},
+			detailsLink: "What Kunbord protects, and what it doesn't",
 		},
 		ai: {
 			eyebrow: "AI, when you want it",

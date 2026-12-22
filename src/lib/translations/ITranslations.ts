@@ -28,6 +28,10 @@ export interface IHome {
 	hero: {
 		heading: string;
 		subtitle: string;
+		/** Text of the hero's main button, to the quick start in the docs. */
+		getStarted: string;
+		/** Text of the hero's link to the code on GitHub. */
+		codeLink: string;
 		/** Alt text for the large hero app screenshot. */
 		screenshotAlt: string;
 	};
@@ -60,7 +64,27 @@ export interface IHome {
 		shared: IHomeCollabCard;
 		invite: IHomeCollabCard;
 		archive: IHomeCollabCard;
-		ux: IHomeCollabCard;
+		realtime: IHomeCollabCard;
+	};
+	/** How Kunbord encrypts data at rest, and what that leaves out. */
+	security: {
+		eyebrow: string;
+		heading: string;
+		subtitle: string;
+		/** Accessible name of the list of envelope-encryption steps. */
+		stepsLabel: string;
+		/** The envelope, from the outermost key to the content it protects. */
+		steps: {
+			masterKey: IHomeCollabCard;
+			dataKeys: IHomeCollabCard;
+			content: IHomeCollabCard;
+		};
+		/** What is encrypted. */
+		encrypted: IHomeBoardColumn;
+		/** What the encryption doesn't cover. */
+		notCovered: IHomeBoardColumn;
+		/** Text of the link to the security policy on GitHub. */
+		detailsLink: string;
 	};
 	ai: {
 		eyebrow: string;

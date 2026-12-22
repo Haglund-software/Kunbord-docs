@@ -1,15 +1,24 @@
 <script lang="ts">
-  import type { LucideIcon } from "@lucide/svelte";
+  import {
+    AlarmClockCheck,
+    GitBranch,
+    TrainFront,
+    type LucideIcon,
+  } from "@lucide/svelte";
   import Archive from "@lucide/svelte/icons/archive";
+  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import BookOpenText from "@lucide/svelte/icons/book-open-text";
   import Eye from "@lucide/svelte/icons/eye";
-  import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
+  import FileLock from "@lucide/svelte/icons/file-lock";
+  import KeyRound from "@lucide/svelte/icons/key-round";
+  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import Sparkles from "@lucide/svelte/icons/sparkles";
   import TrainHighSpeed from "@lucide/svelte/icons/train-high-speed";
   import UserRoundPlus from "@lucide/svelte/icons/user-round-plus";
   import Users from "@lucide/svelte/icons/users";
   import WandSparkles from "@lucide/svelte/icons/wand-sparkles";
+  import Wifi from "@lucide/svelte/icons/wifi";
   import type { Picture } from "@sveltejs/enhanced-img";
   import { repository } from "#lib/footer.ts";
   import { defaultLocale, docsHref } from "#lib/i18n.ts";
@@ -37,8 +46,10 @@
   const AI_GATEWAY_URL = "https://neon.com/docs/ai-gateway/overview";
   const AI_MODELS_URL = `${AI_GATEWAY_URL}#available-models`;
 
-  /** TODO: a placeholder. Change it to Kunbord's own template when one-click deploy is ready. */
-  const RAILWAY_DEPLOY_URL = "https://railway.com";
+  /** TODO: set to Kunbord's own Railway template when one-click deploy is ready. The link is hidden until then. */
+  const RAILWAY_DEPLOY_URL: string | undefined = undefined;
+
+  const SECURITY_URL = `${repository}/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt`;
 
   const DOCS = docsHref("/", defaultLocale);
   const QUICK_START = docsHref("/self-hosting/quick-start", defaultLocale);
@@ -54,7 +65,14 @@
     { text: t.collab.shared, Icon: Users },
     { text: t.collab.invite, Icon: UserRoundPlus },
     { text: t.collab.archive, Icon: Archive },
-    { text: t.collab.ux, Icon: MonitorSmartphone },
+    // The app's live-status badge uses Wifi too.
+    { text: t.collab.realtime, Icon: Wifi },
+  ];
+  // The envelope, from the outermost key to the content it locks.
+  const envelopeSteps: FeatureCard[] = [
+    { text: t.security.steps.masterKey, Icon: KeyRound },
+    { text: t.security.steps.dataKeys, Icon: LockKeyhole },
+    { text: t.security.steps.content, Icon: FileLock },
   ];
   const aiCards: FeatureCard[] = [
     { text: t.ai.suggestions, Icon: Sparkles },
@@ -72,6 +90,24 @@
 
   let activeTab = $state(0);
   const active = $derived(showcase[activeTab]);
+  const tabButtons: HTMLButtonElement[] = [];
+
+  // ARIA tabs pattern: only the selected tab is in the Tab order, and the arrow keys, Home and End move between tabs.
+  function onTabKeydown(event: KeyboardEvent) {
+    const last = showcase.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: activeTab === last ? 0 : activeTab + 1,
+      ArrowLeft: activeTab === 0 ? last : activeTab - 1,
+      Home: 0,
+      End: last,
+    };
+    const next = targets[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    activeTab = next;
+    tabButtons[next]?.focus();
+  }
+  type LinkVariant = "default" | "muted" | "info";
 </script>
 
 <svelte:head>
@@ -139,7 +175,21 @@
     </p>
   </div>
 {/snippet}
-
+{#snippet docsButtonLink(href: string, btnText: string, Icons?: LucideIcon[])}
+  <a
+    {href}
+    class={[
+      "btn  [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]",
+    ]}
+  >
+    {btnText}
+    {#if Icons && Icons.length > 0}
+      {#each Icons as Icon}
+        <Icon class="ms-2" />
+      {/each}
+    {/if}
+  </a>
+{/snippet}
 <main id="main-content" class="w-full bg-base-100 text-base-content">
   <!-- ── Hero ── -->
   <section class="overflow-hidden">
@@ -197,21 +247,31 @@
         >
           {t.openSource.subtitle}
         </p>
+        <div class="flex items-start justify-between gap-4">
+          <h2
+            id="docs-heading"
+            class="text-xl font-bold tracking-tight text-balance"
+          >
+            {t.docs.heading}
+          </h2>
+        </div>
+
         <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            class="btn [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
-            href={QUICK_START}
-          >
-            {t.openSource.quickStart}
-          </a>
-          <a
-            class="link inline-flex items-center gap-1 text-sm font-semibold"
-            href={repository}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t.openSource.codeLink}<ArrowUpRight class="size-4" />
-          </a>
+          {@render docsButtonLink(QUICK_START, t.openSource.quickStart, [
+            AlarmClockCheck,
+          ])}
+          <!-- {@render docsButtonLink(DOCS, t.docs.docsLink, [BookOpenText])} -->
+          {@render docsButtonLink(
+            RAILWAY_DEPLOY_URL ?? "",
+            t.docs.railwayLink,
+
+            [TrainFront, ArrowUpRight],
+          )}
+
+          {@render docsButtonLink(repository, t.openSource.codeLink, [
+            GitBranch,
+            ArrowUpRight,
+          ])}
         </div>
       </div>
 
@@ -249,6 +309,7 @@
             </a>
           </div>
         </div>
+        <!-- {#if RAILWAY_DEPLOY_URL} -->
         <div class="border-t border-base-300 px-6 py-5 sm:px-10">
           <a
             class="link inline-flex items-center gap-1 text-sm font-semibold"
@@ -261,18 +322,22 @@
             />
           </a>
         </div>
+        <!-- {/if} -->
       </div>
     </div>
   </section>
 
   <!-- ── Collaboration ── -->
-  <section class="border-t border-base-300">
+  <section aria-labelledby="collab-heading" class="border-t border-base-300">
     <div
       class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-16 md:gap-12 md:px-8 md:py-20"
     >
       <div class="flex flex-col gap-3">
         {@render eyebrow(t.collab.eyebrow)}
-        <h2 class="text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+        <h2
+          id="collab-heading"
+          class="text-2xl font-bold tracking-[-0.02em] md:text-3xl"
+        >
           {t.collab.heading}
         </h2>
         <p
@@ -286,6 +351,66 @@
         {#each collabCards as card (card.text.title)}
           {@render featureCard(card)}
         {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Encryption ── -->
+  <section aria-labelledby="security-heading" class="border-t border-base-300">
+    <div
+      class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-16 md:gap-12 md:px-8 md:py-20"
+    >
+      <div class="flex flex-col gap-3">
+        {@render eyebrow(t.security.eyebrow)}
+        <h2
+          id="security-heading"
+          class="text-2xl font-bold tracking-[-0.02em] md:text-3xl"
+        >
+          {t.security.heading}
+        </h2>
+        <p
+          class="max-w-[52ch] text-base font-light leading-relaxed text-base-content/70 md:text-lg"
+        >
+          {t.security.subtitle}
+        </p>
+      </div>
+
+      <!-- Each key locks the next step. The arrow sits in the gap before a step: above it on phones, to its left from md up. -->
+      <ol aria-label={t.security.stepsLabel} class="grid gap-8 md:grid-cols-3">
+        {#each envelopeSteps as { text, Icon }, index (text.title)}
+          <li
+            class="relative grid grid-cols-[auto_1fr] content-start gap-x-3 gap-y-2 rounded-box border border-base-300 bg-base-200 p-5"
+          >
+            {#if index > 0}
+              <span
+                class="absolute -top-6.5 left-1/2 -translate-x-1/2 text-base-content/50 md:top-1/2 md:-left-6.5 md:translate-x-0 md:-translate-y-1/2"
+                aria-hidden="true"
+              >
+                <ArrowDown class="size-5 md:-rotate-90" />
+              </span>
+            {/if}
+            <Icon class="mt-0.5 size-5" />
+            <h3 class="font-bold tracking-tight">{text.title}</h3>
+            <p class="col-start-2 text-sm leading-relaxed text-base-content/70">
+              {text.description}
+            </p>
+          </li>
+        {/each}
+      </ol>
+
+      <div class="flex flex-col items-start gap-5">
+        <div class="grid w-full gap-4 md:grid-cols-2 md:gap-6">
+          {@render boardColumn(t.security.encrypted, "board-green")}
+          {@render boardColumn(t.security.notCovered, "board-orange")}
+        </div>
+        <a
+          class="link inline-flex items-center gap-1 text-sm font-semibold"
+          href={SECURITY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.security.detailsLink}<ArrowUpRight class="size-4" />
+        </a>
       </div>
     </div>
   </section>
@@ -382,14 +507,18 @@
           role="tablist"
           aria-label={t.showcase.heading}
           class="tabs tabs-border flex-nowrap overflow-x-auto"
+          tabindex="-1"
+          onkeydown={onTabKeydown}
         >
           {#each showcase as item, index (index)}
             <button
+              bind:this={tabButtons[index]}
               type="button"
               role="tab"
               id="showcase-tab-{index}"
               aria-selected={activeTab === index}
               aria-controls="showcase-panel"
+              tabindex={activeTab === index ? 0 : -1}
               class={[
                 "tab whitespace-nowrap",
                 activeTab === index && "tab-active",
