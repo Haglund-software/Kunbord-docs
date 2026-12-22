@@ -1,0 +1,100 @@
+---
+title: Deploy on Railway
+sidebarLabel: Railway
+description: Run Kunbord on Railway, built from its GitHub repository, with a Railway PostgreSQL database.
+order: 3
+---
+
+# Deploy on Railway
+
+Run Kunbord on [Railway](https://railway.com/) instead of your own server. You create a database and three services, each built from a folder of the [Kunbord repository](https://github.com/Haglund-software/Kunbord-open) or your fork of it.
+
+## Create the services
+
+<Steps>
+
+1. Create a project, add a PostgreSQL database and name it `Postgres`. It must be version 17 or newer.
+2. Add three services from the repository, with the names and settings in the table below.
+3. Generate a public domain for `caddy`, on port 80.
+4. Add each service's variables, then deploy.
+5. Open the domain and create the first account. It becomes the owner.
+
+</Steps>
+
+| Service    | Root directory | Healthcheck path    |
+| ---------- | -------------- | ------------------- |
+| `backend`  | `/backend`     | `/api/health/ready` |
+| `frontend` | `/frontend`    | `/health`           |
+| `caddy`    | `/caddy`       | `/health`           |
+
+<Callout type="warning" title="Only caddy is public">
+
+Don't give `backend` or `frontend` a public domain, and don't add a TCP proxy to `caddy`. Either would let visitors fake their address and get around the rate limits.
+
+</Callout>
+
+## Variables
+
+Generate the two encryption keys first. Run this anywhere with Docker:
+
+```sh
+docker run --rm alpine sh -c 'for k in ENCRYPTION_MASTER_KEY_1 ENCRYPTION_BLIND_INDEX_KEY; do echo $k=$(head -c 32 /dev/urandom | base64); done'
+```
+
+### backend
+
+```ini
+PORT=4475
+ASPNETCORE_URLS=http://[::]:4475
+MIGRATE_ON_START=true
+DATABASE_URL=${{Postgres.DATABASE_URL}}?sslmode=require
+PUBLIC_URL=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+ALLOWED_ORIGINS=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+ENCRYPTION_MASTER_KEY_1=<first key>
+ENCRYPTION_BLIND_INDEX_KEY=<second key>
+```
+
+`MIGRATE_ON_START` creates and updates the database tables when the backend starts.
+
+### frontend
+
+```ini
+PORT=3000
+VITE_SITE_ORIGIN=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+```
+
+### caddy
+
+```ini
+PORT=80
+BACKEND_UPSTREAM=${{backend.RAILWAY_PRIVATE_DOMAIN}}:4475
+FRONTEND_UPSTREAM=${{frontend.RAILWAY_PRIVATE_DOMAIN}}:3000
+CLIENT_IP_HEADER=X-Real-IP
+TRUSTED_PROXIES=0.0.0.0/0 ::/0
+TRUSTED_PROXIES_STRICT=off
+```
+
+The last three lines make the rate limits count each visitor. Use them only on Railway.
+
+## Optional settings
+
+Add these to `backend` only if you use them. Some names differ from the ones in Docker Compose's `.env`.
+
+- **Email:** `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__From` and `Smtp__Security`. Without email, nobody can reset a forgotten password.
+- **Sign-up:** `Auth__Registration` is `InviteOnly` (default), `Open` or `Closed`.
+- **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect an AI model](/self-hosting/quick-start#connect-an-ai-model) for the values.
+
+For usage statistics, see [the Umami settings](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/frontend.md#usage-statistics-umami).
+
+## Keep in mind
+
+<Callout type="warning" title="Keep a copy of the encryption keys">
+
+Without the two keys, nobody can read your data, and they can't be recovered. Store them somewhere outside Railway, and never replace them once Kunbord has data.
+
+</Callout>
+
+- **Back up the database before an update.** An update can change the database, and going back to an older version doesn't undo that.
+- **Run one backend replica.**
+- **Own domain:** set `PUBLIC_URL`, `ALLOWED_ORIGINS` and `VITE_SITE_ORIGIN` to its `https://` address.
+- **Old data is not purged.** The [retention jobs](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) are a separate service.

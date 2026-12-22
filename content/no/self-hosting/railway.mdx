@@ -1,0 +1,100 @@
+---
+title: Publiser på Railway
+sidebarLabel: Railway
+description: Kjør Kunbord på Railway, bygget fra GitHub-repoet, med en PostgreSQL-database fra Railway.
+order: 3
+---
+
+# Publiser på Railway
+
+Kjør Kunbord på [Railway](https://railway.com/) i stedet for på din egen server. Du oppretter en database og tre tjenester, som hver bygges fra en mappe i [Kunbord-repoet](https://github.com/Haglund-software/Kunbord-open) eller din fork av det.
+
+## Opprett tjenestene
+
+<Steps>
+
+1. Opprett et prosjekt, legg til en PostgreSQL-database og gi den navnet `Postgres`. Den må være versjon 17 eller nyere.
+2. Legg til tre tjenester fra repoet, med navnene og innstillingene i tabellen under.
+3. Lag et offentlig domene for `caddy`, på port 80.
+4. Legg inn variablene for hver tjeneste, og publiser.
+5. Åpne domenet og opprett den første kontoen. Den blir eieren.
+
+</Steps>
+
+| Tjeneste   | Root directory | Healthcheck path    |
+| ---------- | -------------- | ------------------- |
+| `backend`  | `/backend`     | `/api/health/ready` |
+| `frontend` | `/frontend`    | `/health`           |
+| `caddy`    | `/caddy`       | `/health`           |
+
+<Callout type="warning" title="Bare caddy skal være offentlig">
+
+Ikke gi `backend` eller `frontend` et offentlig domene, og ikke legg til en TCP-proxy på `caddy`. Begge deler lar besøkende forfalske adressen sin og komme utenom trafikkgrensene.
+
+</Callout>
+
+## Variabler
+
+Lag først de to krypteringsnøklene. Kjør dette på en hvilken som helst maskin med Docker:
+
+```sh
+docker run --rm alpine sh -c 'for k in ENCRYPTION_MASTER_KEY_1 ENCRYPTION_BLIND_INDEX_KEY; do echo $k=$(head -c 32 /dev/urandom | base64); done'
+```
+
+### backend
+
+```ini
+PORT=4475
+ASPNETCORE_URLS=http://[::]:4475
+MIGRATE_ON_START=true
+DATABASE_URL=${{Postgres.DATABASE_URL}}?sslmode=require
+PUBLIC_URL=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+ALLOWED_ORIGINS=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+ENCRYPTION_MASTER_KEY_1=<første nøkkel>
+ENCRYPTION_BLIND_INDEX_KEY=<andre nøkkel>
+```
+
+`MIGRATE_ON_START` oppretter og oppdaterer tabellene i databasen når backend starter.
+
+### frontend
+
+```ini
+PORT=3000
+VITE_SITE_ORIGIN=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
+```
+
+### caddy
+
+```ini
+PORT=80
+BACKEND_UPSTREAM=${{backend.RAILWAY_PRIVATE_DOMAIN}}:4475
+FRONTEND_UPSTREAM=${{frontend.RAILWAY_PRIVATE_DOMAIN}}:3000
+CLIENT_IP_HEADER=X-Real-IP
+TRUSTED_PROXIES=0.0.0.0/0 ::/0
+TRUSTED_PROXIES_STRICT=off
+```
+
+De tre siste linjene gjør at trafikkgrensene teller hver besøkende for seg. Bruk dem bare på Railway.
+
+## Valgfrie innstillinger
+
+Legg disse til på `backend` bare hvis du bruker dem. Noen av navnene er andre enn i `.env` for Docker Compose.
+
+- **E-post:** `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__From` og `Smtp__Security`. Uten e-post kan ingen tilbakestille et glemt passord.
+- **Registrering:** `Auth__Registration` er `InviteOnly` (standard), `Open` eller `Closed`.
+- **KI-forslag:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` og `NeonAi__Model`. Se [Koble til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell) for verdiene.
+
+For bruksstatistikk, se [innstillingene for Umami](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/frontend.md#usage-statistics-umami) (på engelsk).
+
+## Husk
+
+<Callout type="warning" title="Ta vare på krypteringsnøklene">
+
+Uten de to nøklene kan ingen lese dataene dine, og nøklene kan ikke gjenopprettes. Oppbevar dem et sted utenfor Railway, og bytt dem aldri ut etter at Kunbord har fått data.
+
+</Callout>
+
+- **Ta sikkerhetskopi av databasen før en oppdatering.** En oppdatering kan endre databasen, og det blir ikke angret av å gå tilbake til en eldre versjon.
+- **Kjør bare én backend-replika.**
+- **Eget domene:** sett `PUBLIC_URL`, `ALLOWED_ORIGINS` og `VITE_SITE_ORIGIN` til `https://`-adressen.
+- **Gamle data slettes ikke.** [Slettejobbene](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) er en egen tjeneste (på engelsk).
