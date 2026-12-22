@@ -50,10 +50,6 @@ export interface IHome {
 	};
 	docs: {
 		heading: string;
-		/** Text of the link to the start page of the docs. */
-		docsLink: string;
-		/** Text of the link to the quick start in the docs. */
-		quickStart: string;
 		/** Text of the link that deploys Kunbord on Railway. */
 		railwayLink: string;
 	};

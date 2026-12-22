@@ -45,10 +45,6 @@ export const en: ITranslations = {
 						description: "The web app, and the API behind it.",
 					},
 					{
-						title: "Redis",
-						description: "Included, with nothing for you to set up.",
-					},
-					{
 						title: "Caddy",
 						description: "Serves it all on one address, with rate limits.",
 					},
@@ -57,8 +53,6 @@ export const en: ITranslations = {
 		},
 		docs: {
 			heading: "Looking for Kunbord documentation?",
-			docsLink: "Read the documentation",
-			quickStart: "Quick start",
 			railwayLink: "One-click deploy on Railway",
 		},
 		collab: {

@@ -1,67 +1,48 @@
 ---
-title: Kunsvelte-docs
+title: Kunbord-dokumentasjon
 sidebarLabel: Velkommen
-description: En mal for dokumentasjon, bygget med SvelteKit 3. Skriv i Markdown, på så mange språk du vil.
+description: Kjør Kunbord, krypterte kanban-tavler for deg og teamet ditt, på din egen server, og koble til andre tjenester.
 order: 0
 ---
 
-# Kunsvelte-docs
+# Kunbord-dokumentasjon
 
-En mal for dokumentasjon, bygget med SvelteKit 3. Du skriver sidene i Markdown, og menyen lages automatisk ut fra mappene dine. Det du ser på nå, er selve malen, så klikk deg gjerne rundt.
+Kunbord er krypterte kanban-tavler for deg og teamet ditt, på din egen server. Her ser du hvordan du setter det opp og kobler det til andre tjenester. Kunbord har åpen kildekode med lisensen AGPL v3, og koden ligger på [GitHub](https://github.com/Haglund-software/Kunbord-open).
 
 <CardGrid>
 	<LinkCard
-		title="Kom i gang"
-		href="/guides/getting-started"
-		description="Kjør nettstedet lokalt, og lag din første side."
+		title="Hurtigstart"
+		href="/self-hosting/quick-start"
+		description="Kjør Kunbord på din egen server med Docker Compose."
 	/>
 	<LinkCard
-		title="Publiser på Railway"
-		href="https://railway.com/deploy/kunsvelte-template"
-		description="Få din egen versjon på nett, med domene og HTTPS."
+		title="Neon-database"
+		href="/self-hosting/neon-database"
+		description="Sett opp en gratis PostgreSQL-database til Kunbord."
 	/>
 </CardGrid>
 
 ## Dette får du
 
-- **Flere språk.** Hvert språk har sin egen mappe. Sider som ikke er oversatt, vises på engelsk.
-- **Lyst og mørkt tema.** Temaet følger innstillingene på enheten, men du kan også bytte i menyen.
-- **Ferdige komponenter.** Bruk infobokser, faner, steg og kort rett i Markdown.
-- **Komprimerte bilder.** Bildene gjøres automatisk om til AVIF og WebP.
-- **Vanlige HTML-filer.** Nettstedet er raskt og kan publiseres nesten hvor som helst.
+- **Kryptert lagring.** Innholdet i arbeidsområdene og brukernavnene krypteres før det lagres i databasen. Les [hva det beskytter, og hva det ikke beskytter](https://github.com/Haglund-software/Kunbord-open/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt) (på engelsk).
+- **Delte arbeidsområder.** Inviter folk med engangslenker, og velg hva hver enkelt kan gjøre.
+- **Direkte oppdatering.** Alle ser endringene med en gang.
+- **Orden på oppgavene.** Dra og slipp, prioritet, kategorier, ansvarlige og arkiv.
+- **Aktivitetslogg.** Administratorer ser hvem som har endret hva, så lenge eieren velger å ta vare på loggen.
+- **KI-forslag, hvis du vil,** til navn, beskrivelser og kategorier. De er avslått til du [kobler til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell).
+- **Tilpasset deg.** Lyst og mørkt tema, på norsk og engelsk.
 
-## Les mer
+## Koble til andre tjenester
 
 <CardGrid>
 	<LinkCard
-		title="Sider og mapper"
-		href="/guides/pages-and-folders"
-		description="Lag sider og seksjoner, og endre rekkefølgen."
+		title="Koble til Redis"
+		href="/connecting-services/connecting-redis"
+		description="Bruk Redis som delt cache. Kunbord virker også uten."
 	/>
 	<LinkCard
-		title="Legg til bilder"
-		href="/guides/images"
-		description="Sett inn skjermbilder med bildetekst og alt-tekst."
-	/>
-	<LinkCard
-		title="Stilguide"
-		href="/styleguide"
-		description="Se alle elementene og komponentene."
-	/>
-	<LinkCard
-		title="Publisering"
-		href="/deployment"
-		description="Bygg nettstedet, og legg det ut på nett."
+		title="Koble til OpenObserve"
+		href="/connecting-services/connecting-openobserve"
+		description="Samle spor, logger og måledata fra Kunbord."
 	/>
 </CardGrid>
-
-## Tilpass malen
-
-| Dette vil du endre        | Fil                     |
-| ------------------------- | ----------------------- |
-| Denne siden               | `content/no/index.mdx`  |
-| Seksjonene i menyen       | `src/lib/sections.ts`   |
-| Språkene                  | `src/lib/i18n.ts`       |
-| Tekst i menyer og knapper | `src/lib/ui.ts`         |
-| Lenkene i bunnteksten     | `src/lib/footer.ts`     |
-| Fargene                   | `src/routes/layout.css` |

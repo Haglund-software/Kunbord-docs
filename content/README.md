@@ -1,26 +1,23 @@
 # Writing docs
 
-This is the full reference. For a step-by-step introduction, open the site and read **Pages and folders** (`/en/docs/guides/pages-and-folders`).
+This is the full reference.
 
 Every `.mdx` file under `content/<language>/` is a docs page. The folder structure is the navigation, and each language has its own folder with the same structure.
 
 ```text
 content/
-├── assets/                      ← images shared by every language: ![…](@assets/file.png)
-├── en/                          ← English (the default language)
-│   ├── index.mdx                → /en/docs                     (home section)
-│   ├── styleguide.mdx           → /en/docs/styleguide          (unlisted, not in the sidebar)
-│   ├── account/                 → "Account" section
-│   │   ├── index.mdx            → /en/docs/account             (first item in the section)
-│   │   ├── update-account.mdx   → /en/docs/account/update-account
-│   │   └── delete-account.mdx   → /en/docs/account/delete-account
-│   └── guides/                  → "Guides" section
-│       ├── index.mdx            → /en/docs/guides
-│       ├── getting-started.mdx  → /en/docs/guides/getting-started
-│       ├── images.mdx           → /en/docs/guides/images
-│       └── pages-and-folders.mdx → /en/docs/guides/pages-and-folders
-└── no/                          ← Norwegian: the same paths
-    ├── index.mdx                → /no/docs
+├── assets/                            ← images shared by every language: ![…](@assets/file.png)
+├── en/                                ← English (the default language)
+│   ├── index.mdx                      → /en/docs              (home section)
+│   ├── styleguide.mdx                 → /en/docs/styleguide   (unlisted, not in the sidebar)
+│   ├── self-hosting/                  → "Self-hosting" section
+│   │   ├── quick-start.mdx            → /en/docs/self-hosting/quick-start
+│   │   └── neon-database.mdx          → /en/docs/self-hosting/neon-database
+│   └── connecting-services/           → "Connecting services" section
+│       ├── connecting-openobserve.mdx → /en/docs/connecting-services/connecting-openobserve
+│       └── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
+└── no/                                ← Norwegian: the same paths
+    ├── index.mdx                      → /no/docs
     └── …
 ```
 
@@ -28,10 +25,10 @@ content/
 
 ## Languages
 
-- **Same paths in every language.** `content/no/guides/install.mdx` is the Norwegian version of `content/en/guides/install.mdx`. The language menu switches between them.
+- **Same paths in every language.** `content/no/self-hosting/quick-start.mdx` is the Norwegian version of `content/en/self-hosting/quick-start.mdx`. The language menu switches between them.
 - **Every page needs a version in the default language,** which is English. The build fails for a page that exists only in another language.
-- **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`). The sample page `account/update-account` is English-only to show this.
-- **Links don't include the language.** Leave out `/docs` too: write `[Install](/guides/install)`. On a Norwegian page it goes to `/no/docs/guides/install`, on an English page to `/en/docs/guides/install`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
+- **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`). The pages under `connecting-services` are English-only, for example.
+- **Links don't include the language.** Leave out `/docs` too: write `[Install](/self-hosting/quick-start)`. On a Norwegian page it goes to `/no/docs/self-hosting/quick-start`, on an English page to `/en/docs/self-hosting/quick-start`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
 - **Text outside the pages** (buttons, labels, notices) is in `src/lib/ui.ts`. Section titles are in `src/lib/sections.ts`. Texts missing in a language are shown in English.
 
 ## Sections
@@ -75,7 +72,7 @@ MDX is Markdown with JavaScript expressions. In MDX text, write `{` and `<` as c
 
 ## Images
 
-Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption")`. The guide page `/en/docs/guides/images` explains it in full.
+Add images with Markdown: `![Alt text](@assets/screenshot.png "Optional caption")`.
 
 - **Where:** `content/assets/` for images every language uses (`@assets/…` works from any page), or a folder next to the page for language-specific screenshots (`./screenshots/…`). Files in `static/` are not optimized.
 - **What the build does:** converts each image to AVIF, with WebP and JPEG or PNG as fallbacks, in full and half width. It also sets `width`, `height`, and lazy loading. An animated GIF loses its animation, and SVGs are used as they are.
@@ -88,14 +85,14 @@ Every page is also served as Markdown, for AI tools and for readers who want the
 
 | Address                       | What it is                                                          |
 | ----------------------------- | ------------------------------------------------------------------- |
-| `/en/docs/guides/images.md`   | One page as Markdown: the page's address plus `.md`                 |
+| `/en/docs/styleguide.md`      | One page as Markdown: the page's address plus `.md`                 |
 | `/en/docs/index.md`           | The start page of a language                                        |
 | `/llms.txt`                   | The pages in the default language, by section, linking to their `.md` |
 | `/no/llms.txt`                | The same list for another language                                  |
 | `/llms-full.txt`              | Every page in the default language, in one file                     |
 
 - **What changes in the Markdown:** the frontmatter is removed, links get the language, and images become their alt text. Components such as `<Steps>` are left as they are. The code is in `src/lib/server/llms.ts`, and the name and summary at the top of `llms.txt` are in `site` there.
-- **Full addresses** need the domain: set `RAILWAY_PUBLIC_DOMAIN` for the build (see Deployment). Without it, the links are root-relative.
+- **Full addresses** need the domain: set `RAILWAY_PUBLIC_DOMAIN` for the build. Without it, the links are root-relative.
 - **Edit links:** under each page are **Edit this page on GitHub** and **View as Markdown**. The edit link opens the page's `.mdx` file on GitHub. Set your own repository and branch in `docsRepository` and `docsBranch` in `src/lib/footer.ts`.
 - The footer links to the `llms.txt` of the page language.
 
@@ -108,7 +105,7 @@ These work in every `.mdx` page without an import. The style guide (`/en/docs/st
 | `<Callout>`                   | Notes and warnings                          | `<Callout type="warning" title="Back up first">…</Callout>`           |
 | `<Tabs>` and `<Tab>`          | The same content in variants (OS, language) | `<Tabs><Tab label="bun">…</Tab><Tab label="npm">…</Tab></Tabs>`       |
 | `<Steps>`                     | Numbered instructions                       | Wrap a numbered Markdown list                                         |
-| `<CardGrid>` and `<LinkCard>` | Links to other pages, as cards              | `<LinkCard title="Install" href="/guides/install" description="…" />` |
+| `<CardGrid>` and `<LinkCard>` | Links to other pages, as cards              | `<LinkCard title="Install" href="/self-hosting/quick-start" description="…" />` |
 | `<Badge>`                     | Small labels                                | `<Badge type="success">New</Badge>`                                   |
 
 - `Callout` types: `note` (default), `tip`, `warning`, `danger`. The default title is the type's name in the page language.

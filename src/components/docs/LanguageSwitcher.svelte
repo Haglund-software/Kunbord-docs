@@ -5,7 +5,7 @@
 
   let { current, label }: { current: Locale; label: string } = $props();
 
-  // The path after the language: `/no/docs/guides` gives `/docs/guides`.
+  // The path after the language: `/no/docs/self-hosting` gives `/docs/self-hosting`.
   const path = $derived(page.url.pathname.slice(`/${current}`.length));
 
   // The language is saved on click only. Saving it without the reader asking could need consent.

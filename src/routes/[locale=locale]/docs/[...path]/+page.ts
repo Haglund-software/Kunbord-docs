@@ -2,12 +2,17 @@ import { error } from '@sveltejs/kit';
 import type {} from '@mdsvex/plugin-toc';
 import type { PluginData } from 'mdsvex';
 import type { Component } from 'svelte';
-import { findPage } from '#lib/docs.ts';
-import type { PageLoad } from './$types';
+import { findPage, pagePaths } from '#lib/docs.ts';
+import { locales } from '#lib/i18n.ts';
+import type { EntryGenerator, PageLoad } from './$types';
 
 const pages = import.meta.glob<{ default: Component; plugin_data?: PluginData }>(
 	'/content/**/*.mdx'
 );
+
+// Every page is built, also one that nothing links to, such as the unlisted style guide.
+export const entries: EntryGenerator = () =>
+	locales.flatMap((locale) => pagePaths(locale).map((path) => ({ locale, path })));
 
 export const load: PageLoad = async ({ params }) => {
 	const match = findPage(params.locale, params.path.replace(/\/$/, ''));

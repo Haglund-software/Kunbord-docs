@@ -1,12 +1,6 @@
 <!-- Credits and links at the bottom of every page. -->
 <script lang="ts">
-  import {
-    license,
-    maintainer,
-    privacy,
-    repository,
-    template,
-  } from "#lib/footer.ts";
+  import { license, maintainer, privacy, repository } from "#lib/footer.ts";
   import { defaultLocale, docsHref, type Locale } from "#lib/i18n.ts";
   import { ui } from "#lib/ui.ts";
 
@@ -22,7 +16,6 @@
       label: "llms.txt",
       reload: true,
     },
-    { href: template, label: texts.deploy },
     ...(privacy
       ? [{ href: docsHref(privacy, locale), label: texts.privacy }]
       : []),

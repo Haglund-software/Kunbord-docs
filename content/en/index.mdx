@@ -1,69 +1,48 @@
 ---
-title: Kunsvelte-docs
+title: Kunbord documentation
 sidebarLabel: Welcome
-description: A starter for documentation sites, built with SvelteKit 3. Write pages in Markdown, in as many languages as you need.
+description: Run Kunbord, encrypted kanban boards for you and your team, on your own server, and connect other services to it.
 order: 0
 ---
 
-# Kunsvelte-docs
+# Kunbord documentation
 
-A starter for documentation sites, built with SvelteKit 3. You write pages in Markdown, and your folders become the menu in the sidebar. This site is the template itself, so you can try everything here first.
-
-
+Kunbord is encrypted, self-hosted kanban boards for you and your team. These pages show how to run it on your own server and connect other services to it. Kunbord is open source under the AGPL v3 license, and the code is on [GitHub](https://github.com/Haglund-software/Kunbord-open).
 
 <CardGrid>
 	<LinkCard
-		title="Getting started"
-		href="/guides/getting-started"
-		description="Run the site on your computer and create your first page."
+		title="Quick start"
+		href="/self-hosting/quick-start"
+		description="Run Kunbord on your own server with Docker Compose."
 	/>
 	<LinkCard
-		title="Deploy on Railway"
-		href="https://railway.com/deploy/kunsvelte-template"
-		description="Put your own copy online, with a domain and HTTPS."
+		title="Neon database"
+		href="/self-hosting/neon-database"
+		description="Set up a free PostgreSQL database for Kunbord."
 	/>
 </CardGrid>
 
 ## What you get
 
-- **Several languages.** Each language has its own folder. Pages that aren't translated yet are shown in English, with a notice.
-- **Light and dark mode.** The site follows the reader's system, and readers can choose for themselves.
-- **Components in Markdown.** Callouts, tabs, steps, and cards work on every page, without importing them.
-- **Smaller images.** The build converts images to AVIF and WebP.
-- **Plain HTML files.** There is no server code, so the site loads fast and can be hosted anywhere.
+- **Encrypted at rest.** Workspace content and usernames are encrypted before they reach the database. See [what that protects, and what it doesn't](https://github.com/Haglund-software/Kunbord-open/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt).
+- **Shared workspaces.** Invite people with single-use links, and choose what each of them can do.
+- **Live updates.** Changes show up for everyone right away.
+- **Organised work.** Drag and drop, priorities, categories, assignees and an archive.
+- **Activity log.** Admins can see who changed what, for as long as the owner chooses to keep it.
+- **Optional AI suggestions** for names, descriptions and categories. They are off until you [connect an AI model](/self-hosting/quick-start#connect-an-ai-model).
+- **Made to fit.** Light and dark mode, in English and Norwegian.
 
-## Learn more
+## Connect other services
 
 <CardGrid>
 	<LinkCard
-		title="Pages and folders"
-		href="/guides/pages-and-folders"
-		description="Add pages and sections, and choose their order."
+		title="Connect Redis"
+		href="/connecting-services/connecting-redis"
+		description="Add Redis as a shared cache. Kunbord works without it."
 	/>
 	<LinkCard
-		title="Adding images"
-		href="/guides/images"
-		description="Add screenshots, captions, and alt text."
-	/>
-	<LinkCard
-		title="Style guide"
-		href="/styleguide"
-		description="See every element and component."
-	/>
-	<LinkCard
-		title="Deployment"
-		href="/deployment"
-		description="Build the site and put it online."
+		title="Connect OpenObserve"
+		href="/connecting-services/connecting-openobserve"
+		description="Collect Kunbord's traces, logs and metrics."
 	/>
 </CardGrid>
-
-## Make it yours
-
-| To change              | Edit                    |
-| ---------------------- | ----------------------- |
-| This page              | `content/en/index.mdx`  |
-| The sidebar sections   | `src/lib/sections.ts`   |
-| The languages          | `src/lib/i18n.ts`       |
-| The buttons and labels | `src/lib/ui.ts`         |
-| The footer links       | `src/lib/footer.ts`     |
-| The colors             | `src/routes/layout.css` |

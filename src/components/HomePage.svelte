@@ -1,6 +1,5 @@
 <script lang="ts">
   import {
-    AlarmClockCheck,
     GitBranch,
     TrainFront,
     type LucideIcon,
@@ -14,7 +13,6 @@
   import KeyRound from "@lucide/svelte/icons/key-round";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import Sparkles from "@lucide/svelte/icons/sparkles";
-  import TrainHighSpeed from "@lucide/svelte/icons/train-high-speed";
   import UserRoundPlus from "@lucide/svelte/icons/user-round-plus";
   import Users from "@lucide/svelte/icons/users";
   import WandSparkles from "@lucide/svelte/icons/wand-sparkles";
@@ -51,7 +49,6 @@
 
   const SECURITY_URL = `${repository}/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt`;
 
-  const DOCS = docsHref("/", defaultLocale);
   const QUICK_START = docsHref("/self-hosting/quick-start", defaultLocale);
   const CONNECT_AI = `${QUICK_START}#connect-an-ai-model`;
 
@@ -107,7 +104,6 @@
     activeTab = next;
     tabButtons[next]?.focus();
   }
-  type LinkVariant = "default" | "muted" | "info";
 </script>
 
 <svelte:head>
@@ -175,11 +171,20 @@
     </p>
   </div>
 {/snippet}
-{#snippet docsButtonLink(href: string, btnText: string, Icons?: LucideIcon[])}
+{#snippet docsButtonLink(
+  href: string,
+  btnText: string,
+  variant: "outline" | "default",
+  Icons?: LucideIcon[],
+)}
   <a
     {href}
     class={[
-      "btn  [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]",
+      `${
+        variant === "outline"
+          ? "btn btn-outline"
+          : "btn  [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
+      }`,
     ]}
   >
     {btnText}
@@ -257,72 +262,31 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
-          {@render docsButtonLink(QUICK_START, t.openSource.quickStart, [
-            AlarmClockCheck,
-          ])}
-          <!-- {@render docsButtonLink(DOCS, t.docs.docsLink, [BookOpenText])} -->
+          {@render docsButtonLink(
+            QUICK_START,
+            t.openSource.quickStart,
+            "default",
+            [BookOpenText],
+          )}
           {@render docsButtonLink(
             RAILWAY_DEPLOY_URL ?? "",
             t.docs.railwayLink,
-
+            "outline",
             [TrainFront, ArrowUpRight],
           )}
 
-          {@render docsButtonLink(repository, t.openSource.codeLink, [
-            GitBranch,
-            ArrowUpRight,
-          ])}
+          {@render docsButtonLink(
+            repository,
+            t.openSource.codeLink,
+            "outline",
+            [GitBranch, ArrowUpRight],
+          )}
         </div>
       </div>
 
       <div class="grid gap-4 md:grid-cols-2 md:gap-6">
         {@render boardColumn(t.openSource.bring, "board-orange")}
         {@render boardColumn(t.openSource.starts, "board-green")}
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Documentation ── -->
-  <section aria-labelledby="docs-heading" class="border-t border-base-300">
-    <div class="mx-auto max-w-xl px-6 py-12">
-      <div class="card card-border overflow-hidden shadow-sm">
-        <div class="flex flex-col gap-6 p-6 sm:p-10">
-          <div class="flex items-start justify-between gap-4">
-            <h2
-              id="docs-heading"
-              class="text-xl font-bold tracking-tight text-balance"
-            >
-              {t.docs.heading}
-            </h2>
-
-            <BookOpenText class="mt-0.5 size-6 shrink-0" />
-          </div>
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              class="btn [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
-              href={DOCS}
-            >
-              {t.docs.docsLink}
-            </a>
-            <a class="link text-sm font-semibold" href={QUICK_START}>
-              {t.docs.quickStart}
-            </a>
-          </div>
-        </div>
-        <!-- {#if RAILWAY_DEPLOY_URL} -->
-        <div class="border-t border-base-300 px-6 py-5 sm:px-10">
-          <a
-            class="link inline-flex items-center gap-1 text-sm font-semibold"
-            href={RAILWAY_DEPLOY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t.docs.railwayLink}<ArrowUpRight class="size-4" /><TrainHighSpeed
-              class="ml-1 size-6"
-            />
-          </a>
-        </div>
-        <!-- {/if} -->
       </div>
     </div>
   </section>

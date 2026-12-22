@@ -11,7 +11,7 @@ export function isLocale(value: string | undefined): value is Locale {
 	return locales.includes(value as Locale);
 }
 
-/** `/guides` becomes `/no/docs/guides`. Other URLs, files and already localized links are left alone. */
+/** `/self-hosting` becomes `/no/docs/self-hosting`. Other URLs, files and already localized links are left alone. */
 export function docsHref(href: string, locale: string | undefined): string {
 	if (!href.startsWith('/') || href.startsWith('//')) return href;
 

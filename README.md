@@ -1,24 +1,21 @@
-# Kunsvelte-docs
+# Kunbord docs
 
-A starter for documentation sites, built with SvelteKit 3. Write pages in Markdown, and your folders become the menu in the sidebar. It supports several languages, and light and dark mode.
+The documentation site for [Kunbord](https://github.com/Haglund-software/Kunbord-open), encrypted, self-hosted kanban boards for you and your team. It covers running Kunbord on your own server and connecting other services to it. The site also has Kunbord's home page, at `/`.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kunsvelte-template)
+To run Kunbord itself, read the [quick start](content/en/self-hosting/quick-start.mdx). The rest of this page is about the site.
 
-**[See the live demo](https://kunsvelte-docs-production.up.railway.app)**
+## Run the site
 
-## Get started
+The site is built with SvelteKit 3, and its pages are written in Markdown, in English and Norwegian. You need [Bun](https://bun.sh) 1.4.5 or later. Node.js works too, with `npm` in place of `bun`.
 
-You need [Bun](https://bun.sh) 1.4.5 or later. Node.js works too, with `npm` in place of `bun`.
-
-1. Select **Use this template** at the top of this page, and create your own repository.
-2. Clone it, and open its folder in a terminal.
-3. Install the packages:
+1. Clone this repository, and open its folder in a terminal.
+2. Install the packages:
 
    ```sh
    bun install
    ```
 
-4. Start the site, and open [localhost:5173](http://localhost:5173):
+3. Start the site, and open [localhost:5173](http://localhost:5173):
 
    ```sh
    bun run dev
@@ -26,12 +23,23 @@ You need [Bun](https://bun.sh) 1.4.5 or later. Node.js works too, with `npm` in 
 
 ## Write pages
 
-Every `.mdx` file in `content/` is a page, and its folder decides where it appears in the sidebar.
+Every `.mdx` file in `content/` is a docs page, and its folder decides where it appears in the sidebar.
 
-- [Pages and folders](https://kunsvelte-docs-production.up.railway.app/en/guides/pages-and-folders): add pages, sections, and languages
-- [Adding images](https://kunsvelte-docs-production.up.railway.app/en/guides/images): screenshots, captions, and alt text
-- [Style guide](https://kunsvelte-docs-production.up.railway.app/en/styleguide): every element and component
-- [content/README.md](content/README.md): the full reference
+- [content/README.md](content/README.md): pages, sections, languages, images and components
+- [Style guide](content/en/styleguide.mdx): every element and component. While the site runs, see it at `/en/docs/styleguide`.
+
+## Where things are
+
+| To change              | Edit                                                             |
+| ---------------------- | ---------------------------------------------------------------- |
+| The home page          | `src/components/HomePage.svelte`                                 |
+| The home page texts    | `src/lib/translations/english.ts`                                |
+| The docs start page    | `content/en/index.mdx` and `content/no/index.mdx`                |
+| The sidebar sections   | `src/lib/sections.ts`                                            |
+| The languages          | `src/lib/i18n.ts`                                                |
+| The buttons and labels | `src/lib/ui.ts`                                                  |
+| The footer links       | `src/lib/footer.ts`                                              |
+| The colors             | `src/routes/layout.css`                                          |
 
 ## Commands
 
@@ -46,8 +54,13 @@ Every `.mdx` file in `content/` is a page, and its folder decides where it appea
 
 ## Deploy
 
-The [Railway template](https://railway.com/deploy/kunsvelte-template) puts the site online without any settings. Turn it into a [Railway Website](https://docs.railway.com/websites) afterwards, and hosting is free. The site is plain HTML files, so it also runs on any other static host. See the [deployment guide](https://kunsvelte-docs-production.up.railway.app/en/deployment).
+`bun run build` makes plain HTML files in `build/`, so the site runs on any static host. These variables are read during the build:
+
+| Variable                | What it does                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RAILWAY_PUBLIC_DOMAIN` | The site's domain, without `https://`, for full addresses in canonical links, `llms.txt` and `sitemap.xml`. The sitemap uses `www.kunbord.com` without it. Railway sets it itself. |
+| `VITE_PRIVACY_URL`      | The address of a privacy page. Without it, there is no privacy link.                                                                        |
 
 ## License
 
-[MIT](LICENSE)
+The code of this site is under the [MIT license](LICENSE). Kunbord itself is under [AGPL v3](https://github.com/Haglund-software/Kunbord-open/blob/HEAD/LICENSE).

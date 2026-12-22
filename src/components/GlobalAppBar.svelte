@@ -160,6 +160,9 @@
       </ul>
     </nav>
   </div>
+  <p class="px-4 pb-2 text-center text-sm font-semibold text-error">
+    {texts.cloudNotice}
+  </p>
 </header>
 
 <style>
@@ -186,10 +189,11 @@
   @media (max-width: 63.99rem) {
     .site-menu {
       position: absolute;
-      inset: 4.25rem 1rem auto auto;
+      /* 2.5rem is the bar above this one, CloudBar. */
+      inset: 6.75rem 1rem auto auto;
       flex-wrap: nowrap;
       inline-size: min(20rem, 100vw - 2rem);
-      max-block-size: calc(100dvh - 5.25rem);
+      max-block-size: calc(100dvh - 7.75rem);
       margin: 0;
       overflow: auto;
       border: 1px solid var(--color-base-300);
@@ -233,7 +237,7 @@
     .docs-menu {
       /* Centred below the bar in browsers without anchor positioning. */
       position: absolute;
-      inset: 4.25rem 0 auto;
+      inset: 6.75rem 0 auto;
       block-size: auto;
       inline-size: max-content;
       min-inline-size: 12rem;

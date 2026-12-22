@@ -60,19 +60,19 @@ function pagesFor(locale: Locale) {
 	return new Map([...pagesIn(defaultLocale), ...pagesIn(locale)]);
 }
 
-/** The page at a URL path, such as `guides/images` or `account`. */
+/** The page at a URL path, such as `self-hosting/quick-start` or `self-hosting`. */
 export function findPage(locale: Locale, path: string) {
 	const pages = pagesFor(locale);
 	return path ? (pages.get(path) ?? pages.get(`${path}/index`)) : pages.get('index');
 }
 
-/** The URL path of every page in a language, such as `guides/images`, or an empty string for the start page. */
+/** The URL path of every page in a language, such as `self-hosting/quick-start`, or an empty string for the start page. */
 export function pagePaths(locale: Locale) {
 	return [...pagesFor(locale).keys()].map((path) => path.replace(/(^|\/)index$/, ''));
 }
 
 /**
- * The Markdown version of a docs page: `/en/docs/guides/images` becomes `/en/docs/guides/images.md`.
+ * The Markdown version of a docs page: `/en/docs/self-hosting/quick-start` becomes `/en/docs/self-hosting/quick-start.md`.
  * The start page, `/en/docs`, becomes `/en/docs/index.md`.
  */
 export function markdownHref(pathname: string) {

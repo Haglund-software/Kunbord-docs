@@ -32,6 +32,8 @@
   {#if untranslated}
     <link rel="canonical" href={original} />
     <meta name="robots" content="noindex" />
+  {:else if data.metadata?.unlisted}
+    <meta name="robots" content="noindex" />
   {/if}
   <link rel="alternate" type="text/markdown" href={markdown} />
 </svelte:head>

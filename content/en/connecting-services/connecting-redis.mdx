@@ -1,0 +1,100 @@
+---
+title: Connect Redis
+sidebarLabel: Redis
+description: Kunbord works without Redis. Use the one in Kunbord's Compose file, or your own.
+order: 2
+---
+
+# Connect Redis
+
+Kunbord doesn't need [Redis](https://redis.io/) to run. Redis is a cache that several backends can share. Kunbord's Compose file runs a single backend, which caches in its own memory. If you want Redis anyway, Compose can start one for you, or you can use your own.
+
+<Callout type="note" title="Needs a version newer than 0.0.2">
+
+Up to version 0.0.2, the Compose file always starts Redis and ignores `REDIS_URL`. To use the settings on this page, [update Kunbord](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md#3-update), including the Compose file.
+
+</Callout>
+
+Before you start, do the first step of the [quick start](/self-hosting/quick-start), so that you have Kunbord's `.env` file.
+
+## Connect Kunbord
+
+<Steps>
+
+1. Open `.env`, and set the lines under **Redis Configuration**. Remove the `#` in front of the lines you use.
+
+   <Tabs label="Redis">
+   <Tab label="Included with Kunbord">
+
+   Kunbord's Compose file has a Redis service that only starts when you ask for it.
+
+   ```sh
+   COMPOSE_PROFILES=redis
+   REDIS_URL=redis:6379
+   ```
+
+   Leave `REDIS_USERNAME` and `REDIS_PASSWORD` empty, because this Redis has no password.
+
+   </Tab>
+   <Tab label="Your own">
+
+   Set the address as `host:port`, and leave `COMPOSE_PROFILES` without `redis`. Fill in the username and password only if your Redis needs them.
+
+   ```sh
+   REDIS_URL=redis.example.com:6379
+   REDIS_USERNAME=
+   REDIS_PASSWORD=
+   ```
+
+   If Redis runs on the same machine as Kunbord, outside Kunbord's Compose file, use `host.docker.internal:6379`. Inside the container, `localhost` is Kunbord itself.
+
+   </Tab>
+   </Tabs>
+
+2. Apply the change.
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Steps>
+
+## Check that it works
+
+Run `docker compose logs backend`. Kunbord is using Redis when neither of these messages shows up shortly after it starts:
+
+- `REDIS_URL is not set: caching in memory only` means that Kunbord didn't get an address. Check that `REDIS_URL` is in `.env`, without a `#` in front.
+- `Redis (REDIS_URL) doesn't answer` means that Kunbord can't connect. Check the address, username and password. For the included Redis, check that `COMPOSE_PROFILES=redis` is set too.
+
+## If Redis stops
+
+Kunbord keeps running on its own memory and the database, and uses Redis again when it's back.
+
+<Callout type="warning" title="Not enough for several backends">
+
+Redis alone doesn't let you run several backends. Live updates still only reach the people connected to the same backend.
+
+</Callout>
+
+## Stop using Redis
+
+<Steps>
+
+1. Remove `COMPOSE_PROFILES=redis` and `REDIS_URL` from `.env`.
+2. Apply the change.
+
+   ```sh
+   docker compose up -d
+   ```
+
+3. If you used the included Redis, remove its container.
+
+   ```sh
+   docker rm -f kunbord-redis
+   ```
+
+</Steps>
+
+The cache holds nothing that needs a backup.
+
+If you're updating from 0.0.2 or older and don't want Redis, run the command in step 3 once. Those versions always started it.

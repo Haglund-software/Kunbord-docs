@@ -3,6 +3,8 @@ import type { Locale } from './i18n.ts';
 /** Every text outside the pages, in English. */
 const english = {
 	skipToContent: 'Skip to content',
+	cloudQuestion: 'Looking for the Kunbord.com SaaS?',
+	cloudNotice: 'Kunbord Cloud will be replaced by the self-hosted version on 11 January 2027.',
 	mainMenu: 'Main menu',
 	menu: 'Menu',
 	home: 'Home',
@@ -36,7 +38,6 @@ const english = {
 	footerLinks: 'Links',
 	madeBy: 'Made by',
 	license: 'AGPL-3.0 license',
-	deploy: 'Deploy on Railway',
 	privacy: 'Privacy',
 
 	// The default titles of <Callout>.
@@ -50,6 +51,8 @@ const english = {
 const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 	no: {
 		skipToContent: 'Hopp til innholdet',
+		cloudQuestion: 'Ser du etter Kunbord.com-tjenesten?',
+		cloudNotice: 'Kunbord Cloud erstattes 11. januar 2027 av Kunbord på egen server.',
 		mainMenu: 'Hovedmeny',
 		menu: 'Meny',
 		home: 'Hjem',
@@ -83,7 +86,6 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 		footerLinks: 'Lenker',
 		madeBy: 'Laget av',
 		license: 'AGPL-3.0-lisens',
-		deploy: 'Publiser på Railway',
 		privacy: 'Personvern',
 
 		note: 'Merk',
