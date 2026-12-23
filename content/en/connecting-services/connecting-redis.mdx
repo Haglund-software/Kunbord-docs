@@ -9,9 +9,9 @@ order: 2
 
 Kunbord doesn't need [Redis](https://redis.io/) to run. Redis is a cache that several backends can share. Kunbord's Compose file runs a single backend, which caches in its own memory. If you want Redis anyway, Compose can start one for you, or you can use your own.
 
-<Callout type="note" title="Needs a version newer than 0.0.2">
+<Callout type="note" title="Needs version 0.0.3 or newer">
 
-Up to version 0.0.2, the Compose file always starts Redis and ignores `REDIS_URL`. To use the settings on this page, [update Kunbord](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md#3-update), including the Compose file.
+Up to version 0.0.2, the Compose file always starts Redis and ignores `REDIS_URL`. To use the settings on this page, [update Kunbord](/self-hosting/update), including the Compose file.
 
 </Callout>
 

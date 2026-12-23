@@ -7,14 +7,30 @@ order: 3
 
 # Publiser på Railway
 
-Kjør Kunbord på [Railway](https://railway.com/) i stedet for på din egen server. Du oppretter en database og tre tjenester, som hver bygges fra en mappe i [Kunbord-repoet](https://github.com/Haglund-software/Kunbord-open) eller din fork av det.
+Kjør Kunbord på [Railway](https://railway.com/) i stedet for på din egen server. Der kjører Kunbord som en database og tre tjenester, som hver bygges fra en mappe i [Kunbord-repoet](https://github.com/Haglund-software/Kunbord-open). Du kan sette dem opp med en mal, eller én etter én.
+
+## Sett opp med malen
+
+Raskest er [Kunbord-malen](https://railway.com/deploy/kunbord). Den oppretter databasen og de tre tjenestene og lager krypteringsnøklene.
+
+<Steps>
+
+1. Åpne [malen](https://railway.com/deploy/kunbord) og sett opp Kunbord fra den.
+2. Når alt er klart, åpner du det offentlige domenet og oppretter den første kontoen. Den blir eieren, så gjør dette med en gang.
+3. Kopier de to `ENCRYPTION_`-variablene fra `backend` og ta vare på dem et sted utenfor Railway.
+
+</Steps>
+
+Du trenger ikke å sette opp e-post. Vil du gjøre det, se [Email provider](/connecting-services/email-provider) (på engelsk).
+
+Har du brukt malen, kan du hoppe over [Opprett tjenestene](#opprett-tjenestene) og [Variabler](#variabler). [Valgfrie innstillinger](#valgfrie-innstillinger) og [Husk](#husk) gjelder alle.
 
 ## Opprett tjenestene
 
 <Steps>
 
 1. Opprett et prosjekt, legg til en PostgreSQL-database og gi den navnet `Postgres`. Den må være versjon 17 eller nyere.
-2. Legg til tre tjenester fra repoet, med navnene og innstillingene i tabellen under.
+2. Legg til tre tjenester fra repoet eller din fork av det, med navnene og innstillingene i tabellen under.
 3. Lag et offentlig domene for `caddy`, på port 80.
 4. Legg inn variablene for hver tjeneste, og publiser.
 5. Åpne domenet og opprett den første kontoen. Den blir eieren.
@@ -80,7 +96,7 @@ De tre siste linjene gjør at trafikkgrensene teller hver besøkende for seg. Br
 
 Legg disse til på `backend` bare hvis du bruker dem. Noen av navnene er andre enn i `.env` for Docker Compose.
 
-- **E-post:** `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__From` og `Smtp__Security`. Uten e-post kan ingen tilbakestille et glemt passord.
+- **E-post:** se [Email provider](/connecting-services/email-provider) (på engelsk). Railway tillater bare SMTP fra og med Pro-abonnementet.
 - **Registrering:** `Auth__Registration` er `InviteOnly` (standard), `Open` eller `Closed`.
 - **KI-forslag:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` og `NeonAi__Model`. Se [Koble til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell) for verdiene.
 
@@ -94,7 +110,7 @@ Uten de to nøklene kan ingen lese dataene dine, og nøklene kan ikke gjenoppret
 
 </Callout>
 
-- **Ta sikkerhetskopi av databasen før en oppdatering.** En oppdatering kan endre databasen, og det blir ikke angret av å gå tilbake til en eldre versjon.
+- **Ta sikkerhetskopi av databasen før en oppdatering.** Se [Oppdater Kunbord](/self-hosting/update#railway).
 - **Kjør bare én backend-replika.**
 - **Eget domene:** sett `PUBLIC_URL`, `ALLOWED_ORIGINS` og `VITE_SITE_ORIGIN` til `https://`-adressen.
 - **Gamle data slettes ikke.** [Slettejobbene](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) er en egen tjeneste (på engelsk).

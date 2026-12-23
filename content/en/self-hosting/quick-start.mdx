@@ -67,7 +67,7 @@ If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those ch
 
 - **Use HTTPS** if people can reach Kunbord from outside your network. Kunbord serves plain HTTP, so put it behind a proxy or tunnel that handles HTTPS.
 - **Set `PUBLIC_URL`** in `.env` to the address people open Kunbord on. Links in emails point there.
-- **Set up email** with the `SMTP_` settings in `.env`. Without it, nobody can reset a forgotten password.
+- **Set up email.** Without it, nobody can reset a forgotten password. See [Email provider](/connecting-services/email-provider).
 
 Run `docker compose up -d` again after changing `.env`.
 
@@ -107,6 +107,10 @@ When someone asks for a suggestion, their text and its context are sent to Neon 
 </Callout>
 
 If suggestions fail, run `docker compose logs backend`. The log shows which setting is missing, or the error code from Neon.
+
+## Keep Kunbord up to date
+
+See [Update Kunbord](/self-hosting/update).
 
 ## If it doesn't start
 

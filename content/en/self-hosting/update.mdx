@@ -1,0 +1,77 @@
+---
+title: Update Kunbord
+sidebarLabel: Update
+description: Update Kunbord to the newest version, with Docker Compose or on Railway.
+order: 4
+---
+
+# Update Kunbord
+
+See what's new in the [release notes](https://github.com/Haglund-software/Kunbord-open/releases) before you update.
+
+<Callout type="warning" title="Back up the database first">
+
+An update can change or remove data, and going back to an older version doesn't undo that. On Neon, create a branch. Elsewhere, use `pg_dump` or your database provider's backup.
+
+</Callout>
+
+## Docker Compose
+
+Run these in the folder with your `docker-compose.yml` and `.env`. In Windows PowerShell, write `curl.exe` instead of `curl`.
+
+### Updating from 0.0.2 or older
+
+Version 0.0.3 made Redis optional. To keep using the Redis in Kunbord's Compose file, add these lines to `.env` before you restart.
+
+```sh
+COMPOSE_PROFILES=redis
+REDIS_URL=redis:6379
+```
+
+If you don't want Redis, remove its old container after the update with `docker rm -f kunbord-redis`.
+
+### Update
+
+<Steps>
+
+1. If `KUNBORD_VERSION` is set in `.env`, change it to the new version, or remove the line to get the newest one. The versions are listed on [Docker Hub](https://hub.docker.com/r/vegdak/kunbord/tags).
+2. Download the new Compose file, because a version can need new settings. This replaces your file, including any changes you made to it.
+
+   ```sh
+   curl -fL -o docker-compose.yml https://github.com/Haglund-software/Kunbord-open/releases/latest/download/docker-compose.yml
+   ```
+
+3. Get the new images and restart.
+
+   ```sh
+   docker compose pull
+   docker compose up -d
+   ```
+
+4. Open Kunbord and check that it works. If it doesn't, run `docker compose logs backend` to see why. The command above can succeed even when the backend has stopped.
+
+</Steps>
+
+Kunbord is down while the database is updated. If `docker compose up -d` ends with an error, run `docker compose logs migrate` to see why.
+
+## Railway
+
+How you update depends on how you set Kunbord up.
+
+<Tabs label="Railway setup">
+<Tab label="From the template">
+
+Railway tells you in the project when the template has an update. Apply it when you're ready.
+
+</Tab>
+<Tab label="From your fork">
+
+Sync your fork with the [Kunbord repository](https://github.com/Haglund-software/Kunbord-open) on GitHub. Railway then deploys the new code, if automatic deploys are on.
+
+</Tab>
+<Tab label="From the Kunbord repository">
+
+Railway doesn't deploy new code by itself here. For `backend`, `frontend` and `caddy`, press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) and select **Deploy Latest Commit**.
+
+</Tab>
+</Tabs>

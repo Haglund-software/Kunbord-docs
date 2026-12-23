@@ -7,14 +7,30 @@ order: 3
 
 # Deploy on Railway
 
-Run Kunbord on [Railway](https://railway.com/) instead of your own server. You create a database and three services, each built from a folder of the [Kunbord repository](https://github.com/Haglund-software/Kunbord-open) or your fork of it.
+Run Kunbord on [Railway](https://railway.com/) instead of your own server. Kunbord runs there as a database and three services, each built from a folder of the [Kunbord repository](https://github.com/Haglund-software/Kunbord-open). You can set them up with a template, or one by one.
+
+## Deploy with the template
+
+The quickest way is the [Kunbord template](https://railway.com/deploy/kunbord). It creates the database and the three services, and generates the encryption keys.
+
+<Steps>
+
+1. Open the [template](https://railway.com/deploy/kunbord), and deploy it.
+2. When it's ready, open the public domain and create the first account. It becomes the owner, so do this right away.
+3. Copy the two `ENCRYPTION_` variables from `backend`, and keep them somewhere outside Railway.
+
+</Steps>
+
+Email is optional. To set it up, see [Email provider](/connecting-services/email-provider).
+
+If you used the template, skip [Create the services](#create-the-services) and [Variables](#variables). [Optional settings](#optional-settings) and [Keep in mind](#keep-in-mind) apply to everyone.
 
 ## Create the services
 
 <Steps>
 
 1. Create a project, add a PostgreSQL database and name it `Postgres`. It must be version 17 or newer.
-2. Add three services from the repository, with the names and settings in the table below.
+2. Add three services from the repository or your fork of it, with the names and settings in the table below.
 3. Generate a public domain for `caddy`, on port 80.
 4. Add each service's variables, then deploy.
 5. Open the domain and create the first account. It becomes the owner.
@@ -80,7 +96,7 @@ The last three lines make the rate limits count each visitor. Use them only on R
 
 Add these to `backend` only if you use them. Some names differ from the ones in Docker Compose's `.env`.
 
-- **Email:** `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__From` and `Smtp__Security`. Without email, nobody can reset a forgotten password.
+- **Email:** see [Email provider](/connecting-services/email-provider). Railway only allows SMTP on the Pro plan and above.
 - **Sign-up:** `Auth__Registration` is `InviteOnly` (default), `Open` or `Closed`.
 - **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect an AI model](/self-hosting/quick-start#connect-an-ai-model) for the values.
 
@@ -94,7 +110,7 @@ Without the two keys, nobody can read your data, and they can't be recovered. St
 
 </Callout>
 
-- **Back up the database before an update.** An update can change the database, and going back to an older version doesn't undo that.
+- **Back up the database before an update.** See [Update Kunbord](/self-hosting/update#railway).
 - **Run one backend replica.**
 - **Own domain:** set `PUBLIC_URL`, `ALLOWED_ORIGINS` and `VITE_SITE_ORIGIN` to its `https://` address.
 - **Old data is not purged.** The [retention jobs](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) are a separate service.

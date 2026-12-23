@@ -1,0 +1,131 @@
+---
+title: Email provider
+sidebarLabel: Email
+description: Set up account emails for Kunbord with an SMTP server or with Resend.
+order: 3
+---
+
+# Email provider
+
+Kunbord sends email to confirm addresses and to reset passwords. It runs without email, but then nobody can reset a forgotten password. Use an SMTP server or [Resend](https://resend.com/).
+
+## Choose one
+
+Set up only one of the two. The backend doesn't start when both are set.
+
+| Provider                    | Choose it when                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [SMTP](#use-an-smtp-server) | You already have an email provider with SMTP. On Railway, this needs the Pro plan or above.                  |
+| [Resend](#use-resend)       | Your host blocks SMTP. It sends over HTTPS, needs a domain you can verify, and needs version 0.0.3 or newer. |
+
+<Callout type="warning" title="Railway blocks SMTP on smaller plans">
+
+Railway only allows [outbound SMTP](https://docs.railway.com/networking/outbound-networking) on the Pro plan and above. On the Free, Trial and Hobby plans, use Resend.
+
+</Callout>
+
+<Callout type="warning" title="Make sure the emails arrive">
+
+Once email is set up, everyone has to confirm their address to sign in, including people with accounts from before. If the emails don't arrive, they can't sign in until you fix or remove the settings.
+
+</Callout>
+
+## Use an SMTP server
+
+Get the host, port, username and password from your email provider.
+
+<Tabs label="SMTP">
+<Tab label="Docker Compose">
+
+1. Set these lines in `.env`.
+
+   ```sh
+   SMTP_HOST=smtp.example.com
+   SMTP_PORT=587
+   SMTP_USERNAME=kunbord@example.com
+   SMTP_PASSWORD=your-password
+   SMTP_FROM=Kunbord <kunbord@example.com>
+   PUBLIC_URL=https://kunbord.example.com
+   ```
+
+2. Apply the change.
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Tab>
+<Tab label="Railway">
+
+Add these variables to the `backend` service, and deploy the change. The names differ from the ones in Docker Compose.
+
+```ini
+Smtp__Host=smtp.example.com
+Smtp__Port=587
+Smtp__Username=kunbord@example.com
+Smtp__Password=your-password
+Smtp__From=Kunbord <kunbord@example.com>
+```
+
+</Tab>
+</Tabs>
+
+The links in the emails point to `PUBLIC_URL`. Kunbord picks the encryption from the port. To set it yourself, use `SMTP_SECURITY` (on Railway `Smtp__Security`) with `StartTls` or `SslOnConnect`.
+
+## Use Resend
+
+<Callout type="note" title="Needs version 0.0.3 or newer">
+
+Older versions only send email over SMTP. [Update Kunbord](/self-hosting/update) first, including the Compose file, which is what passes the Resend settings on to the backend.
+
+</Callout>
+
+<Steps>
+
+1. In [Resend](https://resend.com/), [add and verify your domain](https://resend.com/docs/dashboard/domains/introduction). A subdomain, such as `mail.example.com`, keeps it apart from your other email.
+2. Create an API key.
+3. Choose the sender's address. It must be on the domain you verified.
+4. Apply the change.
+
+   <Tabs label="Resend">
+   <Tab label="Docker Compose">
+
+   Put these two lines in `.env`, and set `PUBLIC_URL` to the address people open Kunbord on.
+
+   ```sh
+   RESEND_API_KEY=re_your_key
+   EMAIL_FROM=Kunbord <kunbord@mail.example.com>
+   ```
+
+   Then run:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   </Tab>
+   <Tab label="Railway">
+
+   Add these two variables to the `backend` service, and deploy the change.
+
+   ```ini
+   RESEND_API_KEY=re_your_key
+   EMAIL_FROM=Kunbord <kunbord@mail.example.com>
+   ```
+
+   </Tab>
+   </Tabs>
+
+</Steps>
+
+## Check that it works
+
+Sign in to Kunbord. If it asks you to confirm your email address, let it send the link again, and check that the email arrives.
+
+If it doesn't, look for `Could not send` in the backend's log. With Docker Compose, run `docker compose logs backend`.
+
+If the backend doesn't start, the same log says why. Check that:
+
+- only one of `SMTP_HOST` and `RESEND_API_KEY` is set (on Railway `Smtp__Host` and `RESEND_API_KEY`)
+- the sender in `SMTP_FROM` or `EMAIL_FROM` is an email address (on Railway `Smtp__From` or `EMAIL_FROM`)
+- `PUBLIC_URL` is a full address, starting with `http://` or `https://`

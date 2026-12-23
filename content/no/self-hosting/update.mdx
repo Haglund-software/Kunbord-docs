@@ -1,0 +1,77 @@
+---
+title: Oppdater Kunbord
+sidebarLabel: Oppdatering
+description: Oppdater Kunbord til nyeste versjon, med Docker Compose eller på Railway.
+order: 4
+---
+
+# Oppdater Kunbord
+
+Les hva som er nytt i [versjonsnotatene](https://github.com/Haglund-software/Kunbord-open/releases) (på engelsk) før du oppdaterer.
+
+<Callout type="warning" title="Ta sikkerhetskopi av databasen først">
+
+En oppdatering kan endre eller fjerne data, og du får dem ikke tilbake ved å gå tilbake til en eldre versjon. På Neon kan du opprette en gren (branch). Ellers bruker du `pg_dump` eller sikkerhetskopien hos databaseleverandøren.
+
+</Callout>
+
+## Docker Compose
+
+Kjør dette i mappen med `docker-compose.yml` og `.env`. I Windows PowerShell skriver du `curl.exe` i stedet for `curl`.
+
+### Oppdatering fra 0.0.2 eller eldre
+
+I versjon 0.0.3 ble Redis valgfritt. Vil du fortsette å bruke Redis fra Kunbords Compose-fil, legger du til disse linjene i `.env` før du starter på nytt.
+
+```sh
+COMPOSE_PROFILES=redis
+REDIS_URL=redis:6379
+```
+
+Vil du ikke ha Redis, kan du fjerne den gamle containeren etter oppdateringen med `docker rm -f kunbord-redis`.
+
+### Oppdater
+
+<Steps>
+
+1. Er `KUNBORD_VERSION` satt i `.env`, må du endre den til den nye versjonen, eller fjerne linjen for å få den nyeste. Versjonene står på [Docker Hub](https://hub.docker.com/r/vegdak/kunbord/tags).
+2. Last ned den nye Compose-filen, fordi en versjon kan trenge nye innstillinger. Dette erstatter filen din, også endringer du har gjort i den.
+
+   ```sh
+   curl -fL -o docker-compose.yml https://github.com/Haglund-software/Kunbord-open/releases/latest/download/docker-compose.yml
+   ```
+
+3. Hent de nye Docker-filene og start på nytt.
+
+   ```sh
+   docker compose pull
+   docker compose up -d
+   ```
+
+4. Åpne Kunbord og sjekk at alt virker. Hvis ikke, finner du årsaken med `docker compose logs backend`, også om Kunbord ikke startet.
+
+</Steps>
+
+Kunbord er nede mens databasen oppdateres. Ender `docker compose up -d` med en feil, kan du se hvorfor med `docker compose logs migrate`.
+
+## Railway
+
+Hvordan du oppdaterer, kommer an på hvordan du satte opp Kunbord.
+
+<Tabs label="Railway-oppsett">
+<Tab label="Fra malen">
+
+Railway sier fra i prosjektet når malen har en oppdatering. Ta den i bruk når det passer deg.
+
+</Tab>
+<Tab label="Fra din fork">
+
+Synkroniser forken din med [Kunbord-repoet](https://github.com/Haglund-software/Kunbord-open) på GitHub. Railway publiserer da den nye koden, hvis automatisk publisering er slått på.
+
+</Tab>
+<Tab label="Fra Kunbord-repoet">
+
+Her publiserer ikke Railway ny kode av seg selv. For `backend`, `frontend` og `caddy` trykker du <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> på Mac) og velger **Deploy Latest Commit**.
+
+</Tab>
+</Tabs>

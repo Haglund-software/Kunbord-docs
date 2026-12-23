@@ -67,9 +67,11 @@ Inneholder passordet `@`, `:`, `/`, `?`, `#` eller `%`, må du prosentkode tegne
 
 - **Bruk HTTPS** hvis Kunbord kan nås utenfra nettverket ditt. Kunbord bruker vanlig HTTP, så sett det bak en proxy eller tunnel som tar seg av HTTPS.
 - **Sett `PUBLIC_URL`** i `.env` til adressen folk åpner Kunbord på. Lenkene i e-postene går dit.
-- **Sett opp e-post** med `SMTP_`-innstillingene i `.env`. Uten e-post kan ingen tilbakestille et glemt passord.
+- **Sett opp e-post.** Uten e-post kan ingen tilbakestille et glemt passord. Se [Email provider](/connecting-services/email-provider) (på engelsk).
 
 Kjør `docker compose up -d` på nytt når du har endret `.env`.
+
+Når det kommer en ny versjon, se [Oppdater Kunbord](/self-hosting/update).
 
 ## Koble til en KI-modell
 

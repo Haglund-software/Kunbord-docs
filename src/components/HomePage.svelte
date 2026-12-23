@@ -44,8 +44,7 @@
   const AI_GATEWAY_URL = "https://neon.com/docs/ai-gateway/overview";
   const AI_MODELS_URL = `${AI_GATEWAY_URL}#available-models`;
 
-  /** TODO: set to Kunbord's own Railway template when one-click deploy is ready. The link is hidden until then. */
-  const RAILWAY_DEPLOY_URL: string | undefined = undefined;
+  const RAILWAY_DEPLOY_URL = "https://railway.com/deploy/kunbord";
 
   const SECURITY_URL = `${repository}/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt`;
 
@@ -269,7 +268,7 @@
             [BookOpenText],
           )}
           {@render docsButtonLink(
-            RAILWAY_DEPLOY_URL ?? "",
+            RAILWAY_DEPLOY_URL,
             t.docs.railwayLink,
             "outline",
             [TrainFront, ArrowUpRight],
