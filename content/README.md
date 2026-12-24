@@ -12,10 +12,10 @@ content/
 │   ├── styleguide.mdx                 → /en/docs/styleguide   (unlisted, not in the sidebar)
 │   ├── self-hosting/                  → "Self-hosting" section
 │   │   ├── quick-start.mdx            → /en/docs/self-hosting/quick-start
-│   │   └── neon-database.mdx          → /en/docs/self-hosting/neon-database
+│   │   └── …
 │   └── connecting-services/           → "Connecting services" section
-│       ├── connecting-openobserve.mdx → /en/docs/connecting-services/connecting-openobserve
-│       └── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
+│       ├── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
+│       └── …
 └── no/                                ← Norwegian: the same paths
     ├── index.mdx                      → /no/docs
     └── …
@@ -27,7 +27,7 @@ content/
 
 - **Same paths in every language.** `content/no/self-hosting/quick-start.mdx` is the Norwegian version of `content/en/self-hosting/quick-start.mdx`. The language menu switches between them.
 - **Every page needs a version in the default language,** which is English. The build fails for a page that exists only in another language.
-- **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`). The pages under `connecting-services` are English-only, for example.
+- **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`).
 - **Links don't include the language.** Leave out `/docs` too: write `[Install](/self-hosting/quick-start)`. On a Norwegian page it goes to `/no/docs/self-hosting/quick-start`, on an English page to `/en/docs/self-hosting/quick-start`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
 - **Text outside the pages** (buttons, labels, notices) is in `src/lib/ui.ts`. Section titles are in `src/lib/sections.ts`. Texts missing in a language are shown in English.
 
@@ -53,7 +53,7 @@ Each page starts with a block like this:
 ```yaml
 ---
 title: Getting started # required
-description: Short summary, used by search engines.
+description: Short summary for search results and link previews, 110 to 155 characters.
 sidebarLabel: Start # shorter text for the sidebar (default: title)
 order: 1 # default 100
 unlisted: false # default false; true hides the page from the sidebar, but keeps the URL working
@@ -62,7 +62,7 @@ draft: false # default false; true shows the page in `bun dev` only
 ---
 ```
 
-Nothing checks this block, so remember the `title`. Without it, the browser tab has no title and the sidebar shows the file name.
+Nothing checks this block, so remember the `title`. Without it, the browser tab only says "Kunbord" and the sidebar shows the file name. The tab and search results add "– Kunbord" to a title that doesn't have the name in it.
 
 ## Writing
 
@@ -92,7 +92,7 @@ Every page is also served as Markdown, for AI tools and for readers who want the
 | `/llms-full.txt`              | Every page in the default language, in one file                     |
 
 - **What changes in the Markdown:** the frontmatter is removed, links get the language, and images become their alt text. Components such as `<Steps>` are left as they are. The code is in `src/lib/server/llms.ts`, and the name and summary at the top of `llms.txt` are in `site` there.
-- **Full addresses** need the domain: set `RAILWAY_PUBLIC_DOMAIN` for the build. Without it, the links are root-relative.
+- **Full addresses** use the domain in `RAILWAY_PUBLIC_DOMAIN`, or `www.kunbord.com` without it. See [Deploy](../README.md#deploy).
 - **Edit links:** under each page are **Edit this page on GitHub** and **View as Markdown**. The edit link opens the page's `.mdx` file on GitHub. Set your own repository and branch in `docsRepository` and `docsBranch` in `src/lib/footer.ts`.
 - The footer links to the `llms.txt` of the page language.
 

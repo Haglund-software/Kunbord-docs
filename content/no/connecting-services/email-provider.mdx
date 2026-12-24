@@ -1,0 +1,131 @@
+---
+title: Sett opp e-post
+sidebarLabel: E-post
+description: La Kunbord sende e-poster som bekrefter adresser og tilbakestiller passord, med SMTP eller Resend. Innstillinger for både Docker Compose og Railway.
+order: 3
+---
+
+# Sett opp e-post
+
+Kunbord sender e-post for å bekrefte adresser og tilbakestille passord. Kunbord virker også uten e-post, men da kan ingen tilbakestille et glemt passord. Bruk en SMTP-server eller [Resend](https://resend.com/).
+
+## Velg én av dem
+
+Sett opp bare én av de to. Backend starter ikke når begge er satt.
+
+| Tjeneste                     | Velg den når                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [SMTP](#bruk-en-smtp-server) | Du allerede har en e-postleverandør med SMTP. På Railway krever det Pro-planen eller høyere.                                          |
+| [Resend](#bruk-resend)       | Leverandøren av serveren din blokkerer SMTP. Resend sender over HTTPS, og krever et domene du kan verifisere og versjon 0.0.3 eller nyere. |
+
+<Callout type="warning" title="Railway blokkerer SMTP på mindre planer">
+
+Railway tillater [utgående SMTP](https://docs.railway.com/networking/outbound-networking) bare på Pro-planen og høyere. Bruk Resend på planene Free, Trial og Hobby.
+
+</Callout>
+
+<Callout type="warning" title="Pass på at e-postene kommer fram">
+
+Når e-post er satt opp, må alle bekrefte adressen sin for å logge inn, også de som hadde konto fra før. Kommer ikke e-postene fram, får de ikke logget inn før du retter eller fjerner innstillingene.
+
+</Callout>
+
+## Bruk en SMTP-server
+
+Du får vert, port, brukernavn og passord fra e-postleverandøren din.
+
+<Tabs label="SMTP">
+<Tab label="Docker Compose">
+
+1. Sett disse linjene i `.env`:
+
+   ```sh
+   SMTP_HOST=smtp.example.com
+   SMTP_PORT=587
+   SMTP_USERNAME=kunbord@example.com
+   SMTP_PASSWORD=ditt-passord
+   SMTP_FROM=Kunbord <kunbord@example.com>
+   PUBLIC_URL=https://kunbord.example.com
+   ```
+
+2. Ta i bruk endringen:
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Tab>
+<Tab label="Railway">
+
+Legg til disse variablene på tjenesten `backend`, og ta i bruk endringen. Navnene er andre enn i Docker Compose:
+
+```ini
+Smtp__Host=smtp.example.com
+Smtp__Port=587
+Smtp__Username=kunbord@example.com
+Smtp__Password=ditt-passord
+Smtp__From=Kunbord <kunbord@example.com>
+```
+
+</Tab>
+</Tabs>
+
+Lenkene i e-postene går til `PUBLIC_URL`. Kunbord velger kryptering ut fra porten. Vil du velge selv, setter du `SMTP_SECURITY` (på Railway `Smtp__Security`) til `StartTls` eller `SslOnConnect`.
+
+## Bruk Resend
+
+<Callout type="note" title="Krever versjon 0.0.3 eller nyere">
+
+Eldre versjoner sender bare e-post med SMTP. [Oppdater Kunbord](/self-hosting/update) først, også Compose-filen, for det er den som sender Resend-innstillingene videre til backend.
+
+</Callout>
+
+<Steps>
+
+1. [Legg til og verifiser domenet ditt](https://resend.com/docs/dashboard/domains/introduction) i [Resend](https://resend.com/). Med et underdomene, for eksempel `mail.example.com`, holder du det atskilt fra den andre e-posten din.
+2. Opprett en API-nøkkel.
+3. Velg avsenderadressen. Den må være på domenet du verifiserte.
+4. Legg inn innstillingene:
+
+   <Tabs label="Resend">
+   <Tab label="Docker Compose">
+
+   Legg inn disse to linjene i `.env`, og sett `PUBLIC_URL` til adressen folk åpner Kunbord på:
+
+   ```sh
+   RESEND_API_KEY=re_din_nøkkel
+   EMAIL_FROM=Kunbord <kunbord@mail.example.com>
+   ```
+
+   Kjør deretter:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   </Tab>
+   <Tab label="Railway">
+
+   Legg til disse to variablene på tjenesten `backend`, og ta i bruk endringen:
+
+   ```ini
+   RESEND_API_KEY=re_din_nøkkel
+   EMAIL_FROM=Kunbord <kunbord@mail.example.com>
+   ```
+
+   </Tab>
+   </Tabs>
+
+</Steps>
+
+## Sjekk at det virker
+
+Logg inn i Kunbord. Blir du bedt om å bekrefte e-postadressen din, velger du **Send lenken på nytt** og sjekker at e-posten kommer fram.
+
+Kommer den ikke fram, ser du etter `Could not send` i loggen til backend. Med Docker Compose kjører du `docker compose logs backend`.
+
+Hvis backend ikke starter, står årsaken i den samme loggen. Sjekk at:
+
+- bare én av `SMTP_HOST` og `RESEND_API_KEY` er satt (på Railway `Smtp__Host` og `RESEND_API_KEY`)
+- avsenderen i `SMTP_FROM` eller `EMAIL_FROM` er en e-postadresse (på Railway `Smtp__From` eller `EMAIL_FROM`)
+- `PUBLIC_URL` er en fullstendig adresse som starter med `http://` eller `https://`

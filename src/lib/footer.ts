@@ -7,7 +7,7 @@ export const license = `${repository}/blob/HEAD/LICENSE`;
 export const cloudApp = 'https://cloud.kunbord.com';
 
 /** The code of this site, for the "Edit this page" link under each page. */
-export const docsRepository = 'https://github.com/Vegard-hd/Kunbord-docs';
+export const docsRepository = 'https://github.com/Haglund-software/Kunbord-docs';
 export const docsBranch = 'main';
 /** `/content/en/self-hosting/quick-start.mdx` becomes the page that edits it on GitHub. */
 export const editHref = (file: string) => `${docsRepository}/edit/${docsBranch}${file}`;

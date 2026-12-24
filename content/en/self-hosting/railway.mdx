@@ -1,11 +1,11 @@
 ---
-title: Deploy on Railway
+title: Deploy Kunbord on Railway
 sidebarLabel: Railway
-description: Run Kunbord on Railway, built from its GitHub repository, with a Railway PostgreSQL database.
+description: Deploy Kunbord on Railway with the ready-made template, or set up the PostgreSQL database and the three services yourself, with every variable you need.
 order: 3
 ---
 
-# Deploy on Railway
+# Deploy Kunbord on Railway
 
 Run Kunbord on [Railway](https://railway.com/) instead of your own server. Kunbord runs there as a database and three services, each built from a folder of the [Kunbord repository](https://github.com/Haglund-software/Kunbord-open). You can set them up with a template, or one by one.
 
@@ -21,7 +21,7 @@ The quickest way is the [Kunbord template](https://railway.com/deploy/kunbord). 
 
 </Steps>
 
-Email is optional. To set it up, see [Email provider](/connecting-services/email-provider).
+Email is optional. See [Set up email](/connecting-services/email-provider).
 
 If you used the template, skip [Create the services](#create-the-services) and [Variables](#variables). [Optional settings](#optional-settings) and [Keep in mind](#keep-in-mind) apply to everyone.
 
@@ -45,7 +45,7 @@ If you used the template, skip [Create the services](#create-the-services) and [
 
 <Callout type="warning" title="Only caddy is public">
 
-Don't give `backend` or `frontend` a public domain, and don't add a TCP proxy to `caddy`. Either would let visitors fake their address and get around the rate limits.
+Don't give `backend` or `frontend` a public domain, and don't add a TCP proxy to `caddy`. Either would let visitors fake their IP address and get around the rate limits.
 
 </Callout>
 
@@ -96,7 +96,7 @@ The last three lines make the rate limits count each visitor. Use them only on R
 
 Add these to `backend` only if you use them. Some names differ from the ones in Docker Compose's `.env`.
 
-- **Email:** see [Email provider](/connecting-services/email-provider). Railway only allows SMTP on the Pro plan and above.
+- **Email:** see [Set up email](/connecting-services/email-provider). Railway only allows SMTP on the Pro plan and above.
 - **Sign-up:** `Auth__Registration` is `InviteOnly` (default), `Open` or `Closed`.
 - **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect an AI model](/self-hosting/quick-start#connect-an-ai-model) for the values.
 

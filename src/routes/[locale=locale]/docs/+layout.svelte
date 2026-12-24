@@ -1,25 +1,25 @@
 <script lang="ts">
+  import { browser } from "$app/env";
   import { afterNavigate } from "$app/navigation";
   import LanguageSwitcher from "../../../components/docs/LanguageSwitcher.svelte";
   import Sidebar from "../../../components/docs/Sidebar.svelte";
   import ThemeSwitcher from "../../../components/docs/ThemeSwitcher.svelte";
   import { ui } from "#lib/ui.ts";
   import type { LayoutProps } from "./$types";
+  import { MediaQuery } from "svelte/reactivity";
   import { slide } from "svelte/transition";
   let { data, children }: LayoutProps = $props();
 
-  // The sidebar is behind a button on narrow screens. The CSS below always shows it on wide ones.
+  // The sidebar is behind a button on narrow screens, and always shown on wide ones. The built HTML
+  // has it too, for search engines and for readers without JavaScript.
+  const wide = new MediaQuery("(min-width: 64rem)", true);
   let open = $state(false);
   afterNavigate(() => {
     open = false;
   });
 
   const texts = $derived(ui(data.locale));
-  let y = $state.raw(0);
-  let showSidebar = $derived(y >= 1024);
 </script>
-
-<svelte:window bind:innerWidth={y} />
 
 <div
   class="mx-auto w-full max-w-7xl lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6"
@@ -34,13 +34,15 @@
     >
       {texts.docsMenu}
     </button>
-    {#if showSidebar || open}
+    {#if wide.current || open}
+      <!-- Hidden in the built HTML until the scripts run, so that it slides open and doesn't blink. -->
       <div
         transition:slide|global
         id="sidebar"
         class={[
           "sidebar mt-4 w-full rounded-box rounded-e-none border-e bg-base-100 lg:mt-0",
           { open },
+          !browser && "hidden noscript:lg:block",
         ]}
       >
         <LanguageSwitcher current={data.locale} label={texts.language} />

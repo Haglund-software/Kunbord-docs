@@ -15,12 +15,14 @@ export const entries: EntryGenerator = () =>
 	locales.flatMap((locale) => pagePaths(locale).map((path) => ({ locale, path })));
 
 export const load: PageLoad = async ({ params }) => {
-	const match = findPage(params.locale, params.path.replace(/\/$/, ''));
+	const path = params.path.replace(/\/$/, '');
+	const match = findPage(params.locale, path);
 	if (!match) error(404, 'Page not found');
 
 	const { default: Content, plugin_data } = await pages[match.file]();
 	return {
 		locale: match.locale,
+		translations: locales.filter((locale) => findPage(locale, path)?.locale === locale),
 		targetPath: match.file,
 		metadata: match.metadata,
 		Content,

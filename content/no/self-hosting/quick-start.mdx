@@ -1,17 +1,18 @@
 ---
-title: Hurtigstart
-description: Kjør Kunbord på din egen server med Docker Compose og din egen PostgreSQL-database.
+title: Hurtigstart med Docker Compose
+sidebarLabel: Hurtigstart
+description: Installer Kunbord på din egen server med Docker Compose og PostgreSQL. Om databasen, krypteringsnøklene, HTTPS, e-post og valgfrie KI-forslag.
 order: 1
 ---
 
-# Hurtigstart
+# Hurtigstart med Docker Compose
 
-Kjør Kunbord på din egen server med Docker Compose. Du stiller med databasen, og Compose starter resten. Redis er valgfritt, se [Koble til Redis](/connecting-services/connecting-redis) (på engelsk).
+Kjør Kunbord på din egen server med Docker Compose. Du stiller med databasen, og Compose starter resten. Redis er valgfritt. Se [Koble til Redis](/connecting-services/connecting-redis).
 
 ## Dette trenger du
 
 - **En x64-maskin (amd64) med [Docker](https://www.docker.com/).** Det finnes ingen versjon for ARM.
-- **En PostgreSQL-database, versjon 17 eller nyere.** Du kan bruke en skytjeneste, for eksempel [Neon](https://neon.tech/), eller din egen server. Databasebrukeren må ha lov til å opprette tabeller. Har du ingen database, kan du [sette opp en gratis hos Neon](/self-hosting/neon-database).
+- **En PostgreSQL-database, versjon 17 eller nyere.** Du kan bruke en skytjeneste, for eksempel [Neon](https://neon.com/), eller din egen server. Databasebrukeren må ha lov til å opprette tabeller. Har du ingen database, kan du [sette opp en gratis hos Neon](/self-hosting/neon-database).
 
 ## Installer Kunbord
 
@@ -67,21 +68,19 @@ Inneholder passordet `@`, `:`, `/`, `?`, `#` eller `%`, må du prosentkode tegne
 
 - **Bruk HTTPS** hvis Kunbord kan nås utenfra nettverket ditt. Kunbord bruker vanlig HTTP, så sett det bak en proxy eller tunnel som tar seg av HTTPS.
 - **Sett `PUBLIC_URL`** i `.env` til adressen folk åpner Kunbord på. Lenkene i e-postene går dit.
-- **Sett opp e-post.** Uten e-post kan ingen tilbakestille et glemt passord. Se [Email provider](/connecting-services/email-provider) (på engelsk).
+- **[Sett opp e-post](/connecting-services/email-provider).** Uten e-post kan ingen tilbakestille et glemt passord.
 
 Kjør `docker compose up -d` på nytt når du har endret `.env`.
 
-Når det kommer en ny versjon, se [Oppdater Kunbord](/self-hosting/update).
-
 ## Koble til en KI-modell
 
-Dette er valgfritt. Kunbord kan foreslå navn, beskrivelser og kategorier og lage utkast til oppgaver, men har ingen innebygd modell. Du kobler til din egen gjennom [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), som er den eneste tjenesten Kunbord støtter foreløpig. Det fungerer uansett hvor databasen din ligger.
+Dette er valgfritt. Kunbord kan foreslå navn, beskrivelser og kategorier og lage utkast til elementer, men har ingen innebygd modell. Du kobler til din egen gjennom [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), som er den eneste tjenesten Kunbord støtter foreløpig. Det fungerer uansett hvor databasen din ligger.
 
 Du trenger en Neon-konto med forhåndsbetalt saldo, og et prosjekt i en [region som har AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
 
 <Steps>
 
-1. Åpne prosjektet ditt i Neon Console, og velg **Connect**. Du finner adressen og nøkkelen under fanen **AI Gateway**.
+1. Åpne prosjektet ditt i Neon Console, og velg **Connect**. Du finner adressen og tokenet under fanen **AI Gateway**.
 2. Fyll ut de tre linjene som starter med `NEON_AI_` i `.env`:
 
    ```sh
@@ -109,6 +108,10 @@ Når noen ber om et forslag, sendes teksten og konteksten til Neon og leverandø
 </Callout>
 
 Hvis forslagene ikke virker, kan du kjøre `docker compose logs backend`. Loggen viser hvilken innstilling som mangler, eller feilkoden fra Neon.
+
+## Hold Kunbord oppdatert
+
+Se [Oppdater Kunbord](/self-hosting/update).
 
 ## Hvis Kunbord ikke starter
 

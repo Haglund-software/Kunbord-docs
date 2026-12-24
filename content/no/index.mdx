@@ -1,7 +1,7 @@
 ---
 title: Kunbord-dokumentasjon
 sidebarLabel: Velkommen
-description: Kjør Kunbord, krypterte kanban-tavler for deg og teamet ditt, på din egen server, og koble til andre tjenester.
+description: Slik kjører du Kunbord, krypterte kanban-tavler med åpen kildekode, på din egen server, og kobler til database, Redis, e-post og KI.
 order: 0
 ---
 
@@ -23,7 +23,12 @@ Kunbord er krypterte kanban-tavler for deg og teamet ditt, på din egen server. 
 	<LinkCard
 		title="Railway"
 		href="/self-hosting/railway"
-		description="Publiser Kunbord på Railway i stedet for din egen server."
+		description="Kjør Kunbord på Railway i stedet for på din egen server."
+	/>
+	<LinkCard
+		title="Oppdater Kunbord"
+		href="/self-hosting/update"
+		description="Hent nyeste versjon, med Docker Compose eller på Railway."
 	/>
 </CardGrid>
 
@@ -34,7 +39,7 @@ Kunbord er krypterte kanban-tavler for deg og teamet ditt, på din egen server. 
 - **Direkte oppdatering.** Alle ser endringene med en gang.
 - **Orden på oppgavene.** Dra og slipp, prioritet, kategorier, ansvarlige og arkiv.
 - **Aktivitetslogg.** Administratorer ser hvem som har endret hva, så lenge eieren velger å ta vare på loggen.
-- **KI-forslag, hvis du vil,** til navn, beskrivelser og kategorier. De er avslått til du [kobler til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell).
+- **KI-forslag, hvis du vil,** til navn, beskrivelser og kategorier. De er slått av til du [kobler til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell).
 - **Tilpasset deg.** Lyst og mørkt tema, på norsk og engelsk.
 
 ## Koble til andre tjenester
@@ -54,10 +59,5 @@ Kunbord er krypterte kanban-tavler for deg og teamet ditt, på din egen server. 
 		title="Sett opp e-post"
 		href="/connecting-services/email-provider"
 		description="La Kunbord sende e-post med SMTP eller Resend."
-	/>
-	<LinkCard
-		title="Oppdater Kunbord"
-		href="/self-hosting/update"
-		description="Hent nyeste versjon, med Docker Compose eller på Railway."
 	/>
 </CardGrid>

@@ -1,6 +1,6 @@
 <!-- The bar above every page, for people who came to kunbord.com for the hosted app. -->
 <script lang="ts">
-  import { ArrowRight } from "@lucide/svelte";
+  import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import { cloudApp } from "#lib/footer.ts";
   import type { Locale } from "#lib/i18n.ts";
   import { ui } from "#lib/ui.ts";

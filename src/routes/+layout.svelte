@@ -1,6 +1,5 @@
 <script lang="ts">
   import "./layout.css";
-  import favicon from "#lib/assets/favicon.svg";
   import { ui } from "#lib/ui.ts";
   import CloudBar from "../components/CloudBar.svelte";
   import DocsFooter from "../components/docs/DocsFooter.svelte";
@@ -18,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" href={favicon} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </svelte:head>
 
 <!-- At least as tall as the window, so the footer is at the bottom on short pages too. -->

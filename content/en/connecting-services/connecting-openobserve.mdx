@@ -1,7 +1,7 @@
 ---
 title: Connect OpenObserve
 sidebarLabel: OpenObserve
-description: Send Kunbord's traces, error logs and metrics to OpenObserve with OpenTelemetry.
+description: Send Kunbord's traces, error logs and metrics to OpenObserve with OpenTelemetry (OTLP). Find the address and token, and check that it works.
 order: 1
 ---
 
@@ -11,13 +11,13 @@ order: 1
 
 Kunbord sends nothing until you set an endpoint. When it does send, it sends:
 
-- **Traces** of requests, calls to other services, and database queries.
+- **Traces** of about one in ten requests, picked at random, with their calls to other services and database queries.
 - **Logs**, but only warnings and errors.
 - **Metrics**: the number of requests and how long they take, by route and status code.
 
 IP addresses, user agents, request paths, query strings and ids are removed before anything leaves the server.
 
-Before you start, do the first step of the [quick start](/self-hosting/quick-start), so that you have Kunbord's `.env` file. You also need OpenObserve running, either on your own server or in OpenObserve Cloud. See [OpenObserve's getting started](https://openobserve.ai/docs/getting-started/).
+Before you start, do the first step of the [quick start](/self-hosting/quick-start#install-kunbord), so that you have Kunbord's `.env` file. You also need OpenObserve running, either on your own server or in OpenObserve Cloud. See [OpenObserve's getting started](https://openobserve.ai/docs/getting-started/).
 
 ## Copy the address and the token
 
@@ -36,7 +36,7 @@ Before you start, do the first step of the [quick start](/self-hosting/quick-sta
 
 1. Open `.env`, and fill in the lines under **Monitoring**. Which address to use depends on where OpenObserve runs.
 
-   <Tabs>
+   <Tabs label="OpenObserve">
    <Tab label="Same machine">
 
    OpenObserve runs on the same machine as Kunbord, outside Kunbord's Compose file. Inside the container, `localhost` is Kunbord itself, so use `host.docker.internal` instead.
@@ -91,7 +91,7 @@ Before you start, do the first step of the [quick start](/self-hosting/quick-sta
 
 <Steps>
 
-1. Open a few pages in Kunbord.
+1. Use Kunbord for a few minutes. Only about one in ten requests is traced, so a couple of clicks may not be enough.
 2. In OpenObserve, open **Traces**. After a minute, you should see requests from the service `kunbord-api`.
 
 </Steps>

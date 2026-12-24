@@ -34,6 +34,7 @@ Every `.mdx` file in `content/` is a docs page, and its folder decides where it 
 | ---------------------- | ---------------------------------------------------------------- |
 | The home page          | `src/components/HomePage.svelte`                                 |
 | The home page texts    | `src/lib/translations/english.ts`                                |
+| The search engine tags | `src/components/Seo.svelte`                                      |
 | The docs start page    | `content/en/index.mdx` and `content/no/index.mdx`                |
 | The sidebar sections   | `src/lib/sections.ts`                                            |
 | The languages          | `src/lib/i18n.ts`                                                |
@@ -58,7 +59,7 @@ Every `.mdx` file in `content/` is a docs page, and its folder decides where it 
 
 | Variable                | What it does                                                                                                                                |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RAILWAY_PUBLIC_DOMAIN` | The site's domain, without `https://`, for full addresses in canonical links, `llms.txt` and `sitemap.xml`. The sitemap uses `www.kunbord.com` without it. Railway sets it itself. |
+| `RAILWAY_PUBLIC_DOMAIN` | The site's domain, without `https://`, for the full addresses in canonical links, link previews, `llms.txt` and `sitemap.xml`. Railway sets it itself. Without it, or with a domain Railway generated (`*.up.railway.app`), the addresses use `www.kunbord.com`. |
 | `VITE_PRIVACY_URL`      | The address of a privacy page. Without it, there is no privacy link.                                                                        |
 
 ## License

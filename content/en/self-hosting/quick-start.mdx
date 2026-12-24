@@ -1,17 +1,18 @@
 ---
-title: Quick start
-description: Run Kunbord on your own server with Docker Compose and your own PostgreSQL database.
+title: Quick start with Docker Compose
+sidebarLabel: Quick start
+description: Install Kunbord on your own server with Docker Compose and PostgreSQL. Covers the database, encryption keys, HTTPS, email and optional AI suggestions.
 order: 1
 ---
 
-# Quick start
+# Quick start with Docker Compose
 
 Run Kunbord on your own server with Docker Compose. You bring the database, and Compose starts everything else. Redis is optional: see [Connect Redis](/connecting-services/connecting-redis).
 
 ## What you need
 
 - **An x64 (amd64) machine with [Docker](https://www.docker.com/).** There are no images for ARM.
-- **A PostgreSQL database, version 17 or newer.** It can be hosted, for example by [Neon](https://neon.tech/), or run on your own server. Its user must be allowed to create tables. If you don't have one, [set up a free Neon database](/self-hosting/neon-database).
+- **A PostgreSQL database, version 17 or newer.** It can be hosted, for example by [Neon](https://neon.com/), or run on your own server. Its user must be allowed to create tables. If you don't have one, [set up a free Neon database](/self-hosting/neon-database).
 
 ## Install Kunbord
 
@@ -67,7 +68,7 @@ If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those ch
 
 - **Use HTTPS** if people can reach Kunbord from outside your network. Kunbord serves plain HTTP, so put it behind a proxy or tunnel that handles HTTPS.
 - **Set `PUBLIC_URL`** in `.env` to the address people open Kunbord on. Links in emails point there.
-- **Set up email.** Without it, nobody can reset a forgotten password. See [Email provider](/connecting-services/email-provider).
+- **[Set up email](/connecting-services/email-provider).** Without it, nobody can reset a forgotten password.
 
 Run `docker compose up -d` again after changing `.env`.
 
@@ -116,4 +117,4 @@ See [Update Kunbord](/self-hosting/update).
 
 Run `docker compose logs migrate` to see what went wrong with the database. The most common cause is a mistake in `DATABASE_URL`.
 
-The [full setup guide](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md) on GitHub also covers updates, proxies, and changing the port.
+The [full setup guide](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md) on GitHub also covers updates, proxies and changing the port.

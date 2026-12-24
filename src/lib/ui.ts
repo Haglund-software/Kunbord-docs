@@ -3,7 +3,7 @@ import type { Locale } from './i18n.ts';
 /** Every text outside the pages, in English. */
 const english = {
 	skipToContent: 'Skip to content',
-	cloudQuestion: 'Looking for the Kunbord.com SaaS?',
+	cloudQuestion: 'Looking for Kunbord Cloud?',
 	cloudNotice: 'Kunbord Cloud will be replaced by the self-hosted version on 11 January 2027.',
 	mainMenu: 'Main menu',
 	menu: 'Menu',
@@ -51,8 +51,8 @@ const english = {
 const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 	no: {
 		skipToContent: 'Hopp til innholdet',
-		cloudQuestion: 'Ser du etter Kunbord.com-tjenesten?',
-		cloudNotice: 'Kunbord Cloud erstattes 11. januar 2027 av Kunbord på egen server.',
+		cloudQuestion: 'Ser du etter Kunbord Cloud?',
+		cloudNotice: '11. januar 2027 erstattes Kunbord Cloud av versjonen du drifter selv.',
 		mainMenu: 'Hovedmeny',
 		menu: 'Meny',
 		home: 'Hjem',

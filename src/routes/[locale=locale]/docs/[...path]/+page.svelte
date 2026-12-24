@@ -5,6 +5,7 @@
   import { page } from "$app/state";
   import Pager from "../../../../components/docs/Pager.svelte";
   import UntranslatedNotice from "../../../../components/docs/UntranslatedNotice.svelte";
+  import Seo from "../../../../components/Seo.svelte";
   import { markdownHref } from "#lib/docs.ts";
   import { editHref } from "#lib/footer.ts";
   import { ui } from "#lib/ui.ts";
@@ -16,25 +17,18 @@
   const tocLabel = $derived(texts.onThisPage);
   const markdown = $derived(markdownHref(page.url.pathname));
 
-  // An untranslated page shows another language's text, so search engines are sent to the original.
   const untranslated = $derived(data.locale !== params.locale);
-  const original = $derived(
-    page.url.origin +
-      page.url.pathname.replace(`/${params.locale}`, `/${data.locale}`),
-  );
 </script>
 
+<Seo
+  title={data.metadata.title}
+  description={data.metadata.description}
+  locale={data.locale}
+  translations={data.translations}
+  noindex={untranslated || data.metadata.unlisted}
+/>
+
 <svelte:head>
-  <title>{data.metadata?.title}</title>
-  {#if data.metadata?.description}
-    <meta name="description" content={data.metadata.description} />
-  {/if}
-  {#if untranslated}
-    <link rel="canonical" href={original} />
-    <meta name="robots" content="noindex" />
-  {:else if data.metadata?.unlisted}
-    <meta name="robots" content="noindex" />
-  {/if}
   <link rel="alternate" type="text/markdown" href={markdown} />
 </svelte:head>
 

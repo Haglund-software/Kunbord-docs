@@ -18,6 +18,11 @@ import { mdx_auto_import } from './src/components/mdx/auto-import.ts';
 // Railway sets this in builds. On other hosts, set it to your domain, without https://.
 const { RAILWAY_PUBLIC_DOMAIN: domain } = loadEnv('production', '.', 'RAILWAY_');
 
+// The address in canonical links, link previews, llms.txt and the sitemap. A domain that Railway
+// generated is left out, so that search engines never list a test deployment as the real site.
+const generated = domain?.endsWith('.up.railway.app');
+const origin = `https://${domain && !generated ? domain : 'www.kunbord.com'}`;
+
 // Pages search engines shouldn't list: the 404 page, pages not translated yet (noindex), and
 // redirects such as /en.
 const notListed = /<meta[^>]+(noindex|http-equiv="refresh")/;
@@ -48,8 +53,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// The address used in canonical links.
-			paths: { origin: domain ? `https://${domain}` : undefined },
+			paths: { origin },
 
 			// Puts the small stylesheets in the HTML, so only the main one blocks rendering.
 			inlineStyleThreshold: 2048,
@@ -71,7 +75,7 @@ export default defineConfig({
 		}),
 		// Writes build/sitemap.xml from the built pages. `vite preview` doesn't serve it.
 		svelteSitemap({
-			domain: `https://${domain || 'www.kunbord.com'}`,
+			domain: origin,
 			transform: (_, path) => {
 				const page = readFileSync(`build${path === '/' ? '/index' : path}.html`, 'utf8');
 				return notListed.test(page) ? null : undefined;

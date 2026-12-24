@@ -2,18 +2,23 @@ import type { ITranslations } from "./ITranslations";
 
 export const en: ITranslations = {
 	home: {
+		meta: {
+			title: "Kunbord – Encrypted, self-hosted kanban boards",
+			description:
+				"Open-source kanban boards for you and your team, on your own server. Encrypted at rest, with shared workspaces, live updates and optional AI suggestions.",
+		},
 		hero: {
 			heading: "Encrypted kanban for you and your team.",
 			subtitle:
-				"Shared workspaces where you assign work and stay in the loop.",
+				"Open-source boards you host yourself. Share a workspace, assign work and stay in the loop.",
 			getStarted: "Get started",
 			codeLink: "View on GitHub",
 			screenshotAlt:
 				"Kunbord board with four columns of cards showing priorities and categories, including a shared workspace.",
 		},
 		openSource: {
-			eyebrow: "Kunbord is open-source",
-			heading: "You control your data. Host it yourself how you like it.",
+			eyebrow: "Kunbord is open source",
+			heading: "Host it yourself and stay in control of your data.",
 			subtitle:
 				"Run Kunbord on your own server, with your own database. The code is public under the AGPL-3.0 license.",
 			quickStart: "Quick start",
@@ -28,7 +33,7 @@ export const en: ITranslations = {
 					},
 					{
 						title: "PostgreSQL 17 or newer",
-						description: "Hosted, like Neon, or on your own server.",
+						description: "Hosted, for example by Neon, or on your own server.",
 					},
 					{
 						title: "Two encryption keys",
@@ -42,7 +47,7 @@ export const en: ITranslations = {
 				items: [
 					{
 						title: "Kunbord",
-						description: "The web app, and the API behind it.",
+						description: "The web app and the API behind it.",
 					},
 					{
 						title: "Caddy",
@@ -52,25 +57,25 @@ export const en: ITranslations = {
 			},
 		},
 		docs: {
-			heading: "Looking for Kunbord documentation?",
+			heading: "Get started with Kunbord",
 			railwayLink: "One-click deploy on Railway",
 		},
 		collab: {
 			eyebrow: "Built for collaboration",
 			heading: "Work together. Stay organised.",
 			subtitle:
-				"Create a shared workspace and invite a friend to start collaborating on a board.",
+				"Create a shared workspace, send your teammates an invite link, and plan the work together.",
 			shared: {
 				title: "Shared workspaces",
 				description: "Work on the same boards with your team.",
 			},
 			invite: {
-				title: "Invite and manage users",
+				title: "Invite and manage members",
 				description:
 					"Bring teammates into a workspace and stay in control of who has access.",
 			},
 			archive: {
-				title: "Archive mode",
+				title: "Archive",
 				description:
 					"Archive finished items to keep boards clean, and bring them back whenever you need them.",
 			},
@@ -95,7 +100,7 @@ export const en: ITranslations = {
 				dataKeys: {
 					title: "Data keys",
 					description:
-						"One for each workspace and user, stored locked by the master key.",
+						"One for each workspace and user, locked with the master key before it is stored.",
 				},
 				content: {
 					title: "Your content",
@@ -139,7 +144,7 @@ export const en: ITranslations = {
 					{
 						title: "AI requests",
 						description:
-							"If you turn AI on, prompts are sent to Neon and the model's provider in clear text.",
+							"If you turn AI on, prompts are sent to Neon and the model's provider, where Kunbord's encryption doesn't cover them.",
 					},
 				],
 			},
@@ -147,18 +152,18 @@ export const en: ITranslations = {
 		},
 		ai: {
 			eyebrow: "AI, when you want it",
-			heading: "Bring your own AI",
+			heading: "Bring your own AI.",
 			subtitle:
 				"Connect a model, and Kunbord can suggest names and draft items for your boards. AI is off until you set it up, and each workspace owner chooses whether to use it. Nothing lands on your board until you accept it.",
 			suggestions: {
 				title: "Suggested names, descriptions and categories",
 				description:
-					"Ask for a suggestion for an item's name, description or category, then keep it, edit it or ignore it.",
+					"Get a suggested name, description or category for an item, then keep it, edit it or ignore it.",
 			},
 			drafts: {
 				title: "Draft several items at once",
 				description:
-					"Describe what you need in a few words and AI drafts the items for your board. Accept the ones you want, one at a time or all at once.",
+					"Describe what you need in a few words, and AI drafts the items for your board. Accept the ones you want, one at a time or all at once.",
 			},
 			context: {
 				title: "You decide what it sees",
@@ -167,13 +172,13 @@ export const en: ITranslations = {
 			},
 			model: {
 				label: "You provide the model",
-				body: "Kunbord doesn't include a model, so you connect your own. For now, that only works through Neon AI Gateway. You need a Neon account, choose one of its chat models, and pay Neon for what you use.",
+				body: "Kunbord doesn't include a model, so you connect your own. For now, that only works through Neon AI Gateway. Create a Neon account, choose one of its chat models, and pay Neon for what you use.",
 				connectLink: "How to connect a model",
 				gatewayLink: "About Neon AI Gateway",
 				modelsLink: "Available models",
 			},
 			caveat:
-				"AI can be wrong. Suggestions and drafts come from a language model and can be inaccurate, incomplete or irrelevant, so check them before you accept them. When you use AI, your prompt and its context are sent to Neon and the model's provider in clear text.",
+				"AI can be wrong. Suggestions and drafts come from a language model and can be inaccurate, incomplete or irrelevant, so check them before you accept them. When you use AI, your prompt and its context are sent to Neon and the model's provider, where Kunbord's encryption doesn't cover them.",
 		},
 		creator: {
 			eyebrow: "Who's behind Kunbord",
@@ -195,15 +200,15 @@ export const en: ITranslations = {
 					tab: "Roles",
 					title: "Control who can do what",
 					description:
-						"Give each collaborator read, edit, archive or admin access, and change it any time.",
-					alt: "Kunbord collaborator list with a permission picker for each member.",
+						"Give each collaborator read, edit, archive or admin access, and change it at any time.",
+					alt: "Kunbord workspace access settings, listing what each permission allows.",
 				},
 				invites: {
 					tab: "Invite links",
 					title: "Bring your team in with a link",
 					description:
 						"Create a single-use invite link and send it to a teammate. Links expire after a set time, and you can revoke them whenever you want.",
-					alt: "Kunbord workspace settings showing a newly created invite link ready to copy.",
+					alt: "Kunbord invite links, listed with their permission, expiry time and whether they have been used.",
 				},
 				assign: {
 					tab: "Assign items",

@@ -5,7 +5,7 @@ import { defaultLocale, docsHref, localeNames, locales, type Locale } from '../i
 export const site = {
 	name: 'Kunbord',
 	summary:
-		'Encrypted kanban for you and your team. These docs cover using Kunbord, running it on your own server, and connecting other services to it.'
+		'Encrypted kanban for you and your team. These docs cover running Kunbord on your own server and connecting other services to it.'
 };
 
 // Server-only (src/lib/server), so the page sources never reach the browser.
@@ -14,12 +14,6 @@ const sources = import.meta.glob<string>('/content/**/*.mdx', {
 	query: '?raw',
 	import: 'default'
 });
-
-/**
- * The address links start with. While prerendering, SvelteKit only knows the real domain when
- * `paths.origin` is set (see vite.config.ts), so without it the links stay root-relative.
- */
-export const originOf = (url: URL) => (url.origin === 'http://sveltekit-prerender' ? '' : url.origin);
 
 /** Rewrites one line of Markdown outside code: images become their alt text, and links get the language. */
 function rewriteText(text: string, locale: Locale, origin: string) {

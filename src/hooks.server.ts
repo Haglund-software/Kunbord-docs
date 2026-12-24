@@ -7,5 +7,7 @@ export const handle: Handle = ({ event, resolve }) =>
 		transformPageChunk: ({ html }) =>
 			event.params.locale
 				? html.replace('<html lang="en">', `<html lang="${event.params.locale}">`)
-				: html
+				: html,
+		// SvelteKit doesn't preload fonts by default. With this, the text doesn't jump when the font loads.
+		preload: ({ type }) => type === 'js' || type === 'css' || type === 'font'
 	});

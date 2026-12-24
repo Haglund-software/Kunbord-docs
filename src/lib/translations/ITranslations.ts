@@ -25,6 +25,11 @@ export interface IHomeShowcaseTab {
 }
 
 export interface IHome {
+	/** What search results, link previews and the browser tab show. */
+	meta: {
+		title: string;
+		description: string;
+	};
 	hero: {
 		heading: string;
 		subtitle: string;

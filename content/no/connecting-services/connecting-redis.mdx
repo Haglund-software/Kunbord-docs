@@ -1,0 +1,100 @@
+---
+title: Koble til Redis
+sidebarLabel: Redis
+description: Koble Kunbord til Redis, enten den som følger med i Compose-filen, eller din egen. Redis er valgfritt, og Kunbord kjører videre hvis Redis stopper.
+order: 2
+---
+
+# Koble til Redis
+
+Kunbord trenger ikke [Redis](https://redis.io/). Redis er en cache som flere backender kan dele, men Kunbords Compose-fil kjører bare én backend, og den cacher i sitt eget minne. Vil du ha Redis likevel, kan Compose starte den for deg, eller du kan bruke din egen.
+
+<Callout type="note" title="Krever versjon 0.0.3 eller nyere">
+
+Til og med versjon 0.0.2 starter Compose-filen alltid Redis og ser bort fra `REDIS_URL`. For å bruke innstillingene på denne siden må du [oppdatere Kunbord](/self-hosting/update), også Compose-filen.
+
+</Callout>
+
+Gjør først det første steget i [hurtigstarten](/self-hosting/quick-start#installer-kunbord), så du har `.env`-filen til Kunbord.
+
+## Koble til Kunbord
+
+<Steps>
+
+1. Åpne `.env`, og fyll ut linjene under **Redis Configuration**. Fjern `#` foran linjene du bruker.
+
+   <Tabs label="Redis">
+   <Tab label="Følger med Kunbord">
+
+   Kunbords Compose-fil har en Redis-tjeneste som bare starter når du ber om det:
+
+   ```sh
+   COMPOSE_PROFILES=redis
+   REDIS_URL=redis:6379
+   ```
+
+   La `REDIS_USERNAME` og `REDIS_PASSWORD` stå tomme, for denne tjenesten har ikke passord.
+
+   </Tab>
+   <Tab label="Din egen">
+
+   Skriv adressen som `vert:port`, og la `COMPOSE_PROFILES` stå uten `redis`. Fyll ut brukernavn og passord bare hvis din Redis krever det:
+
+   ```sh
+   REDIS_URL=redis.example.com:6379
+   REDIS_USERNAME=
+   REDIS_PASSWORD=
+   ```
+
+   Kjører Redis på samme maskin som Kunbord, utenfor Kunbords Compose-fil, bruker du `host.docker.internal:6379`. Inne i containeren er `localhost` Kunbord selv.
+
+   </Tab>
+   </Tabs>
+
+2. Ta i bruk endringen:
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Steps>
+
+## Sjekk at det virker
+
+Kjør `docker compose logs backend`. Kunbord bruker Redis når ingen av disse meldingene dukker opp rett etter oppstart:
+
+- `REDIS_URL is not set: caching in memory only` betyr at Kunbord ikke har fått noen adresse. Sjekk at `REDIS_URL` står i `.env`, uten `#` foran.
+- `Redis (REDIS_URL) doesn't answer` betyr at Kunbord ikke får kontakt. Sjekk adressen, brukernavnet og passordet. Bruker du den som følger med Kunbord, må også `COMPOSE_PROFILES=redis` være satt.
+
+## Hvis Redis stopper
+
+Kunbord kjører videre med sitt eget minne og databasen, og tar i bruk Redis igjen når den er tilbake.
+
+<Callout type="warning" title="Ikke nok for flere backender">
+
+Redis alene gjør ikke at du kan kjøre flere backender. Direkte oppdateringer når fortsatt bare dem som er koblet til den samme backenden.
+
+</Callout>
+
+## Slutt å bruke Redis
+
+<Steps>
+
+1. Fjern `COMPOSE_PROFILES=redis` og `REDIS_URL` fra `.env`.
+2. Ta i bruk endringen:
+
+   ```sh
+   docker compose up -d
+   ```
+
+3. Brukte du den som følger med Kunbord, fjerner du containeren:
+
+   ```sh
+   docker rm -f kunbord-redis
+   ```
+
+</Steps>
+
+Cachen inneholder ingenting som trenger sikkerhetskopi.
+
+Oppdaterer du fra 0.0.2 eller eldre og ikke vil ha Redis, kjører du kommandoen i steg 3 én gang. De versjonene startet alltid Redis.

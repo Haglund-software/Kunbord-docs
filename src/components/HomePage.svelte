@@ -1,24 +1,23 @@
 <script lang="ts">
-  import {
-    GitBranch,
-    TrainFront,
-    type LucideIcon,
-  } from "@lucide/svelte";
+  import { page } from "$app/state";
+  import type { LucideIcon } from "@lucide/svelte";
   import Archive from "@lucide/svelte/icons/archive";
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import BookOpenText from "@lucide/svelte/icons/book-open-text";
   import Eye from "@lucide/svelte/icons/eye";
   import FileLock from "@lucide/svelte/icons/file-lock";
+  import GitBranch from "@lucide/svelte/icons/git-branch";
   import KeyRound from "@lucide/svelte/icons/key-round";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import Sparkles from "@lucide/svelte/icons/sparkles";
+  import TrainFront from "@lucide/svelte/icons/train-front";
   import UserRoundPlus from "@lucide/svelte/icons/user-round-plus";
   import Users from "@lucide/svelte/icons/users";
   import WandSparkles from "@lucide/svelte/icons/wand-sparkles";
   import Wifi from "@lucide/svelte/icons/wifi";
   import type { Picture } from "@sveltejs/enhanced-img";
-  import { repository } from "#lib/footer.ts";
+  import { license, maintainer, repository } from "#lib/footer.ts";
   import { defaultLocale, docsHref } from "#lib/i18n.ts";
   import { en } from "#lib/translations/english.ts";
   import type {
@@ -36,10 +35,10 @@
   import showcaseAssign from "#lib/marketing-assets/showcase-assign.png?enhanced";
   import showcaseNotifications from "#lib/marketing-assets/showcase-notifications.png?enhanced";
   import showcaseActivityLog from "#lib/marketing-assets/showcase-activity-log.png?enhanced";
+  import Seo from "./Seo.svelte";
 
   const t = en.home;
 
-  const COMPANY_WEBSITE = "https://www.haglundsoftware.no";
   /** The only service Kunbord can connect to a model through. */
   const AI_GATEWAY_URL = "https://neon.com/docs/ai-gateway/overview";
   const AI_MODELS_URL = `${AI_GATEWAY_URL}#available-models`;
@@ -84,9 +83,32 @@
     { text: t.showcase.tabs.activityLog, image: showcaseActivityLog },
   ];
 
+  // Gives search engines the site's name, and tells them what Kunbord is.
+  const home = $derived(`${page.url.origin}/`);
+  const structuredData = $derived({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: "Kunbord", url: home },
+      {
+        "@type": "SoftwareApplication",
+        name: "Kunbord",
+        url: home,
+        description: t.meta.description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        license,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: {
+          "@type": "Organization",
+          name: maintainer.name,
+          url: maintainer.href,
+        },
+      },
+    ],
+  });
+
   let activeTab = $state(0);
-  const active = $derived(showcase[activeTab]);
-  const tabButtons: HTMLButtonElement[] = [];
+  const tabButtons: HTMLButtonElement[] = $state([]);
 
   // ARIA tabs pattern: only the selected tab is in the Tab order, and the arrow keys, Home and End move between tabs.
   function onTabKeydown(event: KeyboardEvent) {
@@ -105,9 +127,14 @@
   }
 </script>
 
+<Seo
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={defaultLocale}
+/>
+
 <svelte:head>
-  <title>Kunbord</title>
-  <meta name="description" content={t.hero.subtitle} />
+  {@html `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`}
 </svelte:head>
 
 {#snippet eyebrow(text: string)}
@@ -480,7 +507,7 @@
               role="tab"
               id="showcase-tab-{index}"
               aria-selected={activeTab === index}
-              aria-controls="showcase-panel"
+              aria-controls="showcase-panel-{index}"
               tabindex={activeTab === index ? 0 : -1}
               class={[
                 "tab whitespace-nowrap",
@@ -493,32 +520,36 @@
           {/each}
         </div>
 
-        <div
-          id="showcase-panel"
-          role="tabpanel"
-          aria-labelledby="showcase-tab-{activeTab}"
-          class="mt-6 flex flex-col gap-5"
-        >
-          <div class="flex max-w-[60ch] flex-col gap-2">
-            <h3 class="text-lg font-bold tracking-[-0.01em] md:text-xl">
-              {active.text.title}
-            </h3>
-            <p class="leading-relaxed text-base-content/70">
-              {active.text.description}
-            </p>
-          </div>
+        <!-- Every panel is in the page, including the hidden ones, so that search engines can read them. -->
+        {#each showcase as { text, image }, index (index)}
           <div
-            class="aspect-16/9.5 overflow-hidden rounded-box border border-base-300 bg-base-200 [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_picture]:block [&_picture]:h-full"
+            id="showcase-panel-{index}"
+            role="tabpanel"
+            aria-labelledby="showcase-tab-{index}"
+            class="mt-6 flex flex-col gap-5"
+            hidden={activeTab !== index}
           >
-            <enhanced:img
-              src={active.image}
-              alt={active.text.alt}
-              sizes="(min-width: 72rem) 68rem, calc(100vw - 3rem)"
-              loading="lazy"
-              decoding="async"
-            />
+            <div class="flex max-w-[60ch] flex-col gap-2">
+              <h3 class="text-lg font-bold tracking-[-0.01em] md:text-xl">
+                {text.title}
+              </h3>
+              <p class="leading-relaxed text-base-content/70">
+                {text.description}
+              </p>
+            </div>
+            <div
+              class="aspect-16/9.5 overflow-hidden rounded-box border border-base-300 bg-base-200 [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_picture]:block [&_picture]:h-full"
+            >
+              <enhanced:img
+                src={image}
+                alt={text.alt}
+                sizes="(min-width: 72rem) 68rem, calc(100vw - 3rem)"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
-        </div>
+        {/each}
       </div>
     </div>
   </section>
@@ -565,7 +596,7 @@
           </p>
           <a
             class="link inline-flex items-center gap-1 text-sm font-semibold"
-            href={COMPANY_WEBSITE}
+            href={maintainer.href}
             target="_blank"
             rel="noopener noreferrer"
           >

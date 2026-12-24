@@ -28,10 +28,7 @@
   >
     <p>
       {texts.madeBy}
-      <!-- nofollow: this credit is copied to every site made from the template. -->
-      <a class="link" href={maintainer.href} rel="nofollow">
-        {maintainer.name}
-      </a>
+      <a class="link" href={maintainer.href}>{maintainer.name}</a>
       ·
       <a class="link" href={license}>{texts.license}</a>
     </p>
