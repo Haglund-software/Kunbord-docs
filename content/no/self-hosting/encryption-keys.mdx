@@ -1,0 +1,62 @@
+---
+title: Krypteringsnøkler
+description: Hva de to krypteringsnøklene i Kunbord gjør, hva som skjer hvis du mister en av dem, og hvordan du bytter hashnøkkelen med Docker Compose eller Railway.
+order: 5
+---
+
+# Krypteringsnøkler
+
+Kunbord har to krypteringsnøkler. Du lager dem i [hurtigstarten](/self-hosting/quick-start#installer-kunbord), og [Railway-malen](/self-hosting/railway#sett-opp-med-malen) lager dem for deg.
+
+- **Hovednøkkelen,** `ENCRYPTION_MASTER_KEY_1`, beskytter alt Kunbord krypterer: innholdet i arbeidsområdene, brukernavnene og e-postadressene. Mister du den, kan ingen lese disse dataene igjen.
+- **Hashnøkkelen,** `ENCRYPTION_BLIND_INDEX_KEY`, lager hashene Kunbord bruker til å finne kontoen din når du logger inn, og til å hindre at to kontoer får samme brukernavn eller e-postadresse. Mister du den, går ingen data tapt, og du kan [lage en ny](#bytt-hashnøkkelen).
+
+<Callout type="warning" title="Bytt aldri hovednøkkelen">
+
+Når Kunbord har fått data, er det bare den opprinnelige hovednøkkelen som kan åpne dem, og Kunbord har ingen kommando for å gå over til en ny. Ta vare på en kopi av begge nøklene på et trygt sted, atskilt fra sikkerhetskopiene av databasen.
+
+</Callout>
+
+## Bytt hashnøkkelen
+
+Gjør dette hvis du har mistet hashnøkkelen, eller hvis andre kan ha sett den. Ingen blir logget ut.
+
+<Callout type="note" title="Krever versjon 0.1.0 eller nyere">
+
+Eldre versjoner oppdaterer ikke hashene når nøkkelen endres. [Oppdater Kunbord](/self-hosting/update) først, også Compose-filen.
+
+</Callout>
+
+<Steps>
+
+1. Ta sikkerhetskopi av databasen.
+2. Lag en ny nøkkel:
+
+   ```sh
+   docker run --rm alpine sh -c 'head -c 32 /dev/urandom | base64'
+   ```
+
+3. Bytt ut den gamle nøkkelen:
+
+   <Tabs label="Hashnøkkel">
+   <Tab label="Docker Compose">
+
+   Sett `ENCRYPTION_BLIND_INDEX_KEY` i `.env` til den nye nøkkelen. Kjør deretter:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   Kunbord er nede mens `migrate` oppdaterer hashene. Etterpå står det i `docker compose logs migrate` hvor mange kontoer som fikk nye hasher.
+
+   </Tab>
+   <Tab label="Railway">
+
+   Sett `ENCRYPTION_BLIND_INDEX_KEY` på tjenesten `backend` til den nye nøkkelen, og ta i bruk endringen. `MIGRATE_ON_START` må være `true`, slik at backend oppdaterer hashene når den starter. Innlogging kan feile til den nye versjonen har tatt over.
+
+   </Tab>
+   </Tabs>
+
+4. Logg inn i et privat nettleservindu for å sjekke at det virker, og lagre den nye nøkkelen sammen med kopien av hovednøkkelen.
+
+</Steps>

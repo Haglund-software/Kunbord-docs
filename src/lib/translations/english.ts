@@ -122,7 +122,7 @@ export const en: ITranslations = {
 						description: "Every log entry and notification text.",
 					},
 					{
-						title: "Usernames",
+						title: "Usernames and email addresses",
 						description: "Encrypted with each user's own key.",
 					},
 				],
@@ -132,9 +132,9 @@ export const en: ITranslations = {
 				subtitle: "Worth knowing",
 				items: [
 					{
-						title: "Email addresses",
+						title: "Dates, roles and settings",
 						description:
-							"Stored unencrypted for now, because sign-in looks them up.",
+							"Stored unencrypted, along with IDs and priorities.",
 					},
 					{
 						title: "Not end-to-end",

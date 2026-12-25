@@ -51,7 +51,7 @@ Run Kunbord on your own server with Docker Compose. You bring the database, and 
 
 <Callout type="warning" title="Keep a copy of the encryption keys">
 
-Without the two keys, nobody can read your data, and they can't be recovered. Store them somewhere safe, apart from your database backups. Never replace them once Kunbord has data.
+Without `ENCRYPTION_MASTER_KEY_1`, nobody can read your data, and the key can't be recovered. Never replace it once Kunbord has data. Store both keys somewhere safe, apart from your database backups. See [Encryption keys](/self-hosting/encryption-keys).
 
 </Callout>
 
@@ -115,6 +115,6 @@ See [Update Kunbord](/self-hosting/update).
 
 ## If it doesn't start
 
-Run `docker compose logs migrate` to see what went wrong with the database. The most common cause is a mistake in `DATABASE_URL`.
+Run `docker compose logs migrate` to see what went wrong with the database. The most common cause is a mistake in `DATABASE_URL`. If the log says `not a valid Base-64 string`, the encryption keys in `.env` are still the example ones, or weren't copied in full.
 
 The [full setup guide](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md) on GitHub also covers updates, proxies and changing the port.

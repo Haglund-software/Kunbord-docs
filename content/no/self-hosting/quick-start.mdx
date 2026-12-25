@@ -51,7 +51,7 @@ Kjør Kunbord på din egen server med Docker Compose. Du stiller med databasen, 
 
 <Callout type="warning" title="Ta vare på krypteringsnøklene">
 
-Uten de to nøklene kan ingen lese dataene dine, og nøklene kan ikke gjenopprettes. Oppbevar dem på et trygt sted, atskilt fra sikkerhetskopiene av databasen. Bytt dem aldri ut etter at Kunbord har fått data.
+Uten `ENCRYPTION_MASTER_KEY_1` kan ingen lese dataene dine, og nøkkelen kan ikke gjenopprettes. Bytt den aldri ut etter at Kunbord har fått data. Oppbevar begge nøklene på et trygt sted, atskilt fra sikkerhetskopiene av databasen. Se [Krypteringsnøkler](/self-hosting/encryption-keys).
 
 </Callout>
 
@@ -115,6 +115,6 @@ Se [Oppdater Kunbord](/self-hosting/update).
 
 ## Hvis Kunbord ikke starter
 
-Kjør `docker compose logs migrate` for å se hva som gikk galt med databasen. Som regel er det en feil i `DATABASE_URL`.
+Kjør `docker compose logs migrate` for å se hva som gikk galt med databasen. Som regel er det en feil i `DATABASE_URL`. Står det `not a valid Base-64 string` i loggen, har `.env` fortsatt eksempelnøklene, eller så ble ikke hele nøkkelen kopiert.
 
 I den [fullstendige veiledningen](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/docker-compose.md) på GitHub (på engelsk) kan du også lese om oppdateringer, proxyer og hvordan du bytter port.

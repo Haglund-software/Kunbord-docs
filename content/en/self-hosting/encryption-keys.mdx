@@ -1,0 +1,62 @@
+---
+title: Encryption keys
+description: What Kunbord's two encryption keys do, what happens if you lose one of them, and how to replace the hash key with Docker Compose or on Railway.
+order: 5
+---
+
+# Encryption keys
+
+Kunbord has two encryption keys. You make them in the [quick start](/self-hosting/quick-start#install-kunbord), and the [Railway template](/self-hosting/railway#deploy-with-the-template) makes them for you.
+
+- **The master key,** `ENCRYPTION_MASTER_KEY_1`, protects everything Kunbord encrypts: workspace content, usernames and email addresses. If you lose it, nobody can read that data again.
+- **The hash key,** `ENCRYPTION_BLIND_INDEX_KEY`, makes the hashes that Kunbord uses to find your account when you sign in, and to keep usernames and email addresses unique. If you lose it, no data is lost, and you can [set a new one](#replace-the-hash-key).
+
+<Callout type="warning" title="Never replace the master key">
+
+Once Kunbord has data, only the original master key can open it, and Kunbord has no command for changing to another one. Keep a copy of both keys somewhere safe, apart from your database backups.
+
+</Callout>
+
+## Replace the hash key
+
+Do this if you have lost the hash key, or if someone else may have seen it. Nobody is signed out.
+
+<Callout type="note" title="Needs version 0.1.0 or newer">
+
+Older versions don't update the hashes when the key changes. [Update Kunbord](/self-hosting/update) first, including the Compose file.
+
+</Callout>
+
+<Steps>
+
+1. Back up the database.
+2. Generate a new key.
+
+   ```sh
+   docker run --rm alpine sh -c 'head -c 32 /dev/urandom | base64'
+   ```
+
+3. Replace the old key.
+
+   <Tabs label="Hash key">
+   <Tab label="Docker Compose">
+
+   In `.env`, set `ENCRYPTION_BLIND_INDEX_KEY` to the new key. Then run:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   Kunbord is down while `migrate` updates the hashes. When it's done, `docker compose logs migrate` says how many accounts it recomputed them for.
+
+   </Tab>
+   <Tab label="Railway">
+
+   On the `backend` service, set `ENCRYPTION_BLIND_INDEX_KEY` to the new key, and deploy the change. `MIGRATE_ON_START` must be `true`, so that the backend updates the hashes when it starts. Signing in can fail until the new deployment has taken over.
+
+   </Tab>
+   </Tabs>
+
+4. Sign in from a private browser window to check that it works, and save the new key with your copy of the master key.
+
+</Steps>

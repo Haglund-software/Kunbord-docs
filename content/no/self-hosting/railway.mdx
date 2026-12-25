@@ -70,7 +70,7 @@ ENCRYPTION_MASTER_KEY_1=<første nøkkel>
 ENCRYPTION_BLIND_INDEX_KEY=<andre nøkkel>
 ```
 
-`MIGRATE_ON_START` oppretter og oppdaterer tabellene i databasen når backend starter.
+`MIGRATE_ON_START` oppretter og oppdaterer tabellene i databasen når backend starter. Den oppdaterer også hashene hvis du [bytter hashnøkkelen](/self-hosting/encryption-keys#bytt-hashnøkkelen).
 
 ### frontend
 
@@ -106,7 +106,7 @@ For bruksstatistikk, se [innstillingene for Umami](https://github.com/Haglund-so
 
 <Callout type="warning" title="Ta vare på krypteringsnøklene">
 
-Uten de to nøklene kan ingen lese dataene dine, og nøklene kan ikke gjenopprettes. Oppbevar dem et sted utenfor Railway, og bytt dem aldri ut etter at Kunbord har fått data.
+Uten `ENCRYPTION_MASTER_KEY_1` kan ingen lese dataene dine, og nøkkelen kan ikke gjenopprettes. Bytt den aldri ut etter at Kunbord har fått data. Oppbevar begge nøklene et sted utenfor Railway. Se [Krypteringsnøkler](/self-hosting/encryption-keys).
 
 </Callout>
 

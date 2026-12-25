@@ -1,7 +1,7 @@
 ---
 title: Update Kunbord
 sidebarLabel: Update
-description: Update Kunbord to the newest version with Docker Compose or on Railway. Back up the database first, and see what to do if you come from 0.0.2 or older.
+description: Update Kunbord with Docker Compose or on Railway. Back up the database first, and see what to do if you come from version 0.0.3 or older.
 order: 4
 ---
 
@@ -14,6 +14,15 @@ See what's new in the [release notes](https://github.com/Haglund-software/Kunbor
 An update can change or remove data, and going back to an older version doesn't undo that. On Neon, create a branch. Elsewhere, use `pg_dump` or your database provider's backup.
 
 </Callout>
+
+## Updating from 0.0.3 or older
+
+Version 0.1.0 encrypts the email addresses in your database. Everyone stays signed in, with the same email and password.
+
+- **You need the new Compose file.** With the old one, `migrate` doesn't get the encryption keys, and Kunbord won't start. If you wrote your own Compose file, give `migrate` the same `ENCRYPTION_MASTER_KEY_1` and `ENCRYPTION_BLIND_INDEX_KEY` as `backend`.
+- **Railway needs no new variables.** Signing in can fail for a moment while the new version takes over.
+- **To go back to 0.0.3,** restore the backup you made before the update.
+- **Older backups contain readable email addresses.** Delete them when you no longer need them.
 
 ## Docker Compose
 
@@ -53,6 +62,13 @@ If you don't want Redis, remove its old container after the update with `docker 
 </Steps>
 
 Kunbord is down while the database is updated. If `docker compose up -d` ends with an error, run `docker compose logs migrate` to see why.
+
+| The error mentions              | What to do                                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `No ENCRYPTION_MASTER_KEY`      | Check that both keys are in `.env`. If they are, your Compose file is too old: do step 2 again, then step 3.              |
+| `An account can't be decrypted` | The master key isn't the one your data was encrypted with. Put the right one back in `.env`, and run `docker compose up -d`. |
+
+When you see one of these errors, nothing in the database has changed yet.
 
 ## Railway
 

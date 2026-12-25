@@ -37,8 +37,9 @@
       <UntranslatedNotice locale={params.locale} />
     {/if}
 
+    <!-- The smaller title on narrow phones keeps long words, such as "Krypteringsnøkler", on the screen. -->
     <article
-      class="mx-auto prose max-w-[80ch] p-6 xl:prose-lg [&_:is(h1,h2,h3,h4,h5,h6)_a]:no-underline"
+      class="mx-auto prose max-w-[80ch] p-6 max-[22rem]:prose-h1:text-3xl xl:prose-lg [&_:is(h1,h2,h3,h4,h5,h6)_a]:no-underline"
       lang={data.locale}
     >
       {#key data.targetPath}
