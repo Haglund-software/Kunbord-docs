@@ -1,8 +1,8 @@
 <script lang="ts">
   import FileText from "@lucide/svelte/icons/file-text";
   import SquarePen from "@lucide/svelte/icons/square-pen";
-  import Toc from "@mdsvex/plugin-toc/Toc.svelte";
   import { page } from "$app/state";
+  import OnThisPage from "../../../../components/docs/OnThisPage.svelte";
   import Pager from "../../../../components/docs/Pager.svelte";
   import UntranslatedNotice from "../../../../components/docs/UntranslatedNotice.svelte";
   import Seo from "../../../../components/Seo.svelte";
@@ -14,7 +14,6 @@
   let { data, params }: PageProps = $props();
 
   const texts = $derived(ui(params.locale));
-  const tocLabel = $derived(texts.onThisPage);
   const markdown = $derived(markdownHref(page.url.pathname));
 
   const untranslated = $derived(data.locale !== params.locale);
@@ -76,14 +75,7 @@
 
   {#if data.headings.length}
     <aside class="hidden pt-6 pr-6 xl:block">
-      <div class="sticky top-6 text-sm text-base-content/70">
-        <p class="mb-2 font-semibold text-base-content">{tocLabel}</p>
-        <Toc
-          headings={data.headings}
-          aria-label={tocLabel}
-          class="space-y-1 [&_a:hover]:text-base-content [&_a:hover]:underline [&_li]:mt-1 [&_ul_ul]:pl-3"
-        />
-      </div>
+      <OnThisPage headings={data.headings} label={texts.onThisPage} />
     </aside>
   {/if}
 </div>
