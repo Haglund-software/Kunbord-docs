@@ -57,7 +57,8 @@ title: Getting started # required
 description: Short summary for search results and link previews, 110 to 155 characters.
 sidebarLabel: Start # shorter text for the sidebar (default: title)
 order: 1 # default 100
-unlisted: false # default false; true hides the page from the sidebar, but keeps the URL working
+unlisted: false # default false; true hides the page from the sidebar and search engines, but keeps the URL working
+noindex: false # default: the same as unlisted; false lets search engines show an unlisted page
 toc: true # default true; false hides "On this page"
 draft: false # default false; true shows the page in `bun dev` only
 ---

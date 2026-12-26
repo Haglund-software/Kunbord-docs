@@ -24,7 +24,7 @@
   description={data.metadata.description}
   locale={data.locale}
   translations={data.translations}
-  noindex={untranslated || data.metadata.unlisted}
+  noindex={untranslated || (data.metadata.noindex ?? data.metadata.unlisted)}
 />
 
 <svelte:head>

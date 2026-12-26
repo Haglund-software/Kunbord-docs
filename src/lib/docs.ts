@@ -7,6 +7,8 @@ export interface Metadata {
 	sidebarLabel?: string;
 	order?: number;
 	unlisted?: boolean;
+	/** Keeps the page out of search engines. Unlisted pages are kept out unless this is `false`. */
+	noindex?: boolean;
 	draft?: boolean;
 	/** `false` hides "On this page". */
 	toc?: boolean;
