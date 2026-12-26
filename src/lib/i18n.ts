@@ -23,6 +23,3 @@ export function docsHref(href: string, locale: string | undefined): string {
 	const prefix = `/${isLocale(locale) ? locale : defaultLocale}/docs`;
 	return `${prefix}${path === '/' ? '' : path}${suffix}`;
 }
-
-/** The localStorage key for the language the reader picked, saved by the language menu. */
-export const localeKey = 'locale';

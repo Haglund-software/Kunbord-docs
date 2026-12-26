@@ -208,8 +208,8 @@
     class={[
       `${
         variant === "outline"
-          ? "btn btn-outline"
-          : "btn  [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
+          ? "btn h-auto min-h-(--size) max-w-full py-1 btn-outline"
+          : "btn h-auto min-h-(--size) max-w-full py-1 [--btn-color:var(--color-base-content)] [--btn-fg:var(--color-base-100)]"
       }`,
     ]}
   >

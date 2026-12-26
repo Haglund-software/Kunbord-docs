@@ -48,7 +48,7 @@
         <LanguageSwitcher current={data.locale} label={texts.language} />
         <ThemeSwitcher locale={data.locale} />
         <p class="-mt-2 mb-4 text-xs text-base-content/70">
-          {texts.choicesSaved}
+          {texts.themeSaved}
         </p>
         <Sidebar sections={data.sections} label={texts.docsMenu} />
       </div>

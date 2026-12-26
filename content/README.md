@@ -10,6 +10,7 @@ content/
 ├── en/                                ← English (the default language)
 │   ├── index.mdx                      → /en/docs              (home section)
 │   ├── styleguide.mdx                 → /en/docs/styleguide   (unlisted, not in the sidebar)
+│   ├── privacy.mdx                    → /en/docs/privacy      (unlisted, linked in the footer)
 │   ├── self-hosting/                  → "Self-hosting" section
 │   │   ├── quick-start.mdx            → /en/docs/self-hosting/quick-start
 │   │   └── …

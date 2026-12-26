@@ -15,7 +15,7 @@ interface Props {
 
 let { type = 'primary', variant = 'subtle', children }: Props = $props();
 
-// Status colours are readable as text in any theme, so they can be soft or outlined.
+// Status colours can be soft or outlined. The style below lightens the ones too dark to read as text.
 const status = {
 	success: {
 		solid: 'badge-success',
@@ -50,6 +50,22 @@ const styles: Record<Type, Record<NonNullable<Props['variant']>, string>> = {
 };
 </script>
 
-<span class={['badge align-middle font-semibold', styles[type][variant]]}>
+<span
+	class={[
+		'badge align-middle font-semibold',
+		styles[type][variant],
+		variant !== 'solid' && { 'info-text': type === 'info', 'success-text': type === 'success' }
+	]}
+>
 	{@render children?.()}
 </span>
+
+<style>
+/* The dark theme's blue and green are too dark for text, as in Callout. Each theme sets color-scheme. */
+.info-text {
+	color: light-dark(var(--color-info), var(--color-base-content));
+}
+.success-text {
+	color: light-dark(var(--color-success), oklch(72% 0.19 142.495));
+}
+</style>

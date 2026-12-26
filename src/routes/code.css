@@ -30,7 +30,7 @@
 .twinkleplop {
 	--syntax-keyword: color-mix(in oklab, var(--color-error) 70%, var(--color-base-content));
 	--syntax-string: color-mix(in oklab, var(--color-success) 70%, var(--color-base-content));
-	--syntax-function: color-mix(in oklab, var(--color-info) 70%, var(--color-base-content));
+	--syntax-function: color-mix(in oklab, var(--color-info) 60%, var(--color-base-content));
 	--syntax-value: color-mix(in oklab, var(--color-warning) 70%, var(--color-base-content));
 	--syntax-muted: color-mix(in oklab, var(--color-base-content) 65%, var(--color-base-200));
 }

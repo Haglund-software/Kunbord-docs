@@ -8,11 +8,6 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
-
-	interface ImportMetaEnv {
-		/** The address of the privacy note linked in the footer. */
-		readonly VITE_PRIVACY_URL?: string;
-	}
 }
 
 export {};

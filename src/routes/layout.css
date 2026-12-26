@@ -81,16 +81,45 @@ inside the item, as the menu's <details> cut off what is outside them. */
   outline-offset: -2px;
 }
 
+/* daisyUI shows image captions and the tabs that aren't open in half-strength text, which is too faint to
+read: WCAG asks for a contrast of 4.5:1. */
+.prose {
+  --tw-prose-captions: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+.tab:not([aria-selected="true"], :hover) {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+/* On the narrowest phones, the space between table columns is what pushes a table off the screen. */
+@media (max-width: 22rem) {
+  .prose :is(th, td) {
+    padding-inline: 0.25em;
+  }
+}
+
+/* The same font as in the app. Its license, the SIL Open Font License, is in Sora-OFL.txt next to it and
+must stay with the file. */
 @font-face {
-  font-family: 'GeneralSans-Variable';
-  src: url("../lib/assets/GeneralSans-Variable.woff2") format("woff2");
-  font-weight: 200 700;
+  font-family: "Sora";
+  src: url("../lib/assets/Sora-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 800;
   font-display: swap;
   font-style: normal;
 }
 
-/* Declaring @font-face alone doesn't apply the font: make General Sans the default sans font. The name
-must match the font-family above. */
+/* Arial scaled to Sora's width and line height, so the text barely moves when Sora loads. The numbers are
+from the app's global.css. */
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 113.57%;
+  ascent-override: 85.41%;
+  descent-override: 25.53%;
+  line-gap-override: 0%;
+}
+
+/* Declaring @font-face alone doesn't apply the font: make Sora the default sans font. The names must match
+the font-family above. */
 @theme {
-  --font-sans: "GeneralSans-Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-sans: "Sora", "Sora Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }

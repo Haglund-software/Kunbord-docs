@@ -35,13 +35,25 @@ async function copy() {
 }
 
 onDestroy(() => clearTimeout(timer));
+
+/** Lets the keyboard reach a code block that scrolls sideways. Not every browser does that by itself. */
+function focusWhenScrollable(body: HTMLElement) {
+	const pre = body.querySelector('pre');
+	if (!pre) return;
+	const observer = new ResizeObserver(() => {
+		if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+		else pre.removeAttribute('tabindex');
+	});
+	observer.observe(pre);
+	return () => observer.disconnect();
+}
 </script>
 
 <div class="code-block" data-language={lang || undefined}>
 	{#if title}
 		<div class="code-block-title">{title}</div>
 	{/if}
-	<div class="code-block-body">
+	<div class="code-block-body" {@attach focusWhenScrollable}>
 		{#if !nocopy && code !== undefined}
 			<div class="code-block-actions">
 				<!-- Screen readers announce changes in here, so it has to exist from the start. -->

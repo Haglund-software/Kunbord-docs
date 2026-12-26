@@ -18,7 +18,7 @@ const english = {
 	themeSystem: 'System',
 	themeLight: 'Light',
 	themeDark: 'Dark',
-	choicesSaved: 'Your choices are saved in this browser.',
+	themeSaved: 'Your theme is saved in this browser.',
 
 	pager: 'Previous and next page',
 	previous: 'Previous',
@@ -39,6 +39,9 @@ const english = {
 	madeBy: 'Made by',
 	license: 'AGPL-3.0 license',
 	privacy: 'Privacy',
+	orgNumber: 'Org. no.',
+	country: 'Norway',
+	notVatRegistered: 'Not VAT registered',
 
 	// The default titles of <Callout>.
 	note: 'Note',
@@ -66,7 +69,7 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 		themeSystem: 'System',
 		themeLight: 'Lyst',
 		themeDark: 'Mørkt',
-		choicesSaved: 'Valgene dine lagres i denne nettleseren.',
+		themeSaved: 'Temaet ditt lagres i denne nettleseren.',
 
 		pager: 'Forrige og neste side',
 		previous: 'Forrige',
@@ -87,6 +90,9 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 		madeBy: 'Laget av',
 		license: 'AGPL-3.0-lisens',
 		privacy: 'Personvern',
+		orgNumber: 'Org.nr.',
+		country: 'Norge',
+		notVatRegistered: 'Ikke MVA-registrert',
 
 		note: 'Merk',
 		tip: 'Tips',
