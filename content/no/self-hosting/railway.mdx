@@ -98,7 +98,8 @@ Legg til disse på `backend` hvis du trenger dem. Noen av dem heter noe annet en
 
 - **E-post:** se [Sett opp e-post](/connecting-services/email-provider). Railway tillater SMTP bare på Pro-planen og høyere.
 - **Registrering:** `Auth__Registration` er `InviteOnly` (standard), `Open` eller `Closed`.
-- **KI-forslag:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` og `NeonAi__Model`. Se [Koble til en KI-modell](/self-hosting/quick-start#koble-til-en-ki-modell) for verdiene.
+- **Lagringstid:** variablene som starter med `RETENTION_`, bestemmer hvor lenge gamle data beholdes. Se [Lagringstid](/self-hosting/data-retention#endre-lagringstidene).
+- **KI-forslag:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` og `NeonAi__Model`. Se [Koble til Neon AI](/connecting-services/connecting-neon-ai) for verdiene.
 
 For bruksstatistikk, se [innstillingene for Umami](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/frontend.md#usage-statistics-umami) (på engelsk).
 
@@ -113,4 +114,4 @@ Uten `ENCRYPTION_MASTER_KEY_1` kan ingen lese dataene dine, og nøkkelen kan ikk
 - **Ta sikkerhetskopi av databasen før en oppdatering.** Se [Oppdater Kunbord](/self-hosting/update#railway).
 - **Kjør bare én backend-replika.**
 - **Eget domene:** sett `PUBLIC_URL`, `ALLOWED_ORIGINS` og `VITE_SITE_ORIGIN` til `https://`-adressen.
-- **Gamle data slettes ikke.** [Slettejobbene](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) (på engelsk) er en egen tjeneste.
+- **Gamle data slettes automatisk.** Backend gjør det én gang i døgnet, så du trenger ingen egen tjeneste til det. Se [Lagringstid](/self-hosting/data-retention).

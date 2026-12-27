@@ -1,0 +1,72 @@
+---
+title: Koble til Neon AI
+sidebarLabel: Neon AI
+description: Koble Kunbord til en KI-modell gjennom Neon AI Gateway, og få forslag og utkast til tavlene dine. Innstillinger for både Docker Compose og Railway.
+order: 4
+---
+
+# Koble til Neon AI
+
+Dette er valgfritt. Kunbord kan foreslå navn, beskrivelser og kategorier og lage utkast til elementer, men har ingen innebygd modell. Du kobler til din egen gjennom [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), som er den eneste tjenesten Kunbord støtter foreløpig. Det fungerer uansett hvor databasen din ligger.
+
+Du trenger en Neon-konto med forhåndsbetalt saldo, og et prosjekt i en [region som har AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
+
+## Koble til Kunbord
+
+<Steps>
+
+1. Åpne prosjektet ditt i Neon Console, og velg **Connect**. Du finner adressen og tokenet under fanen **AI Gateway**. Tokenet fungerer som et passord, så ikke del det med noen.
+2. Legg inn innstillingene:
+
+   <Tabs label="Neon AI">
+   <Tab label="Docker Compose">
+
+   Fyll ut de tre linjene som starter med `NEON_AI_` i `.env`:
+
+   ```sh
+   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
+   NEON_AI_GATEWAY_TOKEN=nt_live_...
+   NEON_AI_MODEL=qwen35-122b-a10b
+   ```
+
+   Kjør deretter:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   </Tab>
+   <Tab label="Railway">
+
+   Legg til disse variablene på tjenesten `backend`, og ta i bruk endringen. Det siste navnet er et annet enn i Docker Compose:
+
+   ```ini
+   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
+   NEON_AI_GATEWAY_TOKEN=nt_live_...
+   NeonAi__Model=qwen35-122b-a10b
+   ```
+
+   </Tab>
+   </Tabs>
+
+3. Åpne **Innstillinger** i Kunbord, velg **KI**, og slå på KI-forslag for arbeidsområdet ditt. De er av i alle arbeidsområder til eieren slår dem på.
+
+</Steps>
+
+## Velg en modell
+
+Begynn med `qwen35-122b-a10b`, som er modellen i eksempelinnstillingene til Kunbord. Du kan prøve andre modeller fra [listen til Neon](https://neon.com/docs/ai-gateway/overview#available-models), men ikke alle fungerer med Kunbord.
+
+## Hva som sendes og lagres
+
+<Callout type="warning" title="Dette sendes til modellen">
+
+Når noen ber om et forslag, sendes teksten og konteksten til Neon og leverandøren av modellen. Der er de ikke beskyttet av krypteringen i Kunbord.
+
+</Callout>
+
+Kunbord lagrer verken det som sendes, eller svarene, bare hvor mange tokens hver person har brukt per måned. Gamle tall slettes automatisk. Se [Lagringstid](/self-hosting/data-retention).
+
+## Hvis forslagene ikke virker
+
+Se i loggen til backend. Den viser hvilken innstilling som mangler, eller feilkoden fra Neon. Med Docker Compose kjører du `docker compose logs backend`.

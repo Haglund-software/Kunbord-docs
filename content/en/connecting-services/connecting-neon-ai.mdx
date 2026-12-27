@@ -1,0 +1,72 @@
+---
+title: Connect Neon AI
+sidebarLabel: Neon AI
+description: Connect Kunbord to an AI model through Neon AI Gateway, to get suggestions and drafts for your boards. Settings for Docker Compose and Railway.
+order: 4
+---
+
+# Connect Neon AI
+
+This is optional. Kunbord can suggest names, descriptions and categories, and draft items for you, but it doesn't include a model. You connect your own through [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), the only service Kunbord supports for now. It works wherever your database is.
+
+You need a Neon account with prepaid credits, and a project in a [region that has AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
+
+## Connect Kunbord
+
+<Steps>
+
+1. Open your project in the Neon Console, and select **Connect**. The **AI Gateway** tab shows the address and the token. The token works like a password, so don't share it.
+2. Add the settings.
+
+   <Tabs label="Neon AI">
+   <Tab label="Docker Compose">
+
+   In `.env`, fill in the three lines that start with `NEON_AI_`.
+
+   ```sh
+   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
+   NEON_AI_GATEWAY_TOKEN=nt_live_...
+   NEON_AI_MODEL=qwen35-122b-a10b
+   ```
+
+   Then run:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   </Tab>
+   <Tab label="Railway">
+
+   Add these variables to the `backend` service, and deploy the change. The last name differs from the one in Docker Compose.
+
+   ```ini
+   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
+   NEON_AI_GATEWAY_TOKEN=nt_live_...
+   NeonAi__Model=qwen35-122b-a10b
+   ```
+
+   </Tab>
+   </Tabs>
+
+3. In Kunbord, open **Settings**, then **AI**, and turn on AI suggestions for your workspace. They are off in every workspace until its owner turns them on.
+
+</Steps>
+
+## Choose a model
+
+Start with `qwen35-122b-a10b`, the model in Kunbord's example settings. You can try others from [Neon's list](https://neon.com/docs/ai-gateway/overview#available-models), but not all of them work with Kunbord.
+
+## What is sent and stored
+
+<Callout type="warning" title="What is sent to the model">
+
+When someone asks for a suggestion, their text and its context are sent to Neon and the model's provider. Kunbord's encryption doesn't cover it there.
+
+</Callout>
+
+Kunbord doesn't store the prompts or the replies, only how many tokens each person used per month. Old totals are deleted automatically: see [Data retention](/self-hosting/data-retention).
+
+## If suggestions fail
+
+Look in the backend's log. It shows which setting is missing, or the error code from Neon. With Docker Compose, run `docker compose logs backend`.

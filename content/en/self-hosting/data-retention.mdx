@@ -1,0 +1,88 @@
+---
+title: Data retention and automatic deletion
+sidebarLabel: Data retention
+description: Kunbord deletes old notifications, invite links, AI usage totals and activity log entries once a day. See the defaults, and set your own periods.
+order: 6
+---
+
+# Data retention and automatic deletion
+
+Kunbord deletes old data by itself. Once a day, the backend removes notifications, invite links, AI usage totals and activity log entries that are past their retention period. There is nothing to install or schedule, and you can change the periods.
+
+<Callout type="note" title="Needs version 0.2.0 or newer">
+
+Older versions only delete old data if you schedule a separate app for it. See [Updating from 0.1.0 or older](/self-hosting/update#updating-from-010-or-older).
+
+</Callout>
+
+## What is deleted, and when
+
+| Data                       | Deleted by default                                  |
+| -------------------------- | --------------------------------------------------- |
+| Notifications, read or not | 90 days after they were created                     |
+| Dismissed notifications    | 7 days after they were dismissed                    |
+| Invite links, used or not  | 7 days after they expired                           |
+| AI usage totals            | When the month after the one they cover is over     |
+| Activity log entries       | When they are older than the workspace's own period |
+
+The activity log is off by default. The owner of a shared workspace chooses how long to keep it under **Settings**, then **Activity log**: 3, 7, 14 or 30 days. If the owner turns the log off, or makes the workspace private, its entries are deleted in the next daily run.
+
+Nothing else is deleted on a schedule. Boards, items and accounts stay until someone deletes them, and so do archived items.
+
+## Change the periods
+
+<Callout type="warning" title="Deleted data only exists in your backups">
+
+To keep data longer than the defaults, set the periods before you update to version 0.2.0. The first run is right after it starts.
+
+</Callout>
+
+You only need the lines you want to change. These are the defaults:
+
+```ini
+RETENTION_NOTIFICATION_DAYS=90
+RETENTION_DISMISSED_NOTIFICATION_DAYS=7
+RETENTION_INVITE_DAYS=7
+RETENTION_AI_USAGE_MONTHS=1
+```
+
+- **`RETENTION_NOTIFICATION_DAYS`** can be 1 to 3650.
+- **`RETENTION_DISMISSED_NOTIFICATION_DAYS`** and **`RETENTION_INVITE_DAYS`** can be 0 to 3650. With 0, a notification or link is deleted in the first daily run after it was dismissed or expired.
+- **`RETENTION_AI_USAGE_MONTHS`** can be 0 to 120. It is the number of months to keep before the current one, which is always kept.
+
+<Tabs label="Data retention">
+<Tab label="Docker Compose">
+
+1. Add the lines to `.env`, or remove the `#` in front of them if they are already there.
+2. Apply the change.
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Tab>
+<Tab label="Railway">
+
+Add the variables to the `backend` service, and deploy the change. The names are the same as in Docker Compose.
+
+</Tab>
+</Tabs>
+
+A new period applies from the next daily run, which can be up to 24 hours away. Restarting Kunbord doesn't bring it forward.
+
+## Check that it works
+
+Look for `Retention purge deleted` in the backend's log. There is one line for each kind of data, with the number of rows deleted. With Docker Compose, run `docker compose logs backend`.
+
+## If Kunbord doesn't start
+
+Kunbord refuses to start with a period that isn't allowed, and the log names the setting. With Docker Compose, run `docker compose logs migrate`. On Railway, open the log of `backend`. Nothing in the database has changed yet, so correct the value and start Kunbord again.
+
+## Personal data and the GDPR
+
+Under the GDPR, personal data can't be kept for longer than it's needed. Automatic deletion helps you follow that rule, but it doesn't make you compliant by itself. Whoever runs the server is responsible for choosing periods that fit, and for telling people about them.
+
+If you promise people a maximum period, for example in a privacy policy:
+
+- **Add a few days.** Data can stay up to a day past its period, and a run that fails isn't tried again until the next day.
+- **Remember the backups.** Deleted data stays in your old database backups until you delete those too.

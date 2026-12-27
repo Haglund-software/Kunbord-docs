@@ -48,7 +48,14 @@
   const SECURITY_URL = `${repository}/blob/HEAD/SECURITY.md#what-kunbord-protects-and-what-it-doesnt`;
 
   const QUICK_START = docsHref("/self-hosting/quick-start", defaultLocale);
-  const CONNECT_AI = `${QUICK_START}#connect-an-ai-model`;
+  const CONNECT_AI = docsHref(
+    "/connecting-services/connecting-neon-ai",
+    defaultLocale,
+  );
+  const DATA_RETENTION = docsHref(
+    "/self-hosting/data-retention",
+    defaultLocale,
+  );
 
   interface FeatureCard {
     text: IHomeCollabCard;
@@ -402,6 +409,29 @@
           {t.security.detailsLink}<ArrowUpRight class="size-4" />
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Automatic deletion ── -->
+  <section aria-labelledby="retention-heading" class="border-t border-base-300">
+    <div
+      class="mx-auto flex max-w-4xl flex-col items-start gap-3 px-6 py-16 md:px-8 md:py-20"
+    >
+      {@render eyebrow(t.retention.eyebrow)}
+      <h2
+        id="retention-heading"
+        class="text-2xl font-bold tracking-[-0.02em] md:text-3xl"
+      >
+        {t.retention.heading}
+      </h2>
+      <p
+        class="max-w-[52ch] text-base font-light leading-relaxed text-base-content/70 md:text-lg"
+      >
+        {t.retention.subtitle}
+      </p>
+      <a class="link mt-2 text-sm font-semibold" href={DATA_RETENTION}>
+        {t.retention.detailsLink}
+      </a>
     </div>
   </section>
 

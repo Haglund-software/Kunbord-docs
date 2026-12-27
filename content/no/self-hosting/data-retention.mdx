@@ -1,0 +1,88 @@
+---
+title: Lagringstid og automatisk sletting
+sidebarLabel: Lagringstid
+description: Kunbord sletter gamle varsler, invitasjonslenker, tall for KI-bruk og aktivitetslogg én gang i døgnet. Se standardverdiene, og velg lagringstiden selv.
+order: 6
+---
+
+# Lagringstid og automatisk sletting
+
+Kunbord sletter gamle data av seg selv. Én gang i døgnet fjerner backend varsler, invitasjonslenker, tall for KI-bruk og oppføringer i aktivitetsloggen når lagringstiden er ute. Du trenger ikke å installere eller planlegge noe, og du kan endre lagringstidene.
+
+<Callout type="note" title="Krever versjon 0.2.0 eller nyere">
+
+Eldre versjoner sletter bare gamle data hvis du setter opp en egen app som kjører etter en tidsplan. Se [Oppdatering fra 0.1.0 eller eldre](/self-hosting/update#oppdatering-fra-010-eller-eldre).
+
+</Callout>
+
+## Hva som slettes, og når
+
+| Data                                | Slettes som standard                               |
+| ----------------------------------- | -------------------------------------------------- |
+| Varsler, leste og uleste            | 90 dager etter at de ble opprettet                 |
+| Varsler du har fjernet              | 7 dager etter at de ble fjernet                    |
+| Invitasjonslenker, brukte og ubrukte | 7 dager etter at de utløp                         |
+| Månedstall for KI-bruk              | Når måneden etter er over                          |
+| Oppføringer i aktivitetsloggen      | Når de er eldre enn lagringstiden i arbeidsområdet |
+
+Aktivitetsloggen er av som standard. Eieren av et delt arbeidsområde velger lagringstiden under **Innstillinger** og **Aktivitetslogg**: 3, 7, 14 eller 30 dager. Hvis eieren slår av loggen eller gjør arbeidsområdet privat, slettes oppføringene ved neste daglige kjøring.
+
+Ingenting annet slettes av seg selv. Tavler, elementer og kontoer blir liggende til noen sletter dem. Det gjelder også arkiverte elementer.
+
+## Endre lagringstidene
+
+<Callout type="warning" title="Slettede data finnes bare i sikkerhetskopiene dine">
+
+Vil du beholde data lenger enn standard, må du sette lagringstidene før du oppdaterer til versjon 0.2.0. Den første slettingen skjer rett etter oppstart.
+
+</Callout>
+
+Du trenger bare linjene du vil endre. Dette er standardverdiene:
+
+```ini
+RETENTION_NOTIFICATION_DAYS=90
+RETENTION_DISMISSED_NOTIFICATION_DAYS=7
+RETENTION_INVITE_DAYS=7
+RETENTION_AI_USAGE_MONTHS=1
+```
+
+- **`RETENTION_NOTIFICATION_DAYS`** kan være fra 1 til 3650.
+- **`RETENTION_DISMISSED_NOTIFICATION_DAYS`** og **`RETENTION_INVITE_DAYS`** kan være fra 0 til 3650. Med 0 slettes varselet eller lenken ved den første daglige kjøringen etter at varselet ble fjernet eller lenken utløp.
+- **`RETENTION_AI_USAGE_MONTHS`** kan være fra 0 til 120. Det er antall måneder som beholdes før den inneværende, som alltid beholdes.
+
+<Tabs label="Lagringstid">
+<Tab label="Docker Compose">
+
+1. Legg til linjene i `.env`, eller fjern `#` foran dem hvis de allerede står der.
+2. Ta i bruk endringen:
+
+   ```sh
+   docker compose up -d
+   ```
+
+</Tab>
+<Tab label="Railway">
+
+Legg til variablene på tjenesten `backend`, og ta i bruk endringen. Navnene er de samme som i Docker Compose.
+
+</Tab>
+</Tabs>
+
+En ny lagringstid gjelder fra neste daglige kjøring, som kan være opptil 24 timer unna. Den kommer ikke tidligere om du starter Kunbord på nytt.
+
+## Sjekk at det virker
+
+Se etter `Retention purge deleted` i loggen til backend. Der står det én linje for hver type data, med antall rader som ble slettet. Med Docker Compose kjører du `docker compose logs backend`.
+
+## Hvis Kunbord ikke starter
+
+Kunbord starter ikke med en lagringstid som ikke er tillatt, og loggen sier hvilken innstilling det gjelder. Med Docker Compose kjører du `docker compose logs migrate`. På Railway åpner du loggen til `backend`. Ingenting i databasen er endret ennå, så rett verdien, og start Kunbord på nytt.
+
+## Personopplysninger og GDPR
+
+Etter personvernforordningen (GDPR) kan ikke personopplysninger lagres lenger enn nødvendig. Automatisk sletting hjelper deg med å følge den regelen, men er ikke nok alene. Den som drifter serveren, har ansvaret for å velge lagringstider som passer, og for å informere om dem.
+
+Lover du en maksimal lagringstid, for eksempel i en personvernerklæring:
+
+- **Legg til noen dager.** Data kan bli liggende opptil ett døgn over tiden, og en kjøring som feiler, prøves ikke igjen før dagen etter.
+- **Husk sikkerhetskopiene.** Slettede data ligger fortsatt i gamle sikkerhetskopier av databasen til du sletter dem også.

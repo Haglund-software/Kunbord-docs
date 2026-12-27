@@ -1,7 +1,7 @@
 ---
 title: Hurtigstart med Docker Compose
 sidebarLabel: Hurtigstart
-description: Installer Kunbord på din egen server med Docker Compose og PostgreSQL. Om databasen, krypteringsnøklene, HTTPS, e-post og valgfrie KI-forslag.
+description: Installer Kunbord på din egen server med Docker Compose og PostgreSQL. Om databasen, krypteringsnøklene, HTTPS og e-post.
 order: 1
 ---
 
@@ -69,45 +69,13 @@ Inneholder passordet `@`, `:`, `/`, `?`, `#` eller `%`, må du prosentkode tegne
 - **Bruk HTTPS** hvis Kunbord kan nås utenfra nettverket ditt. Kunbord bruker vanlig HTTP, så sett det bak en proxy eller tunnel som tar seg av HTTPS.
 - **Sett `PUBLIC_URL`** i `.env` til adressen folk åpner Kunbord på. Lenkene i e-postene går dit.
 - **[Sett opp e-post](/connecting-services/email-provider).** Uten e-post kan ingen tilbakestille et glemt passord.
+- **[Sjekk hvor lenge data lagres](/self-hosting/data-retention).** Kunbord sletter gamle varsler, invitasjonslenker og oppføringer i aktivitetsloggen av seg selv, og du kan endre lagringstidene.
 
 Kjør `docker compose up -d` på nytt når du har endret `.env`.
 
 ## Koble til en KI-modell
 
-Dette er valgfritt. Kunbord kan foreslå navn, beskrivelser og kategorier og lage utkast til elementer, men har ingen innebygd modell. Du kobler til din egen gjennom [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), som er den eneste tjenesten Kunbord støtter foreløpig. Det fungerer uansett hvor databasen din ligger.
-
-Du trenger en Neon-konto med forhåndsbetalt saldo, og et prosjekt i en [region som har AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
-
-<Steps>
-
-1. Åpne prosjektet ditt i Neon Console, og velg **Connect**. Du finner adressen og tokenet under fanen **AI Gateway**.
-2. Fyll ut de tre linjene som starter med `NEON_AI_` i `.env`:
-
-   ```sh
-   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
-   NEON_AI_GATEWAY_TOKEN=nt_live_...
-   NEON_AI_MODEL=qwen35-122b-a10b
-   ```
-
-3. Ta i bruk endringen:
-
-   ```sh
-   docker compose up -d
-   ```
-
-4. Åpne **Innstillinger** i Kunbord, velg **KI**, og slå på KI-forslag for arbeidsområdet ditt. De er av i alle arbeidsområder til eieren slår dem på.
-
-</Steps>
-
-Begynn med `qwen35-122b-a10b`, som er modellen i eksempelinnstillingene til Kunbord. Du kan prøve andre modeller fra [listen til Neon](https://neon.com/docs/ai-gateway/overview#available-models), men ikke alle fungerer med Kunbord.
-
-<Callout type="warning" title="Dette sendes til modellen">
-
-Når noen ber om et forslag, sendes teksten og konteksten til Neon og leverandøren av modellen. Der er de ikke beskyttet av krypteringen i Kunbord.
-
-</Callout>
-
-Hvis forslagene ikke virker, kan du kjøre `docker compose logs backend`. Loggen viser hvilken innstilling som mangler, eller feilkoden fra Neon.
+Dette er valgfritt. Kunbord kan foreslå navn, beskrivelser og kategorier og lage utkast til elementer når du har koblet til en modell. Se [Koble til Neon AI](/connecting-services/connecting-neon-ai).
 
 ## Hold Kunbord oppdatert
 

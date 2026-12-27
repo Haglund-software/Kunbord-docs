@@ -98,7 +98,8 @@ Add these to `backend` only if you use them. Some names differ from the ones in 
 
 - **Email:** see [Set up email](/connecting-services/email-provider). Railway only allows SMTP on the Pro plan and above.
 - **Sign-up:** `Auth__Registration` is `InviteOnly` (default), `Open` or `Closed`.
-- **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect an AI model](/self-hosting/quick-start#connect-an-ai-model) for the values.
+- **Data retention:** the variables that start with `RETENTION_` set how long old data is kept. See [Data retention](/self-hosting/data-retention#change-the-periods).
+- **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect Neon AI](/connecting-services/connecting-neon-ai) for the values.
 
 For usage statistics, see [the Umami settings](https://github.com/Haglund-software/Kunbord-open/blob/main/Docs/frontend.md#usage-statistics-umami).
 
@@ -113,4 +114,4 @@ Without `ENCRYPTION_MASTER_KEY_1`, nobody can read your data, and the key can't 
 - **Back up the database before an update.** See [Update Kunbord](/self-hosting/update#railway).
 - **Run one backend replica.**
 - **Own domain:** set `PUBLIC_URL`, `ALLOWED_ORIGINS` and `VITE_SITE_ORIGIN` to its `https://` address.
-- **Old data is not purged.** The [retention jobs](https://github.com/Haglund-software/Kunbord-open/blob/main/jobs/README.md) are a separate service.
+- **Old data is deleted automatically.** The backend does it once a day, so you need no extra service for it. See [Data retention](/self-hosting/data-retention).

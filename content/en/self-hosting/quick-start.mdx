@@ -1,7 +1,7 @@
 ---
 title: Quick start with Docker Compose
 sidebarLabel: Quick start
-description: Install Kunbord on your own server with Docker Compose and PostgreSQL. Covers the database, encryption keys, HTTPS, email and optional AI suggestions.
+description: Install Kunbord on your own server with Docker Compose and PostgreSQL. Covers the database, the encryption keys, HTTPS and email.
 order: 1
 ---
 
@@ -69,45 +69,13 @@ If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those ch
 - **Use HTTPS** if people can reach Kunbord from outside your network. Kunbord serves plain HTTP, so put it behind a proxy or tunnel that handles HTTPS.
 - **Set `PUBLIC_URL`** in `.env` to the address people open Kunbord on. Links in emails point there.
 - **[Set up email](/connecting-services/email-provider).** Without it, nobody can reset a forgotten password.
+- **[Check how long data is kept](/self-hosting/data-retention).** Kunbord deletes old notifications, invite links and activity log entries by itself, and you can change the periods.
 
 Run `docker compose up -d` again after changing `.env`.
 
 ## Connect an AI model
 
-This is optional. Kunbord can suggest names, descriptions and categories, and draft items for you, but it doesn't include a model. You connect your own through [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), the only service Kunbord supports for now. It works wherever your database is.
-
-You need a Neon account with prepaid credits, and a project in a [region that has AI Gateway](https://neon.com/docs/ai-gateway/get-started#get-access).
-
-<Steps>
-
-1. Open your project in the Neon Console, and select **Connect**. The **AI Gateway** tab shows the address and the token.
-2. In `.env`, fill in the three lines that start with `NEON_AI_`.
-
-   ```sh
-   NEON_AI_GATEWAY_BASE_URL=https://br-example-123456-api.ai.c-2.eu-central-1.aws.neon.tech
-   NEON_AI_GATEWAY_TOKEN=nt_live_...
-   NEON_AI_MODEL=qwen35-122b-a10b
-   ```
-
-3. Apply the change.
-
-   ```sh
-   docker compose up -d
-   ```
-
-4. In Kunbord, open **Settings**, then **AI**, and turn on AI suggestions for your workspace. They are off in every workspace until its owner turns them on.
-
-</Steps>
-
-Start with `qwen35-122b-a10b`, the model in Kunbord's example settings. You can try others from [Neon's list](https://neon.com/docs/ai-gateway/overview#available-models), but not all of them work with Kunbord.
-
-<Callout type="warning" title="What is sent to the model">
-
-When someone asks for a suggestion, their text and its context are sent to Neon and the model's provider. Kunbord's encryption doesn't cover it there.
-
-</Callout>
-
-If suggestions fail, run `docker compose logs backend`. The log shows which setting is missing, or the error code from Neon.
+This is optional. Kunbord can suggest names, descriptions and categories, and draft items for you, once you have connected a model. See [Connect Neon AI](/connecting-services/connecting-neon-ai).
 
 ## Keep Kunbord up to date
 

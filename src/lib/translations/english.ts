@@ -150,6 +150,13 @@ export const en: ITranslations = {
 			},
 			detailsLink: "What Kunbord protects, and what it doesn't",
 		},
+		retention: {
+			eyebrow: "Privacy and GDPR",
+			heading: "Old data deletes itself.",
+			subtitle:
+				"Once a day, Kunbord deletes old notifications, invite links, AI usage totals and activity log entries. You choose how long each of them is kept, which makes it easier to follow the GDPR's rule against storing personal data for longer than you need it.",
+			detailsLink: "What is deleted, and how to change it",
+		},
 		ai: {
 			eyebrow: "AI, when you want it",
 			heading: "Bring your own AI.",

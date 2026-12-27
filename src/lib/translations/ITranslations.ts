@@ -87,6 +87,14 @@ export interface IHome {
 		/** Text of the link to the security policy on GitHub. */
 		detailsLink: string;
 	};
+	/** Automatic deletion of old data, and how it helps with the GDPR. */
+	retention: {
+		eyebrow: string;
+		heading: string;
+		subtitle: string;
+		/** Text of the link to the page about this in the docs. */
+		detailsLink: string;
+	};
 	ai: {
 		eyebrow: string;
 		heading: string;
@@ -98,7 +106,7 @@ export interface IHome {
 		model: {
 			label: string;
 			body: string;
-			/** Text of the link to the section about this in the quick start. */
+			/** Text of the link to the page about this in the docs. */
 			connectLink: string;
 			gatewayLink: string;
 			modelsLink: string;
