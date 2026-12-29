@@ -10,18 +10,15 @@ import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelteSitemap } from 'svelte-sitemap/vite'; // <-- Add svelte-sitemap vite plugin
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 // @ts-expect-error: the project has no Node type definitions. The config runs in Node, so the module is there.
 import { readFileSync } from 'node:fs';
 import { mdx_auto_import } from './src/components/mdx/auto-import.ts';
 
-// Railway sets this in builds. On other hosts, set it to your domain, without https://.
-const { RAILWAY_PUBLIC_DOMAIN: domain } = loadEnv('production', '.', 'RAILWAY_');
-
-// The address in canonical links, link previews, llms.txt and the sitemap. A domain that Railway
-// generated is left out, so that search engines never list a test deployment as the real site.
-const generated = domain?.endsWith('.up.railway.app');
-const origin = `https://${domain && !generated ? domain : 'www.kunbord.com'}`;
+// The address in canonical links, link previews, llms.txt and the sitemap. It's fixed, and not read
+// from RAILWAY_PUBLIC_DOMAIN, as that can be kunbord.com, which redirects to www. It also keeps
+// search engines from listing a test deployment as the real site.
+const origin = 'https://www.kunbord.com';
 
 // Pages search engines shouldn't list: the 404 page, pages not translated yet (noindex), and
 // redirects such as /en.

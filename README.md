@@ -56,11 +56,9 @@ Every `.mdx` file in `content/` is a docs page, and its folder decides where it 
 
 ## Deploy
 
-`bun run build` makes plain HTML files in `build/`, so the site runs on any static host. This variable is read during the build:
+`bun run build` makes plain HTML files in `build/`, so the site runs on any static host.
 
-| Variable                | What it does                                                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RAILWAY_PUBLIC_DOMAIN` | The site's domain, without `https://`, for the full addresses in canonical links, link previews, `llms.txt` and `sitemap.xml`. Railway sets it itself. Without it, or with a domain Railway generated (`*.up.railway.app`), the addresses use `www.kunbord.com`. |
+The full addresses in canonical links, link previews, `llms.txt` and `sitemap.xml` always use `https://www.kunbord.com`, on every host. `kunbord.com` redirects there. To run the site on your own domain, change `origin` in `vite.config.ts` and the sitemap address in `static/robots.txt`.
 
 ## License
 

@@ -94,7 +94,7 @@ Every page is also served as Markdown, for AI tools and for readers who want the
 | `/llms-full.txt`              | Every page in the default language, in one file                     |
 
 - **What changes in the Markdown:** the frontmatter is removed, links get the language, and images become their alt text. Components such as `<Steps>` are left as they are. The code is in `src/lib/server/llms.ts`, and the name and summary at the top of `llms.txt` are in `site` there.
-- **Full addresses** use the domain in `RAILWAY_PUBLIC_DOMAIN`, or `www.kunbord.com` without it. See [Deploy](../README.md#deploy).
+- **Full addresses** always use `https://www.kunbord.com`, which is `origin` in `vite.config.ts`. See [Deploy](../README.md#deploy).
 - **Edit links:** under each page are **Edit this page on GitHub** and **View as Markdown**. The edit link opens the page's `.mdx` file on GitHub. Set your own repository and branch in `docsRepository` and `docsBranch` in `src/lib/footer.ts`.
 - The footer links to the `llms.txt` of the page language.
 
