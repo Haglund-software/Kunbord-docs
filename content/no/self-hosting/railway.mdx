@@ -21,7 +21,7 @@ Raskest er [Kunbord-malen](https://railway.com/deploy/kunbord). Den oppretter da
 
 </Steps>
 
-E-post er valgfritt. Se [Sett opp e-post](/connecting-services/email-provider).
+Nå kan du [sette opp arbeidsområdet og invitere den første brukeren](/guides/create-account-and-invite-users). E-post er valgfritt. Se [Sett opp e-post](/connecting-services/email-provider).
 
 Har du brukt malen, kan du hoppe over [Opprett tjenestene](#opprett-tjenestene) og [Variabler](#variabler). [Valgfrie innstillinger](#valgfrie-innstillinger) og [Husk](#husk) gjelder alle.
 
@@ -31,7 +31,7 @@ Har du brukt malen, kan du hoppe over [Opprett tjenestene](#opprett-tjenestene) 
 
 1. Opprett et prosjekt, legg til en PostgreSQL-database, og gi den navnet `Postgres`. Den må være versjon 17 eller nyere.
 2. Legg til tre tjenester fra repoet eller din fork av det, med navnene og innstillingene i tabellen under.
-3. Lag et offentlig domene for `caddy`, på port 80.
+3. Lag et offentlig domene for `caddy`, på port 8080.
 4. Legg inn variablene for hver tjeneste, og publiser.
 5. Åpne domenet, og opprett den første kontoen. Den blir eieren.
 
@@ -82,13 +82,15 @@ VITE_SITE_ORIGIN=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
 ### caddy
 
 ```ini
-PORT=80
+PORT=8080
 BACKEND_UPSTREAM=${{backend.RAILWAY_PRIVATE_DOMAIN}}:4475
 FRONTEND_UPSTREAM=${{frontend.RAILWAY_PRIVATE_DOMAIN}}:3000
 CLIENT_IP_HEADER=X-Real-IP
 TRUSTED_PROXIES=0.0.0.0/0 ::/0
 TRUSTED_PROXIES_STRICT=off
 ```
+
+Porten til domenet og `PORT` må være den samme. Ellers viser Railway `Application failed to respond`.
 
 De tre siste linjene gjør at grensene for antall forespørsler gjelder hver besøkende for seg. Bruk dem bare på Railway.
 
@@ -97,7 +99,7 @@ De tre siste linjene gjør at grensene for antall forespørsler gjelder hver bes
 Legg til disse på `backend` hvis du trenger dem. Noen av dem heter noe annet enn i `.env` for Docker Compose.
 
 - **E-post:** se [Sett opp e-post](/connecting-services/email-provider). Railway tillater SMTP bare på Pro-planen og høyere.
-- **Registrering:** `Auth__Registration` er `InviteOnly` (standard), `Open` eller `Closed`.
+- **Registrering:** `Auth__Registration` bestemmer hvem som kan opprette konto: `InviteOnly` (standard), `Open` eller `Closed`. Se [hva hver verdi gjør](/self-hosting/quick-start#velg-hvem-som-kan-opprette-konto).
 - **Lagringstid:** variablene som starter med `RETENTION_`, bestemmer hvor lenge gamle data beholdes. Se [Lagringstid](/self-hosting/data-retention#endre-lagringstidene).
 - **KI-forslag:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` og `NeonAi__Model`. Se [Koble til Neon AI](/connecting-services/connecting-neon-ai) for verdiene.
 

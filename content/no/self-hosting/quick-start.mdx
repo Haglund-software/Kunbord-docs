@@ -55,6 +55,8 @@ Uten `ENCRYPTION_MASTER_KEY_1` kan ingen lese dataene dine, og nøkkelen kan ikk
 
 </Callout>
 
+Nå kan du [sette opp arbeidsområdet og invitere den første brukeren](/guides/create-account-and-invite-users).
+
 ## Adressen til databasen
 
 | Databasen din                | Slik gjør du det                                                                                                  |
@@ -72,6 +74,24 @@ Inneholder passordet `@`, `:`, `/`, `?`, `#` eller `%`, må du prosentkode tegne
 - **[Sjekk hvor lenge data lagres](/self-hosting/data-retention).** Kunbord sletter gamle varsler, invitasjonslenker og oppføringer i aktivitetsloggen av seg selv, og du kan endre lagringstidene.
 
 Kjør `docker compose up -d` på nytt når du har endret `.env`.
+
+## Velg hvem som kan opprette konto
+
+Som standard trenger nye brukere en invitasjonslenke. Vil du endre det, legger du til denne linjen i `.env` med en av verdiene under, eller fjerner `#` foran den hvis den allerede står der:
+
+```sh
+AUTH_REGISTRATION=InviteOnly
+```
+
+| Verdi        | Hvem som kan opprette konto                                        |
+| ------------ | ------------------------------------------------------------------ |
+| `InviteOnly` | De som har en invitasjonslenke til et arbeidsområde (standard)     |
+| `Open`       | Alle som har tilgang til adressen til din Kunbord                  |
+| `Closed`     | Ingen nye, heller ikke med en invitasjonslenke                     |
+
+Kjør `docker compose up -d` på nytt når du har endret den.
+
+De som allerede har en konto, kan fortsatt bruke invitasjonslenker for å bli med i arbeidsområder, uansett hvilken verdi du velger. Den første kontoen kan alltid opprettes, og blir eieren.
 
 ## Koble til en KI-modell
 

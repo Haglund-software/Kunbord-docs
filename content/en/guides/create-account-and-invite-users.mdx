@@ -1,0 +1,132 @@
+---
+title: Create your account and invite users
+sidebarLabel: Account and invites
+description: Create the owner account in Kunbord, choose a workspace template, share the workspace and invite your first user with a single-use link.
+order: 1
+---
+
+# Create your account and invite users
+
+The first person to sign up on a new Kunbord becomes its owner. Everyone else joins with an invite link. This guide takes you from the sign-in page to a workspace you share with your first user.
+
+You need a running Kunbord. If you don't have one yet, start with the [quick start](/self-hosting/quick-start), or [deploy it on Railway](/self-hosting/railway).
+
+## Create the owner account
+
+Open the address of your Kunbord in a browser. Below the sign-in form, select **Sign up**.
+
+![Kunbord's sign-in page, with fields for email and password. The Sign up link is below the Sign in button.](@assets/guides/create-account-and-invite-users/01-sign-in.png 'Select Sign up, below the form.')
+
+<Steps>
+
+1. Choose a **username**. The people you share a workspace with see it.
+2. Enter your **email**. You use it to sign in, not the username.
+3. Choose a **password** with at least 12 characters.
+4. Select **Create account**.
+
+</Steps>
+
+![The Create the owner account page, with fields for username, email and password, and the Create account button.](@assets/guides/create-account-and-invite-users/02-create-owner-account.png 'The first account becomes the owner.')
+
+You're signed in right away, unless you have [set up email](/connecting-services/email-provider). Then Kunbord sends you a link first. Open it to confirm your address, and sign in.
+
+## Set up your workspace
+
+A workspace holds your boards. Kunbord makes the first one for you, and asks how you want it.
+
+<Steps>
+
+1. Give the workspace a name, and choose a language.
+2. Choose whether to use **AI suggestions**. They only work once Kunbord is [connected to an AI model](/connecting-services/connecting-neon-ai), so leave them off if you're not sure.
+3. Choose a template, and select **Use this template**:
+   - **Classic** has three boards: To do, In Progress and Completed.
+   - **Extended** has four: Backlog, In Progress, Review and Completed.
+
+</Steps>
+
+![The Get started page, with the workspace name, the language, AI suggestions turned off, and the two templates, Classic and Extended.](@assets/guides/create-account-and-invite-users/03-choose-template.png 'Classic has three boards, and Extended has four.')
+
+You can change the name, the AI suggestions and the boards later, under **Settings**.
+
+## Share the workspace
+
+A new workspace is private. Share it before you invite anyone.
+
+<Steps>
+
+1. Select **Settings** at the top of the page, and then **Workspaces**.
+2. Next to **Publicity**, select **Shared**.
+3. Select **Make shared** to confirm.
+
+</Steps>
+
+![The Workspaces page in Settings. Publicity is set to Shared, and a message says that the workspace is now shared.](@assets/guides/create-account-and-invite-users/04-share-workspace.png 'The workspace is shared, and you are still its owner.')
+
+You can make the workspace private again as long as it has no collaborators. Invite links that nobody has used then stop working.
+
+## Create an invite link
+
+<Steps>
+
+1. In **Settings**, select **Members**, under **Collaboration**.
+2. Select **Create link**. After the first link, the button is called **Create new invite**.
+
+</Steps>
+
+![The Members page in Settings, with the Create link button and a list of what each permission allows.](@assets/guides/create-account-and-invite-users/05-create-invite-link.png 'The same page shows what each permission allows.')
+
+Each link lets one person in, with permission to read. You can give them more once they have joined.
+
+## Send the invite link
+
+<Steps>
+
+1. Copy the link with the button next to it.
+2. Send it to the person you want to invite.
+3. Select **Done**.
+
+</Steps>
+
+![The Invite link created window, with the invite address, a check mark that shows it was copied, and the Done button.](@assets/guides/create-account-and-invite-users/06-copy-invite-link.png 'The link has been copied. The address is hidden here.')
+
+<Callout type="warning" title="The link works for 30 minutes">
+
+Kunbord shows the link only this once, and anyone who has it can use it. If it's lost or expires, create a new one. To revoke a link, select the trash can next to it on the **Members** page.
+
+</Callout>
+
+The person opens the link, creates an account, and selects **Join workspace**. Someone who already has an account on your Kunbord can sign in instead.
+
+## Change what someone can do
+
+New members can only read. To let them do more:
+
+<Steps>
+
+1. In **Settings**, select **Members**, and find the person under **Collaborators**.
+2. Choose a new permission from the list next to their name.
+3. Select the check mark to save it. Nothing changes until you do.
+
+</Steps>
+
+![The Collaborators list on the Members page. The second user has the Admin permission, and a message says that the permission was updated.](@assets/guides/create-account-and-invite-users/07-change-permission.png 'Select the check mark to save the new permission.')
+
+Each permission includes the ones above it, so choose the lowest one that covers what the person needs.
+
+| Permission  | What it adds                                                                      |
+| ----------- | --------------------------------------------------------------------------------- |
+| **Read**    | See boards and items                                                              |
+| **Edit**    | Create and update items                                                           |
+| **Archive** | Archive items                                                                     |
+| **Admin**   | Delete archived items for good, and manage boards, categories and invites         |
+| **Owner**   | Manage members and the workspace's settings                                       |
+
+Admins can also change other people's permissions, up to **Archive**. Only the owner can make someone an admin, and nobody else can be made owner.
+
+## If something doesn't work
+
+| What you see                               | What to do                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `You need an invite`                       | The owner account already exists. Ask the owner or an admin for an invite link.                   |
+| `This invite link cannot be used any more` | The link has expired, been used or been revoked. Create a new one.                                |
+| `Workspace still has collaborators`        | Remove everyone else under **Members** before you make the workspace private.                     |

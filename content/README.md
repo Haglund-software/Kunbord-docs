@@ -14,9 +14,11 @@ content/
 │   ├── self-hosting/                  → "Self-hosting" section
 │   │   ├── quick-start.mdx            → /en/docs/self-hosting/quick-start
 │   │   └── …
-│   └── connecting-services/           → "Connecting services" section
-│       ├── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
-│       └── …
+│   ├── connecting-services/           → "Connecting services" section
+│   │   ├── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
+│   │   └── …
+│   └── guides/                        → "Guides" section
+│       └── create-account-and-invite-users.mdx → /en/docs/guides/create-account-and-invite-users
 └── no/                                ← Norwegian: the same paths
     ├── index.mdx                      → /no/docs
     └── …

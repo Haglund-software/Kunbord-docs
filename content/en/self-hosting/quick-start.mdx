@@ -55,6 +55,8 @@ Without `ENCRYPTION_MASTER_KEY_1`, nobody can read your data, and the key can't 
 
 </Callout>
 
+Next, [set up your workspace and invite your first user](/guides/create-account-and-invite-users).
+
 ## Database addresses
 
 | Your database                 | What to do                                                                                                          |
@@ -72,6 +74,24 @@ If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those ch
 - **[Check how long data is kept](/self-hosting/data-retention).** Kunbord deletes old notifications, invite links and activity log entries by itself, and you can change the periods.
 
 Run `docker compose up -d` again after changing `.env`.
+
+## Choose who can create an account
+
+By default, new people need an invite link. To change that, add this line to `.env` with one of the values below, or remove the `#` in front of it if it's already there:
+
+```sh
+AUTH_REGISTRATION=InviteOnly
+```
+
+| Value        | Who can create an account                                |
+| ------------ | -------------------------------------------------------- |
+| `InviteOnly` | People with an invite link to a workspace (the default)  |
+| `Open`       | Anyone who can reach your Kunbord                        |
+| `Closed`     | No one new, not even with an invite link                 |
+
+Run `docker compose up -d` again after changing it.
+
+People who already have an account can still use invite links to join workspaces, whichever value you choose. The first account can always be created, and becomes the owner.
 
 ## Connect an AI model
 

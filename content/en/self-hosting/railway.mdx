@@ -21,7 +21,7 @@ The quickest way is the [Kunbord template](https://railway.com/deploy/kunbord). 
 
 </Steps>
 
-Email is optional. See [Set up email](/connecting-services/email-provider).
+Next, [set up your workspace and invite your first user](/guides/create-account-and-invite-users). Email is optional. See [Set up email](/connecting-services/email-provider).
 
 If you used the template, skip [Create the services](#create-the-services) and [Variables](#variables). [Optional settings](#optional-settings) and [Keep in mind](#keep-in-mind) apply to everyone.
 
@@ -31,7 +31,7 @@ If you used the template, skip [Create the services](#create-the-services) and [
 
 1. Create a project, add a PostgreSQL database and name it `Postgres`. It must be version 17 or newer.
 2. Add three services from the repository or your fork of it, with the names and settings in the table below.
-3. Generate a public domain for `caddy`, on port 80.
+3. Generate a public domain for `caddy`, on port 8080.
 4. Add each service's variables, then deploy.
 5. Open the domain and create the first account. It becomes the owner.
 
@@ -82,13 +82,15 @@ VITE_SITE_ORIGIN=https://${{caddy.RAILWAY_PUBLIC_DOMAIN}}
 ### caddy
 
 ```ini
-PORT=80
+PORT=8080
 BACKEND_UPSTREAM=${{backend.RAILWAY_PRIVATE_DOMAIN}}:4475
 FRONTEND_UPSTREAM=${{frontend.RAILWAY_PRIVATE_DOMAIN}}:3000
 CLIENT_IP_HEADER=X-Real-IP
 TRUSTED_PROXIES=0.0.0.0/0 ::/0
 TRUSTED_PROXIES_STRICT=off
 ```
+
+The domain's port and `PORT` must be the same. Otherwise Railway shows `Application failed to respond`.
 
 The last three lines make the rate limits count each visitor. Use them only on Railway.
 
@@ -97,7 +99,7 @@ The last three lines make the rate limits count each visitor. Use them only on R
 Add these to `backend` only if you use them. Some names differ from the ones in Docker Compose's `.env`.
 
 - **Email:** see [Set up email](/connecting-services/email-provider). Railway only allows SMTP on the Pro plan and above.
-- **Sign-up:** `Auth__Registration` is `InviteOnly` (default), `Open` or `Closed`.
+- **Sign-up:** `Auth__Registration` sets who can create an account: `InviteOnly` (default), `Open` or `Closed`. See [what each value does](/self-hosting/quick-start#choose-who-can-create-an-account).
 - **Data retention:** the variables that start with `RETENTION_` set how long old data is kept. See [Data retention](/self-hosting/data-retention#change-the-periods).
 - **AI suggestions:** `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN` and `NeonAi__Model`. See [Connect Neon AI](/connecting-services/connecting-neon-ai) for the values.
 
