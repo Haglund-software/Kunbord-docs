@@ -50,8 +50,19 @@ You need a Neon account with prepaid credits, and a project in a [region that ha
    </Tabs>
 
 3. In Kunbord, open **Settings**, then **AI**, and turn on AI suggestions for your workspace. They are off in every workspace until its owner turns them on.
+4. Open **Settings**, then **Users and permissions**, and turn on **AI** for the people who should have it. New users can't use AI until the owner or an admin of your Kunbord does this.
 
 </Steps>
+
+## Choose who can use AI
+
+From version 0.3.0, someone can only use AI when all of these are on:
+
+- **AI for the person.** The owner or an admin of your Kunbord turns it on under **Settings**, then **Users and permissions**. It's off for new users. Accounts from before version 0.3.0 keep AI, and the owner always has it.
+- **AI suggestions in the workspace.** The owner of the workspace turns them on under **Settings**, then **AI**.
+- **AI for everyone.** Under **Settings**, then **AI**, the owner and admins of your Kunbord have a switch called **Allow AI**. It's on from the start. When it's off, nobody can use AI, not even the owner. The choices for each person and workspace are kept for when you turn it on again.
+
+The owner and admins of your Kunbord are not the same as those of a workspace. See [Let someone help you manage users](/guides/create-account-and-invite-users#let-someone-help-you-manage-users).
 
 ## Choose a model
 
@@ -69,4 +80,6 @@ Kunbord doesn't store the prompts or the replies, only how many tokens each pers
 
 ## If suggestions fail
 
-Look in the backend's log. It shows which setting is missing, or the error code from Neon. With Docker Compose, run `docker compose logs backend`.
+If you don't see the AI buttons, check the settings under [Choose who can use AI](#choose-who-can-use-ai). **Settings**, then **AI**, shows if AI is off for everyone, or if you don't have permission to use it.
+
+If you see the buttons but get an error, look in the backend's log. It shows which setting is missing, or the error code from Neon. With Docker Compose, run `docker compose logs backend`.

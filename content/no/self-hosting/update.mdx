@@ -1,7 +1,7 @@
 ---
 title: Oppdater Kunbord
 sidebarLabel: Oppdatering
-description: Oppdater Kunbord med Docker Compose eller på Railway. Ta sikkerhetskopi først, og se hva du gjør hvis du kommer fra versjon 0.1.0 eller eldre.
+description: Oppdater Kunbord med Docker Compose eller på Railway. Ta sikkerhetskopi først, og se hva du gjør hvis du kommer fra versjon 0.2.0 eller eldre.
 order: 4
 ---
 
@@ -14,6 +14,15 @@ Les hva som er nytt i [versjonsnotatene](https://github.com/Haglund-software/Kun
 En oppdatering kan endre eller fjerne data, og det kan ikke angres ved å gå tilbake til en eldre versjon. Hos Neon kan du opprette en gren (branch). Ellers bruker du `pg_dump` eller sikkerhetskopien hos databaseleverandøren.
 
 </Callout>
+
+## Oppdatering fra 0.2.0 eller eldre
+
+Fra versjon 0.3.0 [velger du hvem som kan bruke KI og opprette arbeidsområder](/guides/create-account-and-invite-users#velg-hvem-som-kan-bruke-ki-og-opprette-arbeidsområder), og eieren kan gjøre andre brukere til administratorer.
+
+- **Nye brukere kan ikke bruke KI** før eieren eller en administrator slår det på for dem. Kontoer fra før oppdateringen beholder KI.
+- **Alle kan fortsatt opprette arbeidsområder,** også nye brukere, til du slår det av for dem.
+- **Docker Compose og Railway trenger ingen nye innstillinger.** Compose-filen fra 0.2.0 virker fortsatt.
+- **For å gå tilbake til 0.2.0** må du gjenopprette sikkerhetskopien du tok før oppdateringen, fordi strukturen i databasen endres.
 
 ## Oppdatering fra 0.1.0 eller eldre
 
