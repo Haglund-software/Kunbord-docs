@@ -113,7 +113,7 @@ Nye medlemmer kan bare lese. Slik gir du dem mer tilgang:
 
 ![Listen Collaborators på siden Members. Den andre brukeren har tilgangen Admin, og en melding sier at tilgangen er oppdatert.](@assets/guides/create-account-and-invite-users/07-change-permission.png 'Velg hakemerket for å lagre den nye tilgangen.')
 
-Hver tilgang omfatter også dem som står over den, så velg den laveste som dekker det personen trenger.
+Tilgangen gjelder bare dette arbeidsområdet. Hver tilgang omfatter også dem som står over den, så velg den laveste som dekker det personen trenger.
 
 | Tilgang        | Dette kommer i tillegg                                                              |
 | -------------- | ----------------------------------------------------------------------------------- |
@@ -125,10 +125,47 @@ Hver tilgang omfatter også dem som står over den, så velg den laveste som dek
 
 Administratorer kan også endre tilgangen til andre, opp til **Arkivere**. Bare eieren kan gjøre noen til administrator, og ingen andre kan bli eier.
 
+## Velg hvem som kan bruke KI og opprette arbeidsområder
+
+Dette gjelder hele din Kunbord, ikke ett arbeidsområde. Nye brukere kan opprette egne arbeidsområder, men de kan ikke bruke KI før du slår det på for dem.
+
+<Callout type="note" title="Krever versjon 0.3.0 eller nyere">
+
+I eldre versjoner kan alle opprette arbeidsområder, og bruke KI i arbeidsområdene der det er slått på.
+
+</Callout>
+
+<Steps>
+
+1. Velg **Brukere og tilganger** i **Innstillinger**, og finn personen under **Alle brukere**.
+2. Slå **KI** og **Opprette arbeidsområder** av eller på for personen. Endringen lagres med en gang.
+
+</Steps>
+
+KI må også være slått på i arbeidsområdet. Se [Velg hvem som kan bruke KI](/connecting-services/connecting-neon-ai#velg-hvem-som-kan-bruke-ki). De som ikke kan opprette arbeidsområder, beholder dem de har, og kan fortsatt bli med i andre med en invitasjonslenke.
+
+### La noen hjelpe deg med brukerne
+
+Som eier av din Kunbord kan du gjøre andre brukere til administratorer. Velg **Administrator** under **Rolle** ved siden av navnet på den samme siden, og velg hakemerket for å lagre.
+
+| Rolle på din Kunbord | Dette kan de gjøre                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| **Bruker**           | Bli med i arbeidsområder de inviteres til, og det eieren og administratorene tillater         |
+| **Administrator**    | Velge hvilke brukere som kan bruke KI og opprette arbeidsområder, og slå av KI for alle       |
+| **Eier**             | Gjøre det samme for administratorer også, og velge hvem som er administrator                  |
+
+<Callout type="note" title="Ikke det samme som Admin og Eier i et arbeidsområde">
+
+En administrator av din Kunbord kan ikke åpne andres arbeidsområder. En administrator av et arbeidsområde kan ikke styre brukerne på din Kunbord.
+
+</Callout>
+
+Den du gjør til administrator, får ikke KI av den grunn. Bare eieren kan slå det på for en administrator, med den samme bryteren.
+
 ## Hvis noe ikke virker
 
 | Dette ser du                                        | Slik gjør du det                                                                              |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `Du trenger en invitasjon`                          | Eierkontoen finnes allerede. Be eieren eller en administrator om en invitasjonslenke.         |
+| `Du trenger en invitasjon`                          | Eierkontoen finnes allerede. Be eieren eller en administrator av et arbeidsområde om en invitasjonslenke. |
 | `Denne invitasjonslenken kan ikke brukes lenger`    | Lenken har utløpt, er brukt eller er tilbakekalt. Opprett en ny.                              |
 | `Arbeidsområdet har fortsatt samarbeidspartnere`    | Fjern alle andre under **Medlemmer** før du gjør arbeidsområdet privat.                       |

@@ -23,6 +23,15 @@ Fra versjon 0.4.0 kan Kunbord [sende e-post om uleste varsler](/guides/email-not
 - **Sjekk `PUBLIC_URL` før du oppdaterer.** Adressen må starte med `http://` eller `https://`, ellers starter ikke backend.
 - **Gratisplanen til Neon brukes opp raskere.** Se [hva du får i den](/self-hosting/neon-database#dette-får-du-i-gratisplanen).
 
+## Oppdatering fra 0.2.0 eller eldre
+
+Fra versjon 0.3.0 [velger du hvem som kan bruke KI og opprette arbeidsområder](/guides/create-account-and-invite-users#velg-hvem-som-kan-bruke-ki-og-opprette-arbeidsområder), og eieren kan gjøre andre brukere til administratorer.
+
+- **Nye brukere kan ikke bruke KI** før eieren eller en administrator slår det på for dem. Kontoer fra før oppdateringen beholder KI.
+- **Alle kan fortsatt opprette arbeidsområder,** også nye brukere, til du slår det av for dem.
+- **Docker Compose og Railway trenger ingen nye innstillinger.** Compose-filen fra 0.2.0 virker fortsatt.
+- **For å gå tilbake til 0.2.0** må du gjenopprette sikkerhetskopien du tok før oppdateringen, fordi strukturen i databasen endres.
+
 ## Oppdatering fra 0.1.0 eller eldre
 
 Fra versjon 0.2.0 [sletter Kunbord gamle data av seg selv](/self-hosting/data-retention), én gang i døgnet. Den separate appen i mappen `jobs/` er borte.

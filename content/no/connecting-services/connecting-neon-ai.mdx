@@ -50,8 +50,19 @@ Du trenger en Neon-konto med forhåndsbetalt saldo, og et prosjekt i en [region 
    </Tabs>
 
 3. Åpne **Innstillinger** i Kunbord, velg **KI**, og slå på KI-forslag for arbeidsområdet ditt. De er av i alle arbeidsområder til eieren slår dem på.
+4. Åpne **Innstillinger**, velg **Brukere og tilganger**, og slå på **KI** for dem som skal ha det. Nye brukere kan ikke bruke KI før eieren eller en administrator av din Kunbord har gjort dette.
 
 </Steps>
+
+## Velg hvem som kan bruke KI
+
+Fra versjon 0.3.0 kan noen bare bruke KI når alt dette er slått på:
+
+- **KI for personen.** Eieren eller en administrator av din Kunbord slår det på i **Innstillinger**, under **Brukere og tilganger**. Det er av for nye brukere. Kontoer fra før versjon 0.3.0 beholder KI, og eieren har det alltid.
+- **KI-forslag i arbeidsområdet.** Eieren av arbeidsområdet slår dem på i **Innstillinger**, under **KI**.
+- **KI for alle.** I **Innstillinger**, under **KI**, har eieren og administratorene av din Kunbord en bryter som heter **Tillat KI**. Den er på fra starten av. Når den er av, kan ingen bruke KI, heller ikke eieren. Valgene for hver person og hvert arbeidsområde beholdes til du slår den på igjen.
+
+Eieren og administratorene av din Kunbord er ikke det samme som dem i et arbeidsområde. Se [La noen hjelpe deg med brukerne](/guides/create-account-and-invite-users#la-noen-hjelpe-deg-med-brukerne).
 
 ## Velg en modell
 
@@ -69,4 +80,6 @@ Kunbord lagrer verken det som sendes, eller svarene, bare hvor mange tokens hver
 
 ## Hvis forslagene ikke virker
 
-Se i loggen til backend. Den viser hvilken innstilling som mangler, eller feilkoden fra Neon. Med Docker Compose kjører du `docker compose logs backend`.
+Ser du ikke KI-knappene, sjekker du innstillingene under [Velg hvem som kan bruke KI](#velg-hvem-som-kan-bruke-ki). I **Innstillinger**, under **KI**, ser du om KI er slått av for alle, eller om du ikke har tilgang til å bruke det.
+
+Ser du knappene, men får en feil, ser du i loggen til backend. Den viser hvilken innstilling som mangler, eller feilkoden fra Neon. Med Docker Compose kjører du `docker compose logs backend`.

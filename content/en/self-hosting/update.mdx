@@ -23,6 +23,15 @@ From version 0.4.0, Kunbord can [email people about unread notifications](/guide
 - **Check `PUBLIC_URL` before you update.** It must start with `http://` or `https://`, or the backend doesn't start.
 - **Neon's free plan is used up faster.** See [what it includes](/self-hosting/neon-database#what-the-free-plan-includes).
 
+## Updating from 0.2.0 or older
+
+From version 0.3.0, you [choose who can use AI and create workspaces](/guides/create-account-and-invite-users#choose-who-can-use-ai-and-create-workspaces), and the owner can make other users admins.
+
+- **New users can't use AI** until the owner or an admin turns it on for them. Accounts from before the update keep AI.
+- **Everyone can still create workspaces,** new users too, until you turn it off for them.
+- **Docker Compose and Railway need no new settings.** The Compose file from 0.2.0 still works.
+- **To go back to 0.2.0,** restore the backup you made before the update, because the structure of the database changes.
+
 ## Updating from 0.1.0 or older
 
 From version 0.2.0, Kunbord [deletes old data by itself](/self-hosting/data-retention), once a day. The separate app in the `jobs/` folder is gone.
