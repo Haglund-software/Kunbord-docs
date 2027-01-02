@@ -1,13 +1,28 @@
 ---
 title: Sett opp e-post
 sidebarLabel: E-post
-description: La Kunbord sende e-poster som bekrefter adresser og tilbakestiller passord, med SMTP eller Resend. Innstillinger for både Docker Compose og Railway.
+description: La Kunbord sende e-post om kontoer og uleste varsler, med SMTP eller Resend. Innstillinger for både Docker Compose og Railway.
 order: 3
 ---
 
 # Sett opp e-post
 
-Kunbord sender e-post for å bekrefte adresser og tilbakestille passord. Kunbord virker også uten e-post, men da kan ingen tilbakestille et glemt passord. Bruk en SMTP-server eller [Resend](https://resend.com/).
+Kunbord sender e-post for å bekrefte adresser, tilbakestille passord og si fra om uleste varsler. Kunbord virker også uten e-post, men da kan ingen tilbakestille et glemt passord. Bruk en SMTP-server eller [Resend](https://resend.com/).
+
+## Dette sender Kunbord
+
+| E-post                | Når den sendes                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Bekreft adressen      | Noen oppretter en konto eller bytter e-postadresse                                                     |
+| Tilbakestill passordet | Noen ber om det på innloggingssiden                                                                   |
+| Sikkerhetsmeldinger   | Et passord er endret, noen ber om å bytte e-postadresse, eller adressen er byttet                      |
+| Uleste varsler        | Så ofte som hver enkelt velger. Av til de [slår det på](/guides/email-notifications)                   |
+
+E-postvarsler og alle sikkerhetsmeldingene krever versjon 0.4.0 eller nyere.
+
+- **Alle teller med i sendegrensen hos e-postleverandøren din.** Ingen får mer enn ett e-postvarsel i timen.
+- **E-postleverandøren din kan lese dem.** Krypteringen i Kunbord dekker ikke e-post. Derfor inneholder e-postvarslene bare navn på arbeidsområder og antall uleste varsler.
+- **De bruker mer av gratisplanen til Neon.** Se [hva du får i gratisplanen](/self-hosting/neon-database#dette-får-du-i-gratisplanen) hvis databasen din ligger der.
 
 ## Velg én av dem
 
@@ -70,7 +85,7 @@ Smtp__From=Kunbord <kunbord@example.com>
 </Tab>
 </Tabs>
 
-Lenkene i e-postene går til `PUBLIC_URL`. Kunbord velger kryptering ut fra porten. Vil du velge selv, setter du `SMTP_SECURITY` (på Railway `Smtp__Security`) til `StartTls` eller `SslOnConnect`.
+Lenkene i e-postene går til `PUBLIC_URL`. Adressen må starte med `http://` eller `https://`, ellers starter ikke backend. Kunbord velger kryptering ut fra porten. Vil du velge selv, setter du `SMTP_SECURITY` (på Railway `Smtp__Security`) til `StartTls` eller `SslOnConnect`.
 
 ## Bruk Resend
 
@@ -122,7 +137,15 @@ Eldre versjoner sender bare e-post med SMTP. [Oppdater Kunbord](/self-hosting/up
 
 Logg inn i Kunbord. Blir du bedt om å bekrefte e-postadressen din, velger du **Send lenken på nytt** og sjekker at e-posten kommer fram.
 
-Kommer den ikke fram, ser du etter `Could not send` i loggen til backend. Med Docker Compose kjører du `docker compose logs backend`.
+Kommer den ikke fram, ser du i loggen til backend. Med Docker Compose kjører du `docker compose logs backend`. Linjene etter meldingen sier hva som gikk galt.
+
+| I loggen står det                       | Det betyr                                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `trying again in`                       | Et forsøk feilet, og Kunbord prøver igjen av seg selv. Sjekk innstillingene hvis det fortsetter.                                          |
+| `Could not send` og `it was dropped`    | Kunbord ga opp en e-post med lenke. Hvis e-postserveren ikke svarer, tar det rundt 13 minutter. Be om en ny e-post etterpå.               |
+| `Could not send the notification email` | Kunbord prøver igjen av seg selv, men venter lenger for hver gang.                                                                        |
+
+Når du har rettet innstillingene og backend har startet på nytt, prøver Kunbord igjen med e-postvarslene og sikkerhetsmeldingene som venter. Sikkerhetsmeldinger blir tatt vare på i opptil 7 dager.
 
 Hvis backend ikke starter, står årsaken i den samme loggen. Sjekk at:
 

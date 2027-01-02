@@ -1,7 +1,7 @@
 ---
 title: Oppdater Kunbord
 sidebarLabel: Oppdatering
-description: Oppdater Kunbord med Docker Compose eller på Railway. Ta sikkerhetskopi først, og se hva du gjør hvis du kommer fra versjon 0.1.0 eller eldre.
+description: Oppdater Kunbord med Docker Compose eller på Railway. Ta sikkerhetskopi først, og se hva du gjør hvis du kommer fra versjon 0.3.0 eller eldre.
 order: 4
 ---
 
@@ -14,6 +14,14 @@ Les hva som er nytt i [versjonsnotatene](https://github.com/Haglund-software/Kun
 En oppdatering kan endre eller fjerne data, og det kan ikke angres ved å gå tilbake til en eldre versjon. Hos Neon kan du opprette en gren (branch). Ellers bruker du `pg_dump` eller sikkerhetskopien hos databaseleverandøren.
 
 </Callout>
+
+## Oppdatering fra 0.3.0 eller eldre
+
+Fra versjon 0.4.0 kan Kunbord [sende e-post om uleste varsler](/guides/email-notifications). Det er ingen nye innstillinger, og alle forblir innlogget. Har du [satt opp e-post](/connecting-services/email-provider), bør du vite dette:
+
+- **E-postene kan begynne å komme rett etter oppdateringen.** De går til alle som allerede har valgt hvor ofte de vil ha dem, under **Innstillinger** og **Preferanser**. Eldre versjoner lagret bare valget. Den første e-posten teller alt som fortsatt er ulest siden da.
+- **Sjekk `PUBLIC_URL` før du oppdaterer.** Adressen må starte med `http://` eller `https://`, ellers starter ikke backend.
+- **Gratisplanen til Neon brukes opp raskere.** Se [hva du får i den](/self-hosting/neon-database#dette-får-du-i-gratisplanen).
 
 ## Oppdatering fra 0.1.0 eller eldre
 

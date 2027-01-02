@@ -70,7 +70,7 @@ If the password contains `@`, `:`, `/`, `?`, `#` or `%`, percent-encode those ch
 
 - **Use HTTPS** if people can reach Kunbord from outside your network. Kunbord serves plain HTTP, so put it behind a proxy or tunnel that handles HTTPS.
 - **Set `PUBLIC_URL`** in `.env` to the address people open Kunbord on. Links in emails point there.
-- **[Set up email](/connecting-services/email-provider).** Without it, nobody can reset a forgotten password.
+- **[Set up email](/connecting-services/email-provider).** Without it, nobody can reset a forgotten password or get notifications by email.
 - **[Check how long data is kept](/self-hosting/data-retention).** Kunbord deletes old notifications, invite links and activity log entries by itself, and you can change the periods.
 
 Run `docker compose up -d` again after changing `.env`.

@@ -1,0 +1,62 @@
+---
+title: Get notifications by email
+sidebarLabel: Email notifications
+description: Let Kunbord email you about unread notifications in your shared workspaces. Choose how often, and see when the emails come and what they contain.
+order: 2
+---
+
+# Get notifications by email
+
+Kunbord can email you when you have unread notifications in a shared workspace. It's off until you turn it on, and you choose how often for each workspace.
+
+<Callout type="note" title="Needs version 0.4.0 or newer">
+
+Whoever runs your Kunbord must also have [set up email](/connecting-services/email-provider). Versions 0.1.0 to 0.3.0 have the setting, but don't send the emails.
+
+</Callout>
+
+## Turn on the emails
+
+<Steps>
+
+1. Select **Settings** at the top of the page, and then **Preferences**.
+2. Under **Email notifications**, find the workspace.
+3. Choose how often you want an email: every hour, every 6 hours, daily, every 3 days, weekly or every 30 days. Your choice is saved right away.
+
+</Steps>
+
+Only you see what you choose. To stop the emails, choose **Off**.
+
+The same place shows which address the emails go to, partly hidden. If it says **Not confirmed**, confirm the address first, because Kunbord only sends these emails to confirmed addresses. To use another address, select **Change email**.
+
+## What you're notified about
+
+You get a notification in Kunbord when someone:
+
+- assigns an item to you
+- changes your permission in a workspace
+- turns the activity log on or off, or changes how long it's kept
+
+The emails are about the same notifications.
+
+## When the emails come
+
+- **Only if you haven't read them.** A notification is emailed if it's still unread after 30 minutes. Opening the list of notifications doesn't mark them as read.
+- **Once for each notification.** The next email only counts what is new since the last one.
+- **At most one an hour.** If it's time for an email about several workspaces, you get one for all of them.
+- **Not at an exact time.** Kunbord checks every 15 minutes. The first email comes once the time you chose has passed, counted from when you turned it on.
+
+## What the emails contain
+
+The emails have the names of your workspaces, the number of unread notifications in each, and a button that opens Kunbord. They don't say what the notifications are about or who caused them, because Kunbord's encryption doesn't cover emails.
+
+If a workspace has a web address in its name, the email says `A shared workspace` instead, so that nobody can use the name to send you a link. This also happens to names that look like an address, such as `Node.js`.
+
+## If you don't get any emails
+
+| What you see                                       | What to do                                                                                                                        |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Email notifications** isn't under **Preferences** | Email isn't set up. Ask whoever runs your Kunbord to [set it up](/connecting-services/email-provider).                            |
+| `You are not in any shared workspaces`             | Private workspaces have no notifications to email. Share the workspace, or join one.                                             |
+| **Not confirmed** next to your address             | Confirm the address under **Settings**, then **Account**.                                                                         |
+| None of these                                      | Look in your spam folder. Whoever runs your Kunbord can also [check the log](/connecting-services/email-provider#check-that-it-works). |

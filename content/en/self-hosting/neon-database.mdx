@@ -70,6 +70,12 @@ At the smallest size, 100 compute hours is about 400 hours of use. Neon pauses t
 
 Reaching a limit doesn't delete your data. Neon can change the plan, so see [Neon's plans](https://neon.com/docs/introduction/plans) for the current limits.
 
+<Callout title="Email uses more running time">
+
+From version 0.4.0, once you have [set up email](/connecting-services/email-provider), Kunbord looks for unread notifications every 15 minutes, even if nobody has turned on notification emails. Each time wakes the database. At the smallest size, that alone uses roughly 60 of the 100 compute hours a month.
+
+</Callout>
+
 <Callout title="AI suggestions are not free">
 
 Neon AI Gateway needs a card and prepaid credits, also on the free plan. Kunbord works without it. See [Connect Neon AI](/connecting-services/connecting-neon-ai).

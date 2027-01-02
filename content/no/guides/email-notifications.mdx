@@ -1,0 +1,62 @@
+---
+title: Få varsler på e-post
+sidebarLabel: E-postvarsler
+description: La Kunbord sende deg e-post om uleste varsler i de delte arbeidsområdene dine. Velg hvor ofte, og se når e-postene kommer og hva som står i dem.
+order: 2
+---
+
+# Få varsler på e-post
+
+Kunbord kan sende deg e-post når du har uleste varsler i et delt arbeidsområde. Det er av til du slår det på, og du velger hvor ofte for hvert arbeidsområde.
+
+<Callout type="note" title="Krever versjon 0.4.0 eller nyere">
+
+Den som drifter Kunbord hos dere, må også ha [satt opp e-post](/connecting-services/email-provider). Versjon 0.1.0 til 0.3.0 har innstillingen, men sender ikke e-postene.
+
+</Callout>
+
+## Slå på e-postene
+
+<Steps>
+
+1. Velg **Innstillinger** øverst på siden, og så **Preferanser**.
+2. Finn arbeidsområdet under **E-postvarsler**.
+3. Velg hvor ofte du vil ha e-post: hver time, hver 6. time, daglig, hver 3. dag, ukentlig eller hver 30. dag. Valget lagres med en gang.
+
+</Steps>
+
+Bare du ser hva du velger. Vil du ikke ha e-postene lenger, velger du **Av**.
+
+Samme sted ser du hvilken adresse e-postene går til, delvis skjult. Står det **Ikke bekreftet**, må du bekrefte adressen først, for Kunbord sender bare disse e-postene til bekreftede adresser. Vil du bruke en annen adresse, velger du **Endre e-post**.
+
+## Dette får du varsel om
+
+Du får et varsel i Kunbord når noen:
+
+- tildeler deg et element
+- endrer tilgangen din i et arbeidsområde
+- slår aktivitetsloggen av eller på, eller endrer hvor lenge den lagres
+
+E-postene handler om de samme varslene.
+
+## Når e-postene kommer
+
+- **Bare hvis du ikke har lest varslene.** Et varsel sendes på e-post hvis det fortsatt er ulest etter 30 minutter. Varslene blir ikke merket som lest når du åpner listen over dem.
+- **Én gang for hvert varsel.** Den neste e-posten teller bare det som er nytt siden den forrige.
+- **Høyst én i timen.** Er det tid for e-post om flere arbeidsområder, får du én felles e-post.
+- **Ikke på et nøyaktig tidspunkt.** Kunbord sjekker hvert 15. minutt. Den første e-posten kommer når tiden du valgte har gått, regnet fra du slo det på.
+
+## Hva som står i e-postene
+
+E-postene har navnene på arbeidsområdene, antall uleste varsler i hvert av dem og en knapp som åpner Kunbord. Det står ikke hva varslene handler om, eller hvem som utløste dem, for krypteringen i Kunbord dekker ikke e-post.
+
+Har et arbeidsområde en nettadresse i navnet, står det `Et delt arbeidsområde` i stedet, slik at ingen kan bruke navnet til å sende deg en lenke. Det samme skjer med navn som ligner på en adresse, for eksempel `Node.js`.
+
+## Hvis du ikke får e-post
+
+| Det du ser                                            | Slik gjør du det                                                                                                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **E-postvarsler** finnes ikke under **Preferanser**   | E-post er ikke satt opp. Be den som drifter Kunbord, om å [sette det opp](/connecting-services/email-provider).                           |
+| `Du er ikke med i noen delte arbeidsområder`          | Private arbeidsområder har ingen varsler å sende på e-post. Del arbeidsområdet, eller bli med i et.                                       |
+| **Ikke bekreftet** ved siden av adressen din          | Bekreft adressen under **Innstillinger** og **Konto**.                                                                                    |
+| Ingen av disse                                        | Se i søppelposten. Den som drifter Kunbord, kan også [sjekke loggen](/connecting-services/email-provider#sjekk-at-det-virker).             |

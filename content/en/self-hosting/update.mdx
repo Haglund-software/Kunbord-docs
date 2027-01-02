@@ -1,7 +1,7 @@
 ---
 title: Update Kunbord
 sidebarLabel: Update
-description: Update Kunbord with Docker Compose or on Railway. Back up the database first, and see what to do if you come from version 0.1.0 or older.
+description: Update Kunbord with Docker Compose or on Railway. Back up the database first, and see what to do if you come from version 0.3.0 or older.
 order: 4
 ---
 
@@ -14,6 +14,14 @@ See what's new in the [release notes](https://github.com/Haglund-software/Kunbor
 An update can change or remove data, and going back to an older version doesn't undo that. On Neon, create a branch. Elsewhere, use `pg_dump` or your database provider's backup.
 
 </Callout>
+
+## Updating from 0.3.0 or older
+
+From version 0.4.0, Kunbord can [email people about unread notifications](/guides/email-notifications). There are no new settings, and everyone stays signed in. If you have [set up email](/connecting-services/email-provider):
+
+- **The emails can start right after the update.** They go to everyone who has already chosen how often they want them, under **Settings**, then **Preferences**. Older versions only saved the choice. The first email counts everything still unread since then.
+- **Check `PUBLIC_URL` before you update.** It must start with `http://` or `https://`, or the backend doesn't start.
+- **Neon's free plan is used up faster.** See [what it includes](/self-hosting/neon-database#what-the-free-plan-includes).
 
 ## Updating from 0.1.0 or older
 
