@@ -18,7 +18,8 @@ content/
 │   │   ├── connecting-redis.mdx       → /en/docs/connecting-services/connecting-redis
 │   │   └── …
 │   └── guides/                        → "Guides" section
-│       └── create-account-and-invite-users.mdx → /en/docs/guides/create-account-and-invite-users
+│       ├── create-account-and-invite-users.mdx → /en/docs/guides/create-account-and-invite-users
+│       └── email-notifications.mdx    → /en/docs/guides/email-notifications
 └── no/                                ← Norwegian: the same paths
     ├── index.mdx                      → /no/docs
     └── …

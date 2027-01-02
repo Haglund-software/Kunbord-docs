@@ -70,6 +70,12 @@ Med den minste størrelsen tilsvarer 100 compute-timer rundt 400 timers bruk. Ne
 
 Dataene dine blir ikke slettet om du når en grense. Neon kan endre planen, så sjekk [planene til Neon](https://neon.com/docs/introduction/plans) for å se hva som gjelder nå.
 
+<Callout title="E-post bruker mer kjøretid">
+
+Fra versjon 0.4.0 ser Kunbord etter uleste varsler hvert 15. minutt når du har [satt opp e-post](/connecting-services/email-provider), også om ingen har slått på e-postvarsler. Det vekker databasen hver gang. Med den minste størrelsen går det med rundt 60 av de 100 compute-timene i måneden bare til dette.
+
+</Callout>
+
 <Callout title="KI-forslag er ikke gratis">
 
 Neon AI Gateway krever betalingskort og forhåndsbetalt saldo, også i gratisplanen. Kunbord fungerer uten. Se [Koble til Neon AI](/connecting-services/connecting-neon-ai).

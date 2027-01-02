@@ -142,6 +142,11 @@ export const en: ITranslations = {
 							"The server holds the master key, so whoever runs it can read your data.",
 					},
 					{
+						title: "Emails",
+						description:
+							"Your mail provider can read them. Notification emails only contain workspace names and a count.",
+					},
+					{
 						title: "AI requests",
 						description:
 							"If you turn AI on, prompts are sent to Neon and the model's provider, where Kunbord's encryption doesn't cover them.",
@@ -228,7 +233,7 @@ export const en: ITranslations = {
 					tab: "Notifications",
 					title: "Know when it's your turn",
 					description:
-						"Get notified when you are assigned an item, or when the activity log settings change.",
+						"Get notified when you're assigned an item or your permission changes. If email is set up, you can also get an email about what you haven't read.",
 					alt: "Kunbord notification menu with unread notifications.",
 				},
 				activityLog: {

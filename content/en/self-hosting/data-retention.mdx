@@ -27,7 +27,7 @@ Older versions only delete old data if you schedule a separate app for it. See [
 
 The activity log is off by default. The owner of a shared workspace chooses how long to keep it under **Settings**, then **Activity log**: 3, 7, 14 or 30 days. If the owner turns the log off, or makes the workspace private, its entries are deleted in the next daily run.
 
-Nothing else is deleted on a schedule. Boards, items and accounts stay until someone deletes them, and so do archived items.
+Boards, items and accounts stay until someone deletes them, and so do archived items. Emails about a changed password or email address are stored, encrypted, only until they're sent. If they can't be sent, they're deleted after 7 days.
 
 ## Change the periods
 
@@ -46,7 +46,7 @@ RETENTION_INVITE_DAYS=7
 RETENTION_AI_USAGE_MONTHS=1
 ```
 
-- **`RETENTION_NOTIFICATION_DAYS`** can be 1 to 3650.
+- **`RETENTION_NOTIFICATION_DAYS`** can be 1 to 3650. People can choose to get [notification emails](/guides/email-notifications) every 30 days, so below 31, some notifications are deleted before they are emailed.
 - **`RETENTION_DISMISSED_NOTIFICATION_DAYS`** and **`RETENTION_INVITE_DAYS`** can be 0 to 3650. With 0, a notification or link is deleted in the first daily run after it was dismissed or expired.
 - **`RETENTION_AI_USAGE_MONTHS`** can be 0 to 120. It is the number of months to keep before the current one, which is always kept.
 

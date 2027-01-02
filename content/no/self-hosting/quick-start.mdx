@@ -70,7 +70,7 @@ Inneholder passordet `@`, `:`, `/`, `?`, `#` eller `%`, må du prosentkode tegne
 
 - **Bruk HTTPS** hvis Kunbord kan nås utenfra nettverket ditt. Kunbord bruker vanlig HTTP, så sett det bak en proxy eller tunnel som tar seg av HTTPS.
 - **Sett `PUBLIC_URL`** i `.env` til adressen folk åpner Kunbord på. Lenkene i e-postene går dit.
-- **[Sett opp e-post](/connecting-services/email-provider).** Uten e-post kan ingen tilbakestille et glemt passord.
+- **[Sett opp e-post](/connecting-services/email-provider).** Uten e-post kan ingen tilbakestille et glemt passord eller få varsler på e-post.
 - **[Sjekk hvor lenge data lagres](/self-hosting/data-retention).** Kunbord sletter gamle varsler, invitasjonslenker og oppføringer i aktivitetsloggen av seg selv, og du kan endre lagringstidene.
 
 Kjør `docker compose up -d` på nytt når du har endret `.env`.

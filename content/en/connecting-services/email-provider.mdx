@@ -1,13 +1,28 @@
 ---
 title: Set up email
 sidebarLabel: Email
-description: Let Kunbord send emails that confirm addresses and reset passwords, over SMTP or with Resend. Settings for both Docker Compose and Railway.
+description: Let Kunbord send emails about accounts and unread notifications, over SMTP or with Resend. Settings for both Docker Compose and Railway.
 order: 3
 ---
 
 # Set up email
 
-Kunbord sends email to confirm addresses and to reset passwords. It runs without email, but then nobody can reset a forgotten password. Use an SMTP server or [Resend](https://resend.com/).
+Kunbord sends email to confirm addresses, reset passwords and tell people about unread notifications. It runs without email, but then nobody can reset a forgotten password. Use an SMTP server or [Resend](https://resend.com/).
+
+## What Kunbord sends
+
+| Email                | When it's sent                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------------- |
+| Confirm an address   | Someone creates an account, or changes their email address                                           |
+| Reset a password     | Someone asks for it on the sign-in page                                                              |
+| Security notices     | A password has changed, someone asks to change an email address, or the address has changed          |
+| Unread notifications | As often as each person chooses. Off until they [turn it on](/guides/email-notifications)            |
+
+Notification emails and all the security notices need version 0.4.0 or newer.
+
+- **They count towards your provider's sending limit,** all of them together. Nobody gets more than one notification email an hour.
+- **Your email provider can read them.** Kunbord's encryption doesn't cover emails, so notification emails only contain workspace names and the number of unread notifications.
+- **They use more of Neon's free plan.** See [what the free plan includes](/self-hosting/neon-database#what-the-free-plan-includes) if your database is there.
 
 ## Choose one
 
@@ -70,7 +85,7 @@ Smtp__From=Kunbord <kunbord@example.com>
 </Tab>
 </Tabs>
 
-The links in the emails point to `PUBLIC_URL`. Kunbord picks the encryption from the port. To set it yourself, use `SMTP_SECURITY` (on Railway `Smtp__Security`) with `StartTls` or `SslOnConnect`.
+The links in the emails point to `PUBLIC_URL`. It must start with `http://` or `https://`, or the backend doesn't start. Kunbord picks the encryption from the port. To set it yourself, use `SMTP_SECURITY` (on Railway `Smtp__Security`) with `StartTls` or `SslOnConnect`.
 
 ## Use Resend
 
@@ -122,7 +137,15 @@ Older versions only send email over SMTP. [Update Kunbord](/self-hosting/update)
 
 Sign in to Kunbord. If it asks you to confirm your email address, let it send the link again, and check that the email arrives.
 
-If it doesn't, look for `Could not send` in the backend's log. With Docker Compose, run `docker compose logs backend`.
+If it doesn't, look in the backend's log. With Docker Compose, run `docker compose logs backend`. The lines after the message say what went wrong.
+
+| The log says                            | What it means                                                                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `trying again in`                       | An attempt failed, and Kunbord tries again by itself. If it keeps happening, check the settings.                                         |
+| `Could not send` and `it was dropped`   | Kunbord gave up on an email with a link. If the mail server doesn't answer, that takes about 13 minutes. Ask for a new email afterwards. |
+| `Could not send the notification email` | Kunbord tries again by itself, but waits longer each time.                                                                               |
+
+Once you have corrected the settings and the backend has restarted, it tries again with the notification emails and security notices that are waiting. Security notices are kept for up to 7 days.
 
 If the backend doesn't start, the same log says why. Check that:
 

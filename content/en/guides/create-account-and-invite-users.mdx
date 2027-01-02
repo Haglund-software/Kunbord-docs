@@ -111,7 +111,7 @@ New members can only read. To let them do more:
 
 ![The Collaborators list on the Members page. The second user has the Admin permission, and a message says that the permission was updated.](@assets/guides/create-account-and-invite-users/07-change-permission.png 'Select the check mark to save the new permission.')
 
-Each permission includes the ones above it, so choose the lowest one that covers what the person needs.
+The permission only applies to this workspace. Each one includes the ones above it, so choose the lowest one that covers what the person needs.
 
 | Permission  | What it adds                                                                      |
 | ----------- | --------------------------------------------------------------------------------- |
@@ -123,10 +123,47 @@ Each permission includes the ones above it, so choose the lowest one that covers
 
 Admins can also change other people's permissions, up to **Archive**. Only the owner can make someone an admin, and nobody else can be made owner.
 
+## Choose who can use AI and create workspaces
+
+This applies to your whole Kunbord, not to one workspace. New users can create their own workspaces, but they can't use AI until you turn it on for them.
+
+<Callout type="note" title="Needs version 0.3.0 or newer">
+
+In older versions, everyone can create workspaces, and use AI in the workspaces that have it on.
+
+</Callout>
+
+<Steps>
+
+1. In **Settings**, select **Users and permissions**, and find the person under **All users**.
+2. Turn **AI** and **Create workspaces** on or off for them. The change is saved at once.
+
+</Steps>
+
+AI also has to be on in the workspace: see [Choose who can use AI](/connecting-services/connecting-neon-ai#choose-who-can-use-ai). Someone who can't create workspaces keeps the ones they have, and can still join others with an invite link.
+
+### Let someone help you manage users
+
+As the owner of your Kunbord, you can make other users admins. On the same page, choose **Admin** under **Role** next to their name, and select the check mark to save it.
+
+| Role on your Kunbord | What they can do                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| **User**             | Join workspaces they are invited to, and what the owner and admins allow                  |
+| **Admin**            | Choose which users can use AI and create workspaces, and turn AI off for everyone         |
+| **Owner**            | Do the same for admins too, and choose who is an admin                                    |
+
+<Callout type="note" title="Not the same as Admin and Owner in a workspace">
+
+An admin of your Kunbord can't open other people's workspaces. An admin of a workspace can't manage the users of your Kunbord.
+
+</Callout>
+
+Making someone an admin doesn't turn on AI for them. Only the owner can do that, with the same switch.
+
 ## If something doesn't work
 
 | What you see                               | What to do                                                                                        |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `You need an invite`                       | The owner account already exists. Ask the owner or an admin for an invite link.                   |
+| `You need an invite`                       | The owner account already exists. Ask the owner or an admin of a workspace for an invite link.    |
 | `This invite link cannot be used any more` | The link has expired, been used or been revoked. Create a new one.                                |
 | `Workspace still has collaborators`        | Remove everyone else under **Members** before you make the workspace private.                     |

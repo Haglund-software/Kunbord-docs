@@ -27,7 +27,7 @@ Eldre versjoner sletter bare gamle data hvis du setter opp en egen app som kjør
 
 Aktivitetsloggen er av som standard. Eieren av et delt arbeidsområde velger lagringstiden under **Innstillinger** og **Aktivitetslogg**: 3, 7, 14 eller 30 dager. Hvis eieren slår av loggen eller gjør arbeidsområdet privat, slettes oppføringene ved neste daglige kjøring.
 
-Ingenting annet slettes av seg selv. Tavler, elementer og kontoer blir liggende til noen sletter dem. Det gjelder også arkiverte elementer.
+Tavler, elementer og kontoer blir liggende til noen sletter dem. Det gjelder også arkiverte elementer. E-poster om endret passord eller e-postadresse lagres kryptert, og bare til de er sendt. Kan de ikke sendes, slettes de etter 7 dager.
 
 ## Endre lagringstidene
 
@@ -46,7 +46,7 @@ RETENTION_INVITE_DAYS=7
 RETENTION_AI_USAGE_MONTHS=1
 ```
 
-- **`RETENTION_NOTIFICATION_DAYS`** kan være fra 1 til 3650.
+- **`RETENTION_NOTIFICATION_DAYS`** kan være fra 1 til 3650. Det går an å velge [e-postvarsler](/guides/email-notifications) hver 30. dag, så med mindre enn 31 slettes noen varsler før de er sendt på e-post.
 - **`RETENTION_DISMISSED_NOTIFICATION_DAYS`** og **`RETENTION_INVITE_DAYS`** kan være fra 0 til 3650. Med 0 slettes varselet eller lenken ved den første daglige kjøringen etter at varselet ble fjernet eller lenken utløp.
 - **`RETENTION_AI_USAGE_MONTHS`** kan være fra 0 til 120. Det er antall måneder som beholdes før den inneværende, som alltid beholdes.
 
